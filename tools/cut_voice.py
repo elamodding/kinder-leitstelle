@@ -51,10 +51,10 @@ def grenzen(p, texte):
 
 def main(audio, zeiten):
     x, zeilen = lade(audio), json.loads(pathlib.Path(zeiten).read_text(encoding="utf-8"))
-    nummer = {l["t"]: i for i, l in enumerate(json.loads((VOICE / "lines.json").read_text(encoding="utf-8")), 1)}
+    bekannt = {l["t"] for l in json.loads((VOICE / "lines.json").read_text(encoding="utf-8"))}
     p = pegel(x)
     if isinstance(zeilen[0], str): zeilen = grenzen(p, zeilen)
-    fehlt = [t for t, _, _ in zeilen if t not in nummer]
+    fehlt = [t for t, _, _ in zeilen if t not in bekannt]
     if fehlt: sys.exit(f"Nicht in lines.json: {fehlt}")
     mf = VOICE / "manifest.json"
     manifest = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
@@ -75,11 +75,8 @@ def main(audio, zeiten):
         y *= min(LAUT / np.sqrt((q ** 2).mean()), SPITZE / np.abs(y).max())
         r = HOP * 2
         y[:r] *= np.linspace(0, 1, r); y[-r:] *= np.linspace(1, 0, r)
-        datei = manifest.get(t) or f"{nummer[t]:03d}.mp3"
-        # Nummern verschieben sich, wenn lines.json sich ändert: nie die Datei einer anderen Zeile überschreiben
-        k = 1
-        while any(d == datei and s != t for s, d in manifest.items()):
-            k += 1; datei = f"{nummer[t]:03d}-{k}.mp3"
+        # Vorhandene Zeilen behalten ihre Datei, neue bekommen die nächste freie Nummer
+        datei = manifest.get(t) or f"{max([int(d[:3]) for d in manifest.values()], default=0) + 1:03d}.mp3"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                         "-b:a", "96k", str(VOICE / datei)], input=y.tobytes(), check=True)
         manifest[t] = datei

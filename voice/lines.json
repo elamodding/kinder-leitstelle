@@ -25,6 +25,31 @@
 "k": "num"
 },
 {
+"t": "Sechs!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Sieben!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Acht!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Neun!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Zehn!",
+"v": "erz",
+"k": "num"
+},
+{
 "t": "Feuerwehrauto!",
 "v": "erz",
 "k": "veh"
@@ -783,6 +808,686 @@
 "t": "Alle Schafe sind zurück auf der Wiese!",
 "v": "erz",
 "k": "end"
+},
+{
+"t": "Zähl noch mal! Tipp dabei auf jedes Bild.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Schau noch mal genau hin!",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das sind noch zu wenig.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das sind zu viele. Tipp ins Feld, dann geht eins weg.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Genug? Dann tipp auf den grünen Haken.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Tipp auf das Bild, dann kommt eins dazu.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Schau dir das Muster an. Was kommt als Nächstes?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist noch nicht dran.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das reimt sich!",
+"v": "erz",
+"k": "praise"
+},
+{
+"t": "Das fängt gleich an!",
+"v": "erz",
+"k": "praise"
+},
+{
+"t": "Und noch eins!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Haus!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Maus!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Boot!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Brot!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Hund!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Mund!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Tonne!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Sonne!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Katze!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Tatze!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Decke!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Schnecke!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Bein!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Stein!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Kopf!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Topf!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Berg!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Zwerg!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Schlüssel!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Schüssel!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Panne!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Kanne!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Hase!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Nase!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Hose!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Dose!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Tisch!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Fisch!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Kuh!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Schuh!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Ohr!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Tor!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Feuerwehr!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Flamme!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Baum!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Ball!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Drachen!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Helm!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Küken!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Arm!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Apfel!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Affe!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Ampel!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Teddy!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Schaf!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Mond!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Herz!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Leiter!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Was reimt sich auf Haus?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Maus?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Boot?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Brot?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Hund?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Mund?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Tonne?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Sonne?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Katze?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Tatze?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Decke?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Schnecke?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Bein?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Stein?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Kopf?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Topf?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Berg?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Zwerg?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Schlüssel?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Schüssel?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Panne?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Hase?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Nase?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Hose?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Dose?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Tisch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Fisch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Kuh?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Schuh?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Ohr?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was reimt sich auf Tor?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Feuerwehr?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Drachen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Baum?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Helm?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Küken?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Arm?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Teddy?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Ampel?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Schaf?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Maus?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Was fängt so an wie Katze?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wir brauchen Hilfe!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Weißt du die Nummer für den Notruf?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wo ist es?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Was ist passiert?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Super! Jetzt kommt Hilfe.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Es brennt!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Ein Kind hat sich wehgetan!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Eine Katze braucht Hilfe!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Welcher Eimer hat mehr Wasser?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welcher Eimer hat weniger Wasser?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bau die Leiter! So viele Sprossen brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Trag das Wasser raus! So viele Eimer brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp vom kürzesten zum längsten Holz!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Flecken sind auf der Straße?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Küken sind es?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo schwimmen mehr Fische?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo schwimmen weniger Fische?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Sterne tanzen um den Kopf?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wickel den Verband! So oft geht er herum:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp von der kleinsten zur größten Decke!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Lande auf der richtigen Zahl!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wir suchen die Drei.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Vier.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Fünf.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Sechs.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Sieben.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Acht.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Neun.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wo sind mehr Spuren?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Spuren?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Hilf den Enten rüber! So viele wollen gehen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welche Zahl öffnet das Schloss?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das Rad ist locker. So viele Schrauben brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind mehr Schafe?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Schafe?",
+"v": "erz",
+"k": "task"
 },
 {
 "t": "Oh je, die Mülltonne brennt!",
