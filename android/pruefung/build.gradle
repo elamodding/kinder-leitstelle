@@ -1,0 +1,5 @@
+// Testet das Laden der Updates (Inhalt.java) mit normalem Java, ohne Android-Gerät
+plugins { id 'java' }
+sourceSets { main { java { srcDir '../app/src/main/java'; include '**/Inhalt.java' } } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+dependencies { compileOnly 'org.json:json:20240303'; testImplementation 'org.json:json:20240303'; testImplementation 'junit:junit:4.13.2' }

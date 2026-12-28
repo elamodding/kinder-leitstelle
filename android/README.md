@@ -20,7 +20,7 @@ IP-Adresse des Geräts. Ein Umzug auf einen eigenen Server braucht eine neue App
 
 Nötig sind Java 17 oder neuer, Gradle 8.13 oder neuer (8er-Reihe), Python 3, OpenSSL und das Android-SDK 36 (`ANDROID_HOME`).
 
-    LEITSTELLE_SCHLUESSEL=/pfad/zum/schluessel-ordner gradle testReleaseUnitTest lintRelease assembleRelease
+    LEITSTELLE_SCHLUESSEL=/pfad/zum/schluessel-ordner gradle :pruefung:test lintRelease assembleRelease
 
 Der Bau bricht ab, wenn `inhalt.txt` nicht zum Spiel passt.
 

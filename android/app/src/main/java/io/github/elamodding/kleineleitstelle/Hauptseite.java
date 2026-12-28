@@ -75,8 +75,8 @@ public final class Hauptseite extends Activity {
         rahmen = new FrameLayout(this);
         rahmen.setBackgroundColor(Color.rgb(0x9a, 0xd8, 0xf5));
         /* Das Spiel bleibt neben der Kameraaussparung, damit kein Knopf darunter liegt */
-        rahmen.setOnApplyWindowInsetsListener((v, in) -> {
-            DisplayCutout c = Build.VERSION.SDK_INT >= 28 ? in.getDisplayCutout() : null;
+        if (Build.VERSION.SDK_INT >= 28) rahmen.setOnApplyWindowInsetsListener((v, in) -> {
+            DisplayCutout c = in.getDisplayCutout();
             if (c == null) v.setPadding(0, 0, 0, 0);
             else v.setPadding(c.getSafeInsetLeft(), c.getSafeInsetTop(), c.getSafeInsetRight(), c.getSafeInsetBottom());
             return in;

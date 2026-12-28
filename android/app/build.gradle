@@ -28,8 +28,6 @@ android {
     lint { abortOnError true }
 }
 
-dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.json:json:20240303' }
-
 // Das Spiel aus dem Hauptordner kommt in die App, samt unterschriebener Liste
 def pruefeInhalt = tasks.register('pruefeInhalt', Exec) { commandLine 'python3', "$wurzel/tools/inhalt.py", '--pruefe' }
 def kopiereSpiel = tasks.register('kopiereSpiel', Sync) {
