@@ -1287,6 +1287,19 @@ function gate(){
   ov.querySelector('[data-x]').onclick=closeOv;
 }
 const LEVELS=[[1,'★ 3 bis 4 Jahre'],[2,'★★ 5 bis 6 Jahre'],[3,'★★★ 1. Klasse'],[4,'★★★★ 2. Klasse']];
+/* ---------- Android-App: Die Hülle stellt KLApp bereit, im Browser fehlt es ---------- */
+const APP=window.KLApp||null;
+const appInfo=()=>{ try{ return JSON.parse(APP.info()); }catch(e){ return {}; } };
+function appRows(){
+  if(!APP) return ''; const i=appInfo(), d=String(i.inhalt||'').replace(/^(\d{4})(\d\d)(\d\d).*/,'$3.$2.$1');
+  return `<div class="oline"><b>Updates</b><div class="orow"><button data-a="wlan" class="${i.nurWlan?'sel':''}">nur im WLAN</button><button data-a="immer" class="${i.nurWlan?'':'sel'}">immer</button><button data-a="suche">Jetzt suchen</button><span id="appst">${i.status||''}</span></div></div>
+    <div class="oline"><b>Version</b><div class="orow"><span>App ${i.app}, Inhalt vom ${d}</span>${i.appNeu?'<button data-a="appneu" class="sel">App aktualisieren</button>':''}</div></div>`;
+}
+/* Die Hülle ruft das auf, wenn sich der Stand der Updates ändert */
+window.KL_APP=()=>{ const e=document.getElementById('appst'); if(!e||ov.hidden) return; if(appInfo().appNeu&&!ov.querySelector('[data-a="appneu"]')) parents(); else e.textContent=appInfo().status||''; };
+/* Im Hintergrund ist Ruhe */
+document.addEventListener('visibilitychange',()=>{ if(ac) try{ document.hidden?ac.suspend():ac.resume(); }catch(e){} });
+
 function parents(){
   const mins=Math.floor((Date.now()-startTs)/60000);
   const grp=(key,list)=>list.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${set[key]===v?'sel':''}">${l}</button>`).join('');
@@ -1298,7 +1311,10 @@ function parents(){
     <div class="oline"><b>Untertitel</b><div class="orow">${grp('cc',[[false,'aus'],[true,'an']])}</div></div>
     <div class="oline"><b>Heute</b><div class="orow"><span>${mins} Min. gespielt</span><button data-a="time">Zeit neu starten</button></div></div>
     <div class="oline"><b>Sticker</b><div class="orow"><span>${state.stickers} gesammelt</span><button data-a="reset">Sticker löschen</button></div></div>
-    <div class="oline"><b>Stimme</b><div class="orow"><span>${VO?'Aufnahmen geladen':'Computerstimme des Geräts (keine Aufnahmen gefunden)'}</span></div></div>`;
+    <div class="oline"><b>Stimme</b><div class="orow"><span>${VO?'Aufnahmen geladen':'Computerstimme des Geräts (keine Aufnahmen gefunden)'}</span></div></div>${appRows()}`;
+  if(APP){ const on=(k,f)=>{ const e=ov.querySelector(`[data-a="${k}"]`); if(e) e.onclick=f; };
+    on('wlan',()=>{ APP.setzeNurWlan(true); parents(); }); on('immer',()=>{ APP.setzeNurWlan(false); parents(); });
+    on('suche',()=>APP.suche()); on('appneu',()=>APP.installiere()); }
   ov.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>{
     const k=x.dataset.set, v=x.dataset.v;
     if(k in skill&&set[k]!==+v){ skill[k]=0; streak[k]=0; try{localStorage.setItem('kl-koennen',JSON.stringify(skill))}catch(e){} }   /* neue Stufe beginnt leicht */
@@ -1315,6 +1331,7 @@ function parents(){
 function start(d){ if(d&&typeof d.stickers==='number'&&d.stickers>state.stickers) state.stickers=d.stickers; ring(); }
 window.claude?.hot?.snapshot?.(()=>({stickers:state.stickers}));
 if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data??{});
+if(APP) try{ APP.bereit(); }catch(e){}   /* bis hierher ohne Fehler: Die Hülle behält diesen Inhalt */
 </script>
 </body>
 </html>

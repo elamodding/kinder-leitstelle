@@ -124,10 +124,19 @@ echtem Gerät.
 - Kosten insgesamt: rund 12.600 Credits.
 - Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt.
 
+## Android-App
+
+- Quelltext in `android/`, Anleitung in `android/README.md`. Java ohne fremde Bibliotheken, ab Android 8.
+- `Inhalt.java`: Laden, Prüfen und Zurückfallen (14 Tests, alle bestanden). `Hauptseite.java`: Anzeige und Brücke `KLApp`.
+  `AppUpdate.java`: erneuert die App selbst.
+- Nach jeder Änderung am Spiel `tools/inhalt.py` ausführen, sonst passt `inhalt.txt` nicht mehr.
+- Noch nicht geprüft: Die APK ist noch nicht gebaut und auf keinem Gerät gelaufen. Es fehlt das Android-SDK
+  (`dl.google.com` ist in der Umgebung freigegeben).
+- Updates kommen erst an, wenn Spiel und `inhalt.txt` auf `main` liegen.
+
 ## Noch nicht gebaut
 
 - Level-Baukasten
-- Android-APK mit Inhalts-Updates
 - Gemalte Stadtübersicht
 
 ## Hinweise

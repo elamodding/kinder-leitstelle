@@ -1,0 +1,45 @@
+# Android-App „Kleine Leitstelle“
+
+Die App ist eine kleine Hülle: Sie zeigt das Spiel aus dem Hauptordner im Vollbild und holt neue Inhalte.
+Das ganze Spiel ist schon eingebaut und läuft ohne Internet.
+
+## Neue Inhalte veröffentlichen
+
+1. Spiel ändern (`index.html`, `voice/`).
+2. `python3 tools/inhalt.py --schluessel ORDNER` schreibt und unterschreibt `inhalt.txt`.
+3. Alles zusammen auf den Zweig `main` bringen.
+
+Die App fragt beim Start nach, höchstens alle sechs Stunden, und lädt nur geänderte Dateien. Das Neue ist beim nächsten
+Start da. Voreingestellt ist „nur im WLAN“ (Elternbereich). Startet ein neuer Inhalt nicht, nimmt die App von selbst den
+vorigen. Ältere Stände lehnt sie ab: Zum Zurückziehen den alten Stand mit neuer `inhalt.txt` veröffentlichen.
+
+Quelle ist `raw.githubusercontent.com/…/main/`, eingestellt als `SERVER` in `app/build.gradle`. GitHub sieht dabei die
+IP-Adresse des Geräts. Ein Umzug auf einen eigenen Server braucht eine neue App-Version.
+
+## APK bauen
+
+Nötig sind Java 17 oder neuer, Gradle 8.13 oder neuer (8er-Reihe), Python 3, OpenSSL und das Android-SDK 36 (`ANDROID_HOME`).
+
+    LEITSTELLE_SCHLUESSEL=/pfad/zum/schluessel-ordner gradle testReleaseUnitTest lintRelease assembleRelease
+
+Der Bau bricht ab, wenn `inhalt.txt` nicht zum Spiel passt.
+
+## Der Schlüssel-Ordner
+
+- `app.p12` unterschreibt die APK, `inhalt.pem` die Inhalte, `passwort.txt` öffnet `app.p12`.
+- Geht `app.p12` verloren, nimmt kein Gerät mehr eine neue App-Version an. An zwei sicheren Orten aufbewahren.
+- Nie ins Repository legen, es ist öffentlich.
+- `inhalt-schluessel.txt` ist der öffentliche Teil und darf hier liegen.
+
+## Neue App-Version
+
+1. `versionCode` und `versionName` in `app/build.gradle` erhöhen und bauen.
+2. APK unter einer https-Adresse ablegen, zum Beispiel als GitHub-Release.
+3. `python3 tools/inhalt.py --schluessel ORDNER --apk app.apk --apk-version 2 --apk-url https://…` und auf `main` bringen.
+
+Im Elternbereich erscheint dann „App aktualisieren“. Ab Android 12 geht es auch still im Hintergrund, wenn der App das
+Installieren einmal erlaubt wurde. Eine Nachfrage von Android erscheint nur nach diesem Knopfdruck, nie mitten im Spiel.
+
+## Nie ändern
+
+- `applicationId` und die Adresse `appassets.androidplatform.net` in `Hauptseite.java`: Daran hängt der Spielstand.

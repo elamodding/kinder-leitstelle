@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+def wurzel = rootDir.parentFile
+// Ordner mit app.p12, inhalt.pem und passwort.txt, siehe android/README.md
+def schluessel = System.getenv('LEITSTELLE_SCHLUESSEL') ? file(System.getenv('LEITSTELLE_SCHLUESSEL')) : null
+
+android {
+    namespace 'io.github.elamodding.kleineleitstelle'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.elamodding.kleineleitstelle'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'SERVER', '"https://raw.githubusercontent.com/elamodding/kinder-leitstelle/main/"'
+        buildConfigField 'String', 'INHALT_SCHLUESSEL', "\"${file("$rootDir/inhalt-schluessel.txt").text.replaceAll(/\s/, '')}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    if (schluessel) signingConfigs { fertig {
+        storeFile new File(schluessel, 'app.p12'); storeType 'PKCS12'; keyAlias 'app'
+        storePassword new File(schluessel, 'passwort.txt').text.trim(); keyPassword storePassword
+    } }
+    buildTypes { release { minifyEnabled false; if (schluessel) signingConfig signingConfigs.fertig } }
+    androidResources { noCompress 'mp3' }
+    sourceSets { main { assets.srcDir layout.buildDirectory.dir('spiel') } }
+    lint { abortOnError true }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.json:json:20240303' }
+
+// Das Spiel aus dem Hauptordner kommt in die App, samt unterschriebener Liste
+def pruefeInhalt = tasks.register('pruefeInhalt', Exec) { commandLine 'python3', "$wurzel/tools/inhalt.py", '--pruefe' }
+def kopiereSpiel = tasks.register('kopiereSpiel', Sync) {
+    dependsOn pruefeInhalt
+    from(wurzel) { include 'index.html', 'inhalt.txt', 'voice/manifest.json', 'voice/*.mp3' }
+    into layout.buildDirectory.dir('spiel/spiel')
+}
+tasks.named('preBuild') { dependsOn kopiereSpiel }

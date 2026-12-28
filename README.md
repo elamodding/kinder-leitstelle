@@ -19,7 +19,7 @@ Spielbar sind Stufe 1 (etwa 3 bis 4 Jahre), Stufe 2 (etwa 5 bis 6 Jahre), Stufe 
 - Spielzeit-Grenze: danach geht die Sonne unter und die Fahrzeuge schlafen
 - Stimme: Aufnahmen aus `voice/`, sonst die Computerstimme des Geräts
 
-Noch nicht gebaut: Level-Baukasten, Android-Hülle (APK) mit Nachladen, gemalte Stadt als Übersicht.
+Noch nicht gebaut: Level-Baukasten, gemalte Stadt als Übersicht. Die Android-App liegt in `android/`, ist aber noch nicht auf einem Gerät getestet.
 
 ## Starten
 
