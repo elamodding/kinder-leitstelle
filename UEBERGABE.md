@@ -14,6 +14,7 @@ Alles ohne Lesen, im Querformat, flacher 2D-Zeichenstil (kein 3D, keine Emojis).
 - `docs/KONZEPT.txt`: das vollständige Konzept (18 Kapitel)
 - `voice/lines.json`: alle 209 Sprechzeilen (5.433 Zeichen) mit Stimme (`erz`/`hund`) und Art
 - `voice/README.md`: Format der `manifest.json` (`{ "Text": "001.mp3" }`)
+- `tools/cut_voice.py`: zerschneidet Sammelaufnahmen in einzelne Zeilen und pflegt das Manifest
 - `tools/export_lines.py`: erzeugt die Zeilenliste neu (Playwright, ruft `KL_LINES()` auf)
 
 Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
@@ -45,8 +46,8 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
 - Screenshots aller Bildschirme im Querformat
 - Automatischer Durchlauf aller 21 Einsätze ohne Fehler, keine unregistrierten Sprechzeilen
 
-Nicht geprüft: Ziehen per Finger auf echtem Gerät (vor allem im gedrehten Hochformat), Ton,
-Abspielen von Aufnahmen.
+Nicht geprüft: Ziehen per Finger auf echtem Gerät (vor allem im gedrehten Hochformat), Ton auf
+echtem Gerät.
 
 ## Offen: Vertonung mit ElevenLabs
 
@@ -55,11 +56,15 @@ Abspielen von Aufnahmen.
 - Stil: Modell `eleven_v4` mit deutschen Regie-Tags, z. B. `[mitfühlend, besorgt]`,
   `[warm, ermutigend]`, `[fröhlich, stolz]`. Gut verständlich und empathisch.
   Die Stimme Kunibert wurde abgelehnt (lispelt).
-- Bisher nur Hörproben erzeugt (530 Credits). Alle Zeilen kosten etwa 2.700 bis 5.000 Credits.
-- Hindernis: Der Download von `elevenlabsusercontent.com` war in der Arbeitssitzung gesperrt,
-  deshalb liegt noch keine Aufnahme im Repository.
-- Plan: erst ein kleiner Probelauf, dann alle Zeilen erzeugen, herunterladen, als `001.mp3` usw.
-  in `voice/` ablegen, `voice/manifest.json` schreiben, Wiedergabe testen.
+- Probelauf fertig: 30 von 209 Zeilen liegen in `voice/`, der Mülltonnen-Einsatz ist komplett vertont.
+  Im Browser durchgespielt (automatisch): alle Zeilen kamen als Aufnahme. Klang noch nicht vom Nutzer abgenommen.
+- Der Download geht: `elevenlabsusercontent.com` ist in der Umgebung freigegeben.
+- Verfahren: viele Zeilen einer Stimme in eine Generierung (`generations_count` 1), getrennt mit
+  `[long pause]`, Regie-Tag vor jedem Wechsel des Tonfalls. Die Statusabfrage liefert Wortzeiten; daraus
+  `[[Text, Anfang, Ende], ...]` als JSON schreiben und `python3 tools/cut_voice.py aufnahme.mp3 zeiten.json`
+  aufrufen. Das schneidet, gleicht die Lautstärke an und ergänzt `voice/manifest.json`.
+- Kosten im Probelauf: 571 Credits für 30 Zeilen. Die übrigen 179 kosten grob 3.400.
+- Solange Zeilen fehlen, wechselt das Spiel zwischen Aufnahme und Gerätestimme.
 - Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt.
 
 ## Noch nicht gebaut

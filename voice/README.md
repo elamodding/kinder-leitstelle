@@ -18,4 +18,6 @@ oder eine Zeile darin, spricht die Computerstimme des Geräts.
 
 Neu erzeugen nach Textänderungen: `python3 tools/export_lines.py`
 
-Noch offen: Die Aufnahmen selbst (ElevenLabs) liegen noch nicht in diesem Ordner.
+Aufnahmen schneiden und eintragen: `python3 tools/cut_voice.py aufnahme.mp3 zeiten.json`
+
+Stand: 30 von 209 Zeilen sind aufgenommen (Probelauf, Mülltonnen-Einsatz).
