@@ -130,10 +130,10 @@ echtem Gerät.
 - `Inhalt.java`: Laden, Prüfen und Zurückfallen (14 Tests, alle bestanden). `Hauptseite.java`: Anzeige und Brücke `KLApp`.
   `AppUpdate.java`: erneuert die App selbst.
 - Nach jeder Änderung am Spiel `tools/inhalt.py` ausführen, sonst passt `inhalt.txt` nicht mehr.
-- Version 1.1 ist gebaut und unterschrieben. 1.0 lief im Emulator (Pixel Tablet) und zeigte das Spiel, die Fahrzeug-Auswahl war
-  aber angeschnitten. Seit 1.1 liegen Bild und Fahrzeuge dort untereinander (`.wahl` in `index.html`). Nachgemessen im
-  Browser: 2.300 Bildschirme je Größe, von 4:3 bis 2,4:1, nichts ragt hinaus.
-- Noch nicht geprüft: Ton, Fingerbedienung und ein Update auf einem echten Gerät. In der Cloud-Umgebung geht das nicht:
+- Version 1.1 ist gebaut und unterschrieben. 1.0 lief im Emulator (Pixel Tablet): Spiel, Ton und Bedienung gehen.
+  Fahrzeug-Auswahl und Jubel waren auf Tablets angeschnitten und sind behoben. Nachgemessen im Browser: alle Bildschirme
+  in sieben Größen von 4:3 bis 2,4:1, dazu 1.707 Durchläufe auf Tablet-Größe. Nur der Berg im Hintergrund ragt absichtlich hinaus.
+- Noch nicht geprüft: ein echtes Gerät und ob ein Update in der App ankommt. In der Cloud-Umgebung geht das nicht:
   Ohne Hardware-Beschleunigung stürzt dort Googles WebView ab, auch bei einer fast leeren Seite.
 - Updates kommen erst an, wenn Spiel und `inhalt.txt` auf `main` liegen.
 

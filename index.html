@@ -223,7 +223,9 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .crowd{display:flex;gap:2cqh;height:46cqh;align-items:flex-end}
 .crowd div{height:100%;animation:wave .7s ease-in-out infinite}
 .crowd div:nth-child(2){animation-delay:.15s;height:80%}.crowd div:nth-child(3){animation-delay:.3s}
-.stick{height:44cqh;padding:6cqh;background:#fff;border:3px dashed #2a2a3a;border-radius:50%;aspect-ratio:1;display:flex;justify-content:center;animation:pop .6s}
+.stick{height:44cqh;flex:none;padding:6cqh;background:#fff;border:3px dashed #2a2a3a;border-radius:50%;aspect-ratio:1;display:flex;justify-content:center;animation:pop .6s}
+.stick svg.a{max-width:100%}
+@container (max-aspect-ratio:11/5){.crowd{height:40cqh}}
 .wall{--t:min(18cqh,7.6cqw);display:grid;grid-template-columns:repeat(8,var(--t));gap:calc(var(--t)/7)}
 .wall span{height:var(--t);padding:calc(var(--t)/7);background:#fff;border:3px solid #2a2a3a;border-radius:calc(var(--t)/4);display:flex;justify-content:center}
 .wall span.e{background:#ffffff80;border-style:dashed}
