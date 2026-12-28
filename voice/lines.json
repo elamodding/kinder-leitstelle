@@ -1,0 +1,1047 @@
+[
+{
+"t": "Eins!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Zwei!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Drei!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Vier!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Fünf!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Feuerwehrauto!",
+"v": "erz",
+"k": "veh"
+},
+{
+"t": "Feuerwehrauto?",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Rettungswagen!",
+"v": "erz",
+"k": "veh"
+},
+{
+"t": "Rettungswagen?",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Polizeiauto!",
+"v": "erz",
+"k": "veh"
+},
+{
+"t": "Polizeiauto?",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Hubschrauber!",
+"v": "erz",
+"k": "veh"
+},
+{
+"t": "Hubschrauber?",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Los geht es!",
+"v": "erz",
+"k": "veh"
+},
+{
+"t": "Das Telefon klingelt! Tipp drauf.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Zieh das Auto über die Straße!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Flieg mit dem Hubschrauber los! Zieh ihn nach rechts.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zieh mit dem Finger nach rechts.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Tipp auf den Pfeil.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Dein neuer Sticker klebt im Heft!",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Das ist dein Stickerheft.",
+"v": "hund",
+"k": "task"
+},
+{
+"t": "Hier kommen deine Sticker hin.",
+"v": "hund",
+"k": "task"
+},
+{
+"t": "Die Sonne geht unter. Die Fahrzeuge schlafen jetzt.",
+"v": "erz",
+"k": "sleep"
+},
+{
+"t": "Bis morgen!",
+"v": "erz",
+"k": "sleep"
+},
+{
+"t": "Super gemacht! Alle sagen danke.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Toll! Du hast geholfen.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Prima! Einsatz geschafft.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Klasse! Hier ist dein Sticker.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Bravo! Das war stark.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Juhu! Alle freuen sich.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Wir üben den Notruf.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp eins, eins, zwei!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Eins, eins, zwei! So rufst du Hilfe, wenn es brennt oder jemand verletzt ist.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Das ist die Eins.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Zwei.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Drei.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Vier.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Fünf.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Sechs.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Sieben.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Acht.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das ist die Neun.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die Eins.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Tipp auf die Eins.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Wir suchen die Zwei.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Tipp auf die Zwei.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Zwei Flammen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Flammen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Flammen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Flammen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jede Flamme.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf eine Flamme.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Flammen sind aus!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Die rote Tonne qualmt.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf die rote Tonne!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist die rote Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die rote Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Die blaue Tonne qualmt.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf die blaue Tonne!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist die blaue Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die blaue Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Die gelbe Tonne qualmt.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf die gelbe Tonne!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist die gelbe Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die gelbe Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Die grüne Tonne qualmt.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf die grüne Tonne!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist die grüne Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die grüne Tonne.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Zisch! Die Tonne ist gelöscht.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Die Katze sitzt ganz oben. Tipp auf die Leiter und zähl mit!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf die Leiter.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Die Katze kommt runter!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Drachen hängt ganz oben. Tipp auf die Leiter und zähl mit!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Der Drachen ist wieder da!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Keller ist voll Wasser. Tipp auf die Pumpe und zähl mit!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf die Pumpe.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Der Keller ist trocken!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Baum ist zersägt. Welches Holz ist am längsten?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Der Baum ist zersägt. Welches Holz ist am kürzesten?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wir suchen das längste Holz. Schau noch mal!",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen das kürzeste Holz. Schau noch mal!",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Genau! Die Straße ist wieder frei.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Zwei Flecken!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Flecken!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Flecken!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Flecken!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jeden Fleck.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf einen Fleck.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Flecken sind weg!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Zwei Küken sitzen fest!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Küken sitzen fest!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Küken sitzen fest!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Küken sitzen fest!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jedes Küken.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf ein Küken.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Küken sind bei Mama!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Zieh das Boot ans Ufer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Geschafft! Das Boot ist am Ufer.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Welches Pflaster passt?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das passt! Das Knie ist versorgt.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wir suchen einen Kreis.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist ein Kreis.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen ein Viereck.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist ein Viereck.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen ein Dreieck.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist ein Dreieck.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Leg das Kühlkissen auf die Beule!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Ah, das kühlt. Schon viel besser!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Arm braucht einen Verband. Tipp auf den Verband und zähl mit!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf den Verband.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Der Verband sitzt!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Welche Decke ist die größte?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Die ist zu klein. Wir suchen die größte Decke.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Schön warm! Danke für die große Decke.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Lande den Hubschrauber auf dem gelben Kreis!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Gelandet! Der Wanderer fliegt mit nach Hause.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Zwei Fußspuren!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Fußspuren!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Fußspuren!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Fußspuren!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jede Spur.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf eine Spur.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Da ist der Teddy ja!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Hund hat ein rotes Halsband.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welcher Hund ist es?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Hund hat ein rotes Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen das rote Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Hund hat ein blaues Halsband.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Hund hat ein blaues Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen das blaue Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Hund hat ein gelbes Halsband.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Hund hat ein gelbes Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen das gelbe Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Hund hat ein grünes Halsband.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Hund hat ein grünes Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen das grüne Halsband.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wuff! Der Hund ist wieder da.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Zwei Enten wollen rüber!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Enten wollen rüber!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Enten wollen rüber!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Enten wollen rüber!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jede Ente!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf eine Ente.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Enten sind drüben!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Welcher Schlüssel passt?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Klick! Das Schloss ist offen.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Das Rad ist locker. Tipp auf den Schlüssel und zähl die Schrauben!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf den Schraubenschlüssel.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Das Rad ist fest!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Zwei Schafe sind ausgebüxt!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Schafe sind ausgebüxt!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Schafe sind ausgebüxt!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Schafe sind ausgebüxt!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jedes Schaf.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf ein Schaf.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Schafe sind zurück auf der Wiese!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Oh je, die Mülltonne brennt!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer kann löschen?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen Wasser.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Oh je, eine Tonne qualmt!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Oh je, die Katze kommt nicht mehr runter!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hat eine Leiter?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen eine Leiter.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Oh nein, der Drachen hängt im Baum!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Oh je, der Keller ist voll Wasser!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hat eine Pumpe?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen eine Pumpe.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Ein Baum liegt auf der Straße!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer räumt den Baum weg?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen starke Helfer mit einer Säge.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Igitt, Öl auf der Straße! Das ist rutschig.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer macht die Straße sauber?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen jemanden zum Saubermachen.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Piep, piep! Die Küken sitzen im Gully fest.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer holt die Küken raus?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen starke Helfer.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Das Boot treibt auf dem See!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer zieht das Boot ans Ufer?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen ein Seil.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Aua! Das Knie ist aufgeschürft.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hat ein Pflaster?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen ein Pflaster.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Aua! Eine Beule am Kopf.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer kann kühlen?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen etwas Kaltes.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Aua! Der Arm tut weh.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hat einen Verband?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen einen Verband.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Brrr! Dem Kind ist ganz kalt.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hat eine Decke?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen eine warme Decke.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Der Wanderer ist müde und sitzt oben auf dem Berg.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer kann fliegen?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Auf den Berg fährt kein Auto.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Oh nein, der Teddy ist weg!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hilft beim Suchen?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir müssen suchen.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Der Hund ist weggelaufen!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Die Enten wollen über die Straße.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hält die Autos an?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Jemand muss die Autos anhalten.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Das Fahrradschloss klemmt!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hilft beim Schloss?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen den richtigen Schlüssel.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Das Auto hat eine Panne! Das Rad ist locker.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer sichert die Straße ab?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Jemand muss die Straße absichern.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Mäh! Die Schafe laufen auf der Straße.",
+"v": "erz",
+"k": "call"
+}
+]

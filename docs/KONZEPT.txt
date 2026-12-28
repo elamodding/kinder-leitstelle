@@ -1,0 +1,382 @@
+KLEINE LEITSTELLE (Arbeitstitel)
+Konzept für ein Kinderspiel ab 3 Jahren bis zur 2. Klasse
+Stand: 28.12.2026
+
+Dies ist nur ein Konzept. Es ist noch nichts gebaut, und am Spiel
+Leitstelle-Live ändert sich dadurch nichts. Die Kinderversion ist ein
+eigenes Spiel als eigene Android-App.
+
+
+INHALT
+
+ 1. Die Idee
+ 2. So läuft ein Einsatz ab
+ 3. Bedienung ohne Lesen
+ 4. Vier Schwierigkeitsstufen
+ 5. Derselbe Einsatz auf jeder Stufe
+ 6. Einsätze zum Start
+ 7. Lernen fürs echte Leben
+ 8. Belohnung
+ 9. Immer neue Aufgaben und Level
+10. Der Level-Baukasten für dich
+11. Android-App ohne Play Store
+12. Updates ohne neues Installieren
+13. Googles neue Regel für Apps von außerhalb
+14. Elternbereich
+15. Sicherheit und Datenschutz
+16. Vertonung mit ElevenLabs
+17. Umsetzung in Schritten
+18. Offene Punkte
+
+
+1. DIE IDEE
+
+Jemand braucht Hilfe, das Kind schickt das richtige Fahrzeug, am Ende
+ist alles gut. Das ist derselbe Gedanke wie im großen Spiel, nur ohne
+Geld, Personal, Zeitdruck und Verlieren.
+
+Gespielt wird in einer kleinen gemalten Stadt mit Feuerwache,
+Rettungswache, Polizei, Park, See, Schule und Bauernhof. Eine echte
+Landkarte gibt es nicht.
+
+
+2. SO LÄUFT EIN EINSATZ AB
+
+Schritt 1: Es klingelt.
+   Ein großes rotes Telefon wackelt. Das Kind tippt darauf.
+
+Schritt 2: Ein Bild zeigt, was los ist.
+   Zum Beispiel eine Katze auf dem Baum. Die Stimme sagt:
+   "Oh je, die Katze kommt nicht mehr runter!"
+
+Schritt 3: Fahrzeug wählen.
+   Zwei bis vier große Fahrzeuge stehen bereit. Das Kind tippt eins an.
+
+Schritt 4: Losfahren.
+   Das Kind zieht das Fahrzeug mit dem Finger über die Straße,
+   mit Blaulicht und Tatütata.
+
+Schritt 5: Helfen.
+   Eine kleine Aufgabe vor Ort: löschen, Leiter ausfahren, Pflaster
+   kleben. Hier steckt der Lernteil.
+
+Schritt 6: Freuen.
+   Alle winken. Es gibt einen Sticker für die eigene Wache.
+
+Ein Einsatz dauert ein bis zwei Minuten.
+
+
+3. BEDIENUNG OHNE LESEN
+
+- Es gibt keine Schrift im Spiel. Alles läuft über Bilder, Farben,
+  Töne, Bewegung und Stimme. Buchstaben erscheinen nur dort, wo Lesen
+  selbst die Übung ist.
+- Auch Menüs sind Bilder: ein Haus für zurück, ein Pfeil für weiter,
+  ein Ohr für noch einmal hören, ein Mond für Pause.
+- Höchstens vier große Bilder gleichzeitig, jedes größer als ein Daumen.
+- Jedes Bild spricht beim Antippen: "Feuerwehrauto!"
+- Ein kleiner Feuerwehrhund zeigt mit der Pfote, was als Nächstes kommt.
+- Tippt das Kind länger nichts an, wackelt das richtige Bild und die
+  Stimme hilft.
+- Falsch gibt es nicht. Passt das Fahrzeug nicht, sagt die Stimme:
+  "Das Polizeiauto hat keine Leiter. Wer hat eine Leiter?"
+- Rot steht für Feuerwehr, Orange für Rettung, Grün für Polizei. Dazu
+  kommt immer ein Symbol, damit es auch farbenblinde Kinder erkennen.
+- Alles geht mit einem Finger. Tippen und Ziehen reichen aus.
+
+
+4. VIER SCHWIERIGKEITSSTUFEN
+
+Eltern wählen die Stufe über ein Bild mit einem bis vier Sternen.
+
+1 Stern, etwa 3 bis 4 Jahre
+   Mathe:   Zählen bis 5, groß und klein, Farben, Formen
+   Sprache: Geräusche und Fahrzeuge erkennen, keine Buchstaben
+
+2 Sterne, etwa 5 bis 6 Jahre
+   Mathe:   Zählen bis 10, Mengen vergleichen, Muster fortsetzen
+   Sprache: Reime, Anlaute ("F wie Feuerwehr"), der eigene Name
+
+3 Sterne, 1. Klasse
+   Mathe:   Plus und Minus bis 20, Zahlen ordnen
+   Lesen:   Buchstaben, Silben, kurze Wörter
+
+4 Sterne, 2. Klasse
+   Mathe:   Rechnen bis 100, erstes Einmaleins, Uhr, Geld
+   Lesen:   kurze Sätze lesen und verstehen
+
+Mathe und Lesen lassen sich getrennt einstellen. Ein Kind kann also
+schon gut rechnen und beim Lesen noch am Anfang stehen.
+
+Innerhalb der Stufe passt sich das Spiel an: Nach mehreren sicher
+gelösten Aufgaben wird es etwas schwerer, sonst wieder leichter. Das
+Kind merkt davon nichts.
+
+
+5. DERSELBE EINSATZ AUF JEDER STUFE
+
+Eine Mülltonne brennt:
+
+1 Stern:   "Drei Flammen! Tipp auf jede Flamme."
+2 Sterne:  "Welcher Eimer hat mehr Wasser?"
+3 Sterne:  "Wir brauchen 8 Eimer, 5 sind schon da. Wie viele fehlen?"
+4 Sterne:  Das Kind liest: "Die blaue Tonne brennt." Dann löscht es die
+           richtige von drei Tonnen.
+
+
+6. EINSÄTZE ZUM START
+
+- Katze auf dem Baum: Leiter Sprosse für Sprosse ausfahren und mitzählen
+- Aufgeschürftes Knie: das Pflaster mit der passenden Form finden
+- Verlorener Teddy: mit der Polizei Fußspuren und Mustern folgen
+- Überschwemmter Keller: Wasser abpumpen, voll und leer vergleichen
+- Entlaufener Hund: auf Geräusche hören und die Richtung wählen
+- Umgestürzter Baum: Baumstücke nach Länge sortieren
+- Müder Wanderer: den Hubschrauber sicher auf dem Kreis landen
+- Autopanne: die richtige Zahl Schrauben oder Räder holen
+- Brennende Mülltonne: Flammen zählen und löschen
+- Boot auf dem See: Enten zählen und das Boot ans Ufer ziehen
+
+Zu sehen sind keine schweren Verletzungen, keine Toten, keine Waffen
+und keine bedrohlichen Feuer.
+
+
+7. LERNEN FÜRS ECHTE LEBEN
+
+- Die 112: Das Kind tippt am Spieltelefon 1, 1, 2, erst mit Hilfe,
+  später allein. Das Spiel ruft nie wirklich an.
+- Notruf üben: Wo ist es, was ist passiert, wer ist verletzt? Die
+  Antworten sind Bilder.
+- Richtig handeln: bei Feuer rausgehen, Erwachsene holen, an der Straße
+  stehen bleiben.
+
+
+8. BELOHNUNG
+
+Für jeden Einsatz gibt es einen Sticker. Damit wächst die eigene Wache:
+neue Fahrzeuge, Lackfarben, ein Haustier.
+
+Es gibt keine Ranglisten, keine Käufe, keine Werbung und keine
+täglichen Pflichten. Nach etwa 15 Minuten geht die Sonne unter und die
+Fahrzeuge schlafen. Die Eltern stellen diese Zeit ein.
+
+
+9. IMMER NEUE AUFGABEN UND LEVEL
+
+Damit dem Spiel nie die Aufgaben ausgehen, gibt es drei Quellen.
+
+Quelle A: Aufgaben, die das Spiel selbst bildet
+   Bei jedem Einsatz werden Zahlen, Farben, Formen, Tiere und Orte neu
+   gemischt. Aus "3 Flammen" wird beim nächsten Mal "5 Enten". Das
+   läuft ohne dein Zutun und auch ohne Internet.
+
+Quelle B: Neue Level aus dem Baukasten
+   Du setzt aus vorhandenen Bausteinen neue Einsätze zusammen und
+   veröffentlichst sie. Sie erscheinen von selbst in der App.
+
+Quelle C: Neue Spielarten
+   Ganz neue Minispiele, Orte und Fahrzeuge werden programmiert und
+   kommen ebenfalls von selbst in die App.
+
+So sieht das Kind den Nachschub:
+- Die Stadt wächst. Neue Level sind neue Häuser, Straßen und Orte.
+- An einem neuen Ort steht ein Geschenk, das wackelt.
+- Der Weg geht immer weiter, es gibt kein "Du bist fertig".
+- Zu Jahreszeiten passt sich die Stadt an: Schnee, Laternenumzug,
+  Osterhase, Sommer am See.
+
+Vorschlag zum Umfang:
+- Start:     10 Einsätze mit je vier Stufen, also 40 Varianten
+- Danach:    alle zwei Wochen ein Paket mit 3 bis 5 neuen Leveln
+- Zu Festen: ein Sonderpaket
+
+
+10. DER LEVEL-BAUKASTEN FÜR DICH
+
+Eine Seite im Browser, auf der du Level ohne Programmieren baust:
+
+- Ort wählen, zum Beispiel Park, Schule oder Bauernhof
+- Problem wählen, zum Beispiel Feuer, Wasser, Tier oder Panne
+- Passende Fahrzeuge festlegen
+- Minispiel wählen, zum Beispiel zählen, sortieren, zuordnen,
+  nachspuren, hören oder rechnen
+- Für jede Stufe Zahlenbereich oder Wörter eintragen
+- Sätze für die Stimme schreiben und anhören
+- In der Vorschau selbst durchspielen
+- Veröffentlichen, sofort oder zu einem festen Tag
+
+Vor dem Veröffentlichen prüft der Baukasten, ob das Level lösbar ist,
+ob jedes Bild da ist und ob jeder Satz vertont ist. Ein fehlerhaftes
+Level lässt sich mit einem Klick zurückziehen.
+
+
+11. ANDROID-APP OHNE PLAY STORE
+
+Die App kommt als APK-Datei von deiner eigenen Webseite. Ein Konto im
+Play Store ist dafür nicht nötig.
+
+Die App besteht aus zwei Teilen:
+
+Teil 1: Die Hülle (die APK)
+   Sie ist klein und ändert sich selten. Sie startet das Spiel im
+   Vollbild, spielt Ton ab, speichert den Spielstand und holt neue
+   Inhalte.
+
+Teil 2: Der Inhalt
+   Das ist das eigentliche Spiel: Level, Bilder, Stimmen, Minispiele
+   und Spielregeln. Er liegt auf deinem Server und wird in die App
+   geladen.
+
+Fast alles, was sich je ändert, steckt in Teil 2. Darum muss die APK
+im Alltag nicht neu installiert werden.
+
+
+12. UPDATES OHNE NEUES INSTALLIEREN
+
+Weg 1: Inhalte (der Normalfall)
+   1. Du veröffentlichst neue Level oder Verbesserungen.
+   2. Die App fragt beim Start deinen Server, ob es etwas Neues gibt.
+   3. Sie lädt nur das, was sich geändert hat, am besten im WLAN.
+   4. Beim nächsten Start ist es da. Niemand muss etwas antippen.
+
+Dabei gilt:
+- Ohne Internet läuft das Spiel mit dem weiter, was schon geladen ist.
+- Neues wird erst benutzt, wenn es vollständig geladen und geprüft ist.
+- Geht etwas schief, nimmt die App von selbst den vorigen Stand.
+- Inhalte sind digital unterschrieben. Fremde Dateien lehnt die App ab.
+- Der Spielstand des Kindes bleibt bei jedem Update erhalten.
+
+Weg 2: Die Hülle selbst (selten)
+   Nötig nur bei Änderungen an der Technik, zum Beispiel wenn eine neue
+   Android-Version das verlangt. Auch das kann die App selbst erledigen:
+
+- Ab Android 12 darf eine App sich selbst ohne Nachfrage aktualisieren,
+  wenn sie die passende Berechtigung hat und für eine ausreichend neue
+  Android-Version gebaut ist.
+- Google hebt diese Mindestversion mit jedem Android an. Die Hülle
+  sollte deshalb etwa einmal im Jahr erneuert werden.
+- Garantiert ist es nicht. Manchmal fragt Android trotzdem nach. Dann
+  reicht ein Tipp auf "Aktualisieren".
+- Auf Android 11 und älter ist dieser eine Tipp immer nötig.
+
+Einmal bleibt die Installation von Hand: beim allerersten Mal. Dabei
+fragt Android, ob Apps aus dieser Quelle erlaubt sind.
+
+Sehr wichtig: der Schlüssel
+   Jede APK wird mit einem geheimen Schlüssel unterschrieben. Geht er
+   verloren, nimmt kein Gerät mehr ein Update der Hülle an. Er muss
+   deshalb an zwei sicheren Orten liegen und darf nie öffentlich werden.
+
+
+13. GOOGLES NEUE REGEL FÜR APPS VON AUSSERHALB
+
+Google verlangt schrittweise, dass sich auch Entwickler ohne Play Store
+anmelden:
+
+- Seit dem 30.09.2026 gilt das in Brasilien, Indonesien, Singapur und
+  Thailand.
+- 2027 soll es weltweit kommen. Ein Datum für Deutschland habe ich
+  nicht gefunden.
+
+Für dich gibt es drei Wege:
+
+a) Kostenloses Konto für kleine Verteilung
+   Es ist gedacht für Schüler, Studenten, Hobby und Privates. Ein
+   Ausweis ist nicht nötig. Verlangt werden ein Google-Konto mit
+   Zwei-Schritt-Anmeldung und ein Zahlungsprofil für Name und Adresse.
+   Es reicht für bis zu 50 Geräte.
+
+b) Volles Entwicklerkonto außerhalb des Play Stores
+   Für beliebig viele Geräte. Dafür muss man seine Identität
+   nachweisen. Die Gebühr konnte ich nicht sicher nachlesen.
+
+c) Ohne Anmeldung
+   Google sieht dafür einen eigenen Weg mit zusätzlichen Warnungen und
+   Wartezeit vor (Letzteres laut Presse). Für Eltern ist das umständlich.
+
+Empfehlung: Für Familie und Testkinder mit a) beginnen. Vor einer
+öffentlichen Verteilung in Deutschland b) prüfen.
+
+Ausweg, falls es damit Ärger gibt: Weil der Inhalt aus Webtechnik
+besteht, läuft dasselbe Spiel auch im Browser. Man kann es von dort auf
+den Startbildschirm legen, ganz ohne APK.
+
+
+14. ELTERNBEREICH
+
+Er liegt hinter einer Sperre, die ein kleines Kind nicht löst: zwei
+Sekunden halten und eine Rechenaufgabe. Nur hier steht normaler Text.
+
+- Stufe für Mathe und Lesen
+- Spielzeit und Lautstärke
+- Was das Kind schon gut kann
+- Updates: nur im WLAN oder immer, Speicherplatz, aktuelle Version
+- Mehrere Kinder, jedes mit eigenem Tierbild statt Namen
+
+
+15. SICHERHEIT UND DATENSCHUTZ
+
+- Kein Chat, keine anderen Spieler, keine Links nach außen
+- Kein Konto nötig, der Spielstand bleibt auf dem Gerät
+- Keine Namen, Fotos oder Standortdaten
+- Die App spricht nur mit deinem Server, um Inhalte zu laden
+- Vor dem Start sollte jemand die Regeln für Kinderdaten rechtlich
+  prüfen
+
+
+16. VERTONUNG MIT ELEVENLABS
+
+- Zwei Stimmen: eine warme Erzählstimme und eine lustige für den Hund
+- Sätze mit höchstens acht Wörtern, langsam gesprochen
+- Umfang zum Start: rund 250 Sätze, grob geschätzt 12.000 Zeichen
+- Lob in vielen Varianten, damit es nicht eintönig wird
+- Alles wird einmal aufgenommen und gespeichert. Das Spielen selbst
+  verbraucht danach keine Credits.
+
+Damit neue Level wenig kosten:
+- Zahlen, Farben, Tiere, Fahrzeuge und Orte werden einmal als einzelne
+  Bausteine gesprochen und immer wieder verwendet.
+- Ein neues Level braucht dann meist nur 3 bis 6 neue Sätze.
+
+Zurzeit sind 588 Credits frei. Am 25. Januar werden sie erneuert, am
+26. Januar sind zuerst die elf Videos mit Sprecherstimme eingeplant.
+Mit dem Rest kann die Vertonung beginnen.
+
+
+17. UMSETZUNG IN SCHRITTEN
+
+Schritt 1: Probeversion
+   Drei Einsätze auf Stufe 1, dazu die APK mit automatischem Laden neuer
+   Inhalte. Zum Testen eine einfache Computerstimme.
+
+Schritt 2: Update-Probe
+   Ein neues Level veröffentlichen und prüfen, ob es auf dem Gerät von
+   selbst erscheint, auch nach Abbruch und ohne Internet.
+
+Schritt 3: Mit echten Kindern testen
+   Verstehen sie es ohne Hilfe?
+
+Schritt 4: Alle vier Stufen und zehn Einsätze
+
+Schritt 5: Level-Baukasten
+
+Schritt 6: Vertonung mit ElevenLabs, wenn die Sätze feststehen
+
+Schritt 7: Elternbereich, rechtliche Prüfung, Veröffentlichung
+
+
+18. OFFENE PUNKTE
+
+- Name und Aussehen des Spiels
+- Verteilung: nur Familie und Freunde oder öffentlich? Davon hängt ab,
+  welcher Weg aus Kapitel 13 passt.
+- Die Zuordnung der Lerninhalte zum Alter ist eine Einschätzung.
+  Lehrpläne unterscheiden sich je Bundesland. Eine Lehr- oder
+  Kita-Kraft sollte vor dem Bau darüberschauen.
+
+
+QUELLEN ZU KAPITEL 12 UND 13
+
+https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams
+https://developer.android.com/developer-verification/guides
+https://developer.android.com/developer-verification/guides/limited-distribution
