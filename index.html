@@ -67,6 +67,9 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .veh i{position:absolute;right:-2cqh;top:-3cqh;width:11cqh;height:11cqh;padding:1.6cqh;background:#fff;border:3px solid #2a2a3a;border-radius:50%}
 .veh.fw{background:#ffb3ad}.veh.rtw,.veh.heli{background:#ffd3a3}.veh.pol{background:#b5e6c3}
 .go{width:min(30cqh,13cqw);height:26cqh;padding:4cqh;background:#ffd23f;animation:pop .4s}
+.wahl{display:flex;align-items:center;gap:4cqh}
+/* Tablets und kurze Handys: Bild oben, Fahrzeuge darunter, sonst passt es nicht nebeneinander */
+@container (max-aspect-ratio:11/5){.wahl{flex-direction:column}.wahl .card{height:50cqh}.wahl .row{gap:3cqh}.wahl .veh{width:38cqh}}
 /* Fahrt */
 #road{position:absolute;left:0;right:0;bottom:9cqh;height:34cqh;background:#6b7280;border-top:3px solid #2a2a3a;border-bottom:3px solid #2a2a3a;touch-action:none}
 #road::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.6cqh dashed #fff}
@@ -1214,8 +1217,8 @@ function ring(){
 function choose(){
   const others=Object.keys(VEH).filter(k=>k!==M.right && !(M.right==='rtw'&&k==='heli') && !(M.right==='heli'&&k==='rtw'));
   const order=shuffle([M.right,...shuffle(others).slice(0,2)]); let done=false;
-  show(`<div class="card">${M.pic()}</div>
-    <div class="row">${order.map(k=>`<button class="btn veh ${k}" data-k="${k}" aria-label="${VEH[k].n}">${ART[k]()}<i>${ART[VEH[k].s]()}</i></button>`).join('')}</div>`);
+  show(`<div class="wahl"><div class="card">${M.pic()}</div>
+    <div class="row">${order.map(k=>`<button class="btn veh ${k}" data-k="${k}" aria-label="${VEH[k].n}">${ART[k]()}<i>${ART[VEH[k].s]()}</i></button>`).join('')}</div></div>`);
   say([M.call,M.ask]);
   arm(`.veh.${M.right}`, M.ask);
   stage.querySelectorAll('.veh').forEach(b=>b.onclick=()=>{

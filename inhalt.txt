@@ -1,11 +1,11 @@
-MEUCIQCX3+YjURiB+UPjIIjQKIYSESl63PXF0C40D89yXe4jNwIgOwCEgRFim71SsNVN2hU5lv5uqIjX/fCu83Jc9zgDfNE=
+MEUCID/KFoGX6veRHM1X55vZk4NDDtLO7iWQwfzS+JySs3YlAiEAgalxtRA0ltQfN27d506kMvCdo6pegVUhe/C1tDIVeQQ=
 {
-"version": 202612282220,
+"version": 202612282349,
 "minHuelle": 1,
 "dateien": {
 "index.html": {
-"sha256": "7f5701e8757d297d9dca26633fa812a8e51174e7f73adaaa681ce43276976f41",
-"groesse": 119008
+"sha256": "8250bdf83e4e02c7ad7987993de226c5ee4410592ed103e859b5c35e84a23fe0",
+"groesse": 119311
 },
 "voice/manifest.json": {
 "sha256": "1804ea1403c3e2a7c101492b0e3c5bdb285620d6e47c99df33ac791e6d603d86",
