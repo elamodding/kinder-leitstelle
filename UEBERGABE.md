@@ -130,8 +130,10 @@ echtem Gerät.
 - `Inhalt.java`: Laden, Prüfen und Zurückfallen (14 Tests, alle bestanden). `Hauptseite.java`: Anzeige und Brücke `KLApp`.
   `AppUpdate.java`: erneuert die App selbst.
 - Nach jeder Änderung am Spiel `tools/inhalt.py` ausführen, sonst passt `inhalt.txt` nicht mehr.
-- Noch nicht geprüft: Die APK ist noch nicht gebaut und auf keinem Gerät gelaufen. Es fehlt das Android-SDK
-  (`dl.google.com` ist in der Umgebung freigegeben).
+- Version 1.0 ist gebaut und unterschrieben, Lint meldet keine Fehler. Auf einem virtuellen Android 15 ließ sie sich installieren
+  und starten (Querformat, Vollbild).
+- Noch nicht geprüft: das Spiel in der App, Ton, Fingerbedienung und ein Update auf einem Gerät. In der Cloud-Umgebung
+  geht das nicht: Ohne Hardware-Beschleunigung stürzt dort Googles WebView ab, auch bei einer fast leeren Seite.
 - Updates kommen erst an, wenn Spiel und `inhalt.txt` auf `main` liegen.
 
 ## Noch nicht gebaut
