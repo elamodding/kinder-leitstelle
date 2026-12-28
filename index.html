@@ -36,6 +36,7 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 #ov{position:absolute;inset:0;z-index:20;background:#fffdf5;padding:4cqh 6cqh;overflow:auto;touch-action:pan-y;font-size:4.6cqh;color:#2a2a3a;display:flex;flex-direction:column;gap:2.4cqh}
 #ov[hidden]{display:none}
 #ov h2{margin:0;font-size:6.5cqh}
+#ov .ohead{display:flex;justify-content:space-between;align-items:center}
 #ov p{margin:0;font-size:6cqh}
 #ov .oline{display:flex;align-items:center;gap:3cqh}
 #ov .oline b{width:26cqh;flex:none}
@@ -1289,7 +1290,7 @@ const LEVELS=[[1,'★ 3 bis 4 Jahre'],[2,'★★ 5 bis 6 Jahre'],[3,'★★★ 1
 function parents(){
   const mins=Math.floor((Date.now()-startTs)/60000);
   const grp=(key,list)=>list.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${set[key]===v?'sel':''}">${l}</button>`).join('');
-  ov.innerHTML=`<h2>Elternbereich</h2>
+  ov.innerHTML=`<div class="ohead"><h2>Elternbereich</h2><button data-a="close" class="sel">Fertig</button></div>
     <div class="oline"><b>Mathe</b><div class="orow">${grp('ma',LEVELS)}</div></div>
     <div class="oline"><b>Sprache</b><div class="orow">${grp('le',LEVELS)}</div></div>
     <div class="oline"><b>Spielzeit</b><div class="orow">${grp('mins',[[10,'10 Min.'],[15,'15 Min.'],[20,'20 Min.'],[30,'30 Min.'],[0,'ohne Grenze']])}</div></div>
@@ -1297,8 +1298,7 @@ function parents(){
     <div class="oline"><b>Untertitel</b><div class="orow">${grp('cc',[[false,'aus'],[true,'an']])}</div></div>
     <div class="oline"><b>Heute</b><div class="orow"><span>${mins} Min. gespielt</span><button data-a="time">Zeit neu starten</button></div></div>
     <div class="oline"><b>Sticker</b><div class="orow"><span>${state.stickers} gesammelt</span><button data-a="reset">Sticker löschen</button></div></div>
-    <div class="oline"><b>Stimme</b><div class="orow"><span>${VO?'Aufnahmen geladen':'Computerstimme des Geräts (keine Aufnahmen gefunden)'}</span></div></div>
-    <div class="orow"><button data-a="close" class="sel">Fertig</button></div>`;
+    <div class="oline"><b>Stimme</b><div class="orow"><span>${VO?'Aufnahmen geladen':'Computerstimme des Geräts (keine Aufnahmen gefunden)'}</span></div></div>`;
   ov.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>{
     const k=x.dataset.set, v=x.dataset.v;
     if(k in skill&&set[k]!==+v){ skill[k]=0; streak[k]=0; try{localStorage.setItem('kl-koennen',JSON.stringify(skill))}catch(e){} }   /* neue Stufe beginnt leicht */
