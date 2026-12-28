@@ -146,6 +146,39 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .words .pk svg.a{max-width:100%}
 .pk.say{transform:scale(1.14);background:#fff3b0}
 .ank{height:40cqh;display:flex;justify-content:center}
+/* Aufgaben der Stufe 3 */
+.v3{display:flex;align-items:center;justify-content:center;gap:4cqh}
+.v3 .help{height:28cqh;display:flex;align-items:center}
+.v3:has(.tens){flex-direction:column;gap:2.5cqh}.v3:has(.tens) .help{height:auto}
+.eq{display:flex;align-items:center;gap:1.6cqh;font-size:17cqh;line-height:1;color:#2a2a3a}
+.eq u{text-decoration:none;font-weight:700}
+.eq .gap,.nrow .gap{min-width:17cqh;text-align:center;border:3px dashed #2a2a3a;border-radius:3cqh;background:#ffffffa0;color:#2a2a3a80}
+.eq .gap.in,.nrow .gap.in{border-style:solid;background:#ffd23f;color:#2a2a3a;animation:pop .4s}
+.tens{--c:min(11cqh,6.5cqw);display:grid;grid-template-columns:repeat(5,var(--c));gap:.6cqh}
+.tens:has(i:nth-child(11)){grid-template-columns:repeat(10,var(--c))}
+.tens i{height:var(--c);padding:.8cqh;border:2px solid #2a2a3a;border-radius:1.4cqh;background:#ffffff70;display:flex;align-items:center;justify-content:center}
+.tens i.a{background:#fff3b0}.tens i.b{background:#bfe3ff}.tens i.o{border-style:dashed;background:#fff}
+.tens i.x{background:linear-gradient(to top right,#0000 46%,#e5352b 46% 54%,#0000 54%),#fff}.tens i.x svg{opacity:.35}
+.tens svg.a,.nrow svg.a,.nsort svg.a,.see svg.a{max-width:100%}
+.nrow{display:flex;gap:2cqh}
+.nrow>div{width:min(22cqh,12cqw);height:38cqh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.5cqh}
+.nrow svg.a{height:18cqh}
+.nrow b{font-size:13cqh;line-height:17cqh;width:100%;text-align:center;background:#fff;border:3px solid #2a2a3a;border-radius:3cqh;color:#2a2a3a}
+.nsort .pk{width:min(34cqh,17cqw);height:52cqh}
+.nsort span{height:20cqh;display:flex;justify-content:center;max-width:100%}
+.pic3{display:flex;align-items:center;justify-content:center;gap:5cqh;height:42cqh}
+.see{height:36cqh;max-width:56cqh;display:flex;justify-content:center}
+.wd{font-weight:800;font-size:15cqh;line-height:1.15;white-space:nowrap}
+.big{background:#fff;border:3px solid #2a2a3a;border-radius:4cqh;padding:2cqh 6cqh}.big .wd{font-size:min(20cqh,8cqw)}
+.s0{color:#d3231a}.s1{color:#1f5fc0}
+.arcs{display:flex}.arcs i{width:5cqh;height:3.4cqh;border:1cqh solid #e5352b;border-top:0;border-radius:0 0 5cqh 5cqh}
+.arcs i:nth-child(even){border-color:#1f5fc0}
+.slots{display:flex;gap:1.5cqh}
+.slots i{min-width:22cqh;height:20cqh;padding:0 2cqh;border:3px dashed #2a2a3a;border-radius:3cqh;background:#ffffffc0;font-style:normal;font-weight:800;font-size:min(13cqh,6cqw);line-height:19cqh;text-align:center}
+.pk.sy{width:auto;min-width:min(26cqh,13cqw);height:26cqh;padding:0 3cqh}.pk.sy b{font-size:min(13cqh,6cqw);color:#2a2a3a}
+.pk.sy.in{opacity:.35}
+.pk.wc{width:auto;min-width:64cqh;height:14cqh;padding:0 4cqh}.pk.wc .wd{font-size:10.5cqh}
+.v2>.col{gap:1.8cqh}
 .crowd{display:flex;gap:2cqh;height:46cqh;align-items:flex-end}
 .crowd div{height:100%;animation:wave .7s ease-in-out infinite}
 .crowd div:nth-child(2){animation-delay:.15s;height:80%}.crowd div:nth-child(3){animation-delay:.3s}
@@ -170,7 +203,7 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 </div>
 <script>
 const $=s=>document.querySelector(s), stage=$('#stage');
-const NUM=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn'];
+const NUM=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn','zwanzig'];
 const Cap=s=>s[0].toUpperCase()+s.slice(1);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[rnd(0,a.length-1)];
@@ -284,7 +317,7 @@ let set={mins:15,vol:1,cc:false,ma:1,le:1};
 try{const s=JSON.parse(localStorage.getItem('kl-set')||'null'); if(s) set=Object.assign(set,s);}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('kl-set',JSON.stringify(set))}catch(e){}};
 let startTs=Date.now();
-/* Können innerhalb der Stufe 2 (0 bis 2), getrennt für Mathe und Sprache. Passt sich unbemerkt an. */
+/* Können innerhalb der Stufen 2 und 3 (0 bis 2), getrennt für Mathe und Sprache. Passt sich unbemerkt an. */
 let skill={ma:0,le:0}, streak={ma:0,le:0}, area=null, miss=0;
 try{const s=JSON.parse(localStorage.getItem('kl-koennen')||'null'); if(s) for(const k of ['ma','le']) if([0,1,2].includes(s[k])) skill[k]=s[k];}catch(e){}
 function rate(){
@@ -299,7 +332,7 @@ function rate(){
 const LINES=new Map();
 function R(k,t,v='erz'){ if(!LINES.has(t)) LINES.set(t,{v,k}); return t; }
 const Hn=t=>R('hint',t,'hund');
-const NUMS=['','Eins!','Zwei!','Drei!','Vier!','Fünf!','Sechs!','Sieben!','Acht!','Neun!','Zehn!'].map(t=>t&&R('num',t));
+const NUMS=['','Eins!','Zwei!','Drei!','Vier!','Fünf!','Sechs!','Sieben!','Acht!','Neun!','Zehn!','Elf!','Zwölf!','Dreizehn!','Vierzehn!','Fünfzehn!','Sechzehn!','Siebzehn!','Achtzehn!','Neunzehn!','Zwanzig!'].map(t=>t&&R('num',t));
 window.KL_LINES=()=>[...LINES].map(([t,o])=>({t,v:o.v,k:o.k}));
 
 /* ---------- Ton ---------- */
@@ -772,12 +805,185 @@ const STUFE2=[
  [moreTask('Wo sind mehr Schafe?','Wo sind weniger Schafe?',cluster(ART.sheep),'Alle Schafe sind zurück auf der Wiese!'), wordTask(false,'Schaf','Alle Schafe sind zurück auf der Wiese!')]
 ];
 STUFE2.forEach(([m2,l2],i)=>Object.assign(MISSIONS[i],{m2,l2}));
-/* Welche Aufgabe kommt dran? Ist Sprache auf Stufe 2, wechseln sich Mathe und Sprache ab. */
+/* ---------- Stufe 3 (1. Klasse): Plus und Minus bis 20, Zahlen ordnen, Buchstaben, Silben, kurze Wörter ---------- */
+const SLOW3=20000;
+const C3={
+  dots:R('wrong','Schau auf das Punktefeld und zähl nach.'), sum:R('task','Wie viele sind es zusammen?'), there:R('task','So viele sind schon da:'),
+  rowNo:R('wrong','Die passt hier nicht. Zähl der Reihe nach.'),
+  small:R('wrong','Es gibt noch eine kleinere Zahl.'),
+  letter:R('task','Mit welchem Buchstaben fängt das Wort an?'), listen:R('wrong','Hör noch mal genau hin.'),
+  count:R('task','Klatsch das Wort mit. Wie viele Silben hat es?'), clap:R('wrong','Klatsch noch mal mit. Zu jeder Silbe gehört ein Bogen.'),
+  build:R('task','Bau das Wort aus Silben!'), slow:R('wrong','Das passt noch nicht. Sprich das Wort ganz langsam.'),
+  read:R('task','Lies das Wort. Welches Bild passt dazu?'), word:R('task','Welches Wort passt zum Bild?'),
+  yes:R('praise','Genau richtig!'), well:R('praise','Richtig gelesen!')
+};
+/* Rechengeschichte x + y = s. Können 0: bis 10, 1: bis 20 ohne Zehnerübergang, 2: bis 20 mit Zehnerübergang */
+function numbers(){
+  if(skill.ma===0){ const s=rnd(4,10), y=rnd(1,s-1); return {s,x:s-y,y}; }
+  if(skill.ma===1){ const s=rnd(12,20), y=rnd(1,s-10); return {s,x:s-y,y}; }
+  const s=rnd(11,18), y=rnd(s-9,9); return {s,x:s-y,y};
+}
+/* Zwei Zehnerfelder; kind(i) sagt, wie Feld i aussieht: a, b, x (weggenommen), o (fehlt noch) oder leer */
+const field=(s,art,kind)=>`<div class="tens">${Array.from({length:s>10?20:10},(_,i)=>{ const k=i<s?kind(i):''; return `<i class="${k}">${k&&k!=='o'?art():''}</i>`; }).join('')}</div>`;
+/* how: plus (x + y = ?), minus (s − y = ?) oder miss (x + ? = s). q1 und q2 kommen vor den beiden Zahlen, q3 ist die Frage. */
+function calcTask(how,art,q1,q2,q3,end){
+  R('task',q1); R('task',q2); R('task',q3); R('end',end);
+  return ()=>{
+    const {s,x,y}=numbers(), a={plus:x,minus:s,miss:s}[how], b={plus:y,minus:y,miss:x}[how], want={plus:s,minus:x,miss:y}[how];
+    const n=v=>`<b data-n="${v}">${v}</b>`, gap='<b class="gap">?</b>';
+    const eq={plus:n(x)+'<u>+</u>'+n(y)+'<u>=</u>'+gap, minus:n(s)+'<u>−</u>'+n(y)+'<u>=</u>'+gap, miss:n(x)+'<u>+</u>'+gap+'<u>=</u>'+n(s)}[how];
+    const kind={plus:i=>i<x?'a':'b', minus:i=>i<x?'a':'x', miss:i=>i<x?'a':'o'}[how];
+    const show10=()=>$('.v3 .help').innerHTML=field(s,art,kind);
+    const line=[q1,NUMS[a],q2,NUMS[b],q3];
+    tPick({v:true, box:'nums', cls:'zc plain', want:String(want), ms:SLOW3, line, right:[NUMS[want],end],
+      left:`<div class="v3"><div class="help">${art()}</div><div class="eq">${eq}</div></div>`,
+      opts:[want,...near(want,1,20)].sort((p,q)=>p-q).map(v=>({k:String(v),html:`<b>${v}</b>`})),
+      wrong:k=>{ show10(); return [NUMS[k],C3.dots,q3]; },
+      onRight:()=>{ const g=$('.eq .gap'); g.textContent=want; g.classList.add('in'); }});
+    if(!skill.ma) show10();
+    stage.querySelectorAll('.eq [data-n]').forEach(e=>e.onclick=()=>say(NUMS[e.dataset.n]));
+  };
+}
+/* Eine Zahl fehlt in der Reihe */
+function rowTask(art,end,q){
+  R('task',q); R('end',end);
+  return ()=>{
+    const L=5, d=[1,pick([1,-1]),pick([2,-2])][skill.ma], hi=skill.ma?20:10, span=Math.abs(d)*(L-1), lo=rnd(skill.ma===1?4:1,hi-span);
+    const row=Array.from({length:L},(_,i)=>d>0?lo+i*d:lo+span+i*d), g=rnd(1,L-1), want=row[g];
+    tPick({v:true, box:'nums', cls:'zc plain', want:String(want), ms:SLOW3, line:q, right:[NUMS[want],end], wrong:k=>[NUMS[k],C3.rowNo],
+      left:`<div class="nrow">${row.map((v,i)=>`<div>${art()}<b class="${i===g?'gap':''}" data-n="${i===g?'':v}">${i===g?'?':v}</b></div>`).join('')}</div>`,
+      opts:shuffle([want,...shuffle([want-2,want-1,want+1,want+2].filter(v=>v>0&&v<=20&&!row.includes(v)).concat(row.includes(want+1)||row.includes(want-1)?[want-3,want+3,want+4,want-4].filter(v=>v>0&&v<=20&&!row.includes(v)):[])).slice(0,2)]).map(v=>({k:String(v),html:`<b>${v}</b>`})),
+      onRight:()=>{ const e=$('.nrow .gap'); e.textContent=want; e.classList.add('in'); }});
+    stage.querySelectorAll('.nrow b').forEach(e=>e.onclick=()=>{ if(e.dataset.n) say(NUMS[e.dataset.n]); });
+  };
+}
+/* Zahlen der Reihe nach antippen, die kleinste zuerst */
+function sortTask(q,art,end){
+  R('task',q); R('end',end);
+  return ()=>{
+    const all=Array.from({length:skill.ma?20:10},(_,i)=>i+1), t=rnd(1,8);
+    const set4=skill.ma<2?shuffle(all).slice(0,4):shuffle([t,t+10,...shuffle(all.filter(v=>v!==t&&v!==t+10)).slice(0,2)]), ord=[...set4].sort((a,b)=>a-b); let k=0;
+    show(`<div class="row nsort">${set4.map(v=>`<button class="btn pk zc plain" data-k="${v}"><span>${art()}</span><b>${v}</b></button>`).join('')}</div>`);
+    say(q); const next=()=>arm(`.pk[data-k="${ord[k]}"]`,q,SLOW3); next();
+    stage.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
+      if(k>=4||b.classList.contains('in')) return; const v=+b.dataset.k;
+      if(v===ord[k]){ b.classList.add('in'); k++; pling(k); if(k<4){ say(NUMS[v]); next(); } else finish([NUMS[v],end]); }
+      else { nope(); say([NUMS[v],C3.small]); }
+    });
+  };
+}
+
+/* Wörter in Silben. Bilder kommen aus WORT, dazu ein paar neue mit mehr Silben. */
+const PIC=Object.assign(Object.fromEntries(WORDS.map(w=>[w,WORT[w].p])),{ Auto:()=>ART.car(COL.rot), Blume:ART.flower, Telefon:ART.phone,
+  Luftballon:()=>ART.balloon(COL.rot), Hubschrauber:ART.heli, Regenbogen:ART.rainbow, Rettungswagen:ART.rtw });
+const SILB={};
+('Haus Maus Boot Brot Hund Mund Ton-ne Son-ne Kat-ze De-cke Schne-cke Bein Stein Kopf Topf Berg Zwerg Schlüs-sel Schüs-sel Kan-ne Ha-se Na-se Ho-se Do-se '+
+ 'Tisch Fisch Kuh Schuh Ohr Tor Feu-er-wehr Baum Ball Dra-chen Helm Kü-ken Arm Ap-fel Af-fe Am-pel Ted-dy Schaf Mond Herz Lei-ter '+
+ 'Au-to Blu-me Te-le-fon Luft-bal-lon Hub-schrau-ber Re-gen-bo-gen Ret-tungs-wa-gen').split(' ').forEach(s=>SILB[s.replace(/-/g,'')]=s.split('-'));
+const W3=Object.keys(SILB); W3.forEach(w=>R('word',w+'!'));
+/* Silben abwechselnd rot und blau, wie im Lesebuch */
+const colored=w=>`<span class="wd">${SILB[w].map((s,i)=>`<span class="s${i%2}">${s}</span>`).join('')}</span>`;
+/* Merkwort zu jedem Buchstaben. Nur Wörter, die so anfangen, wie der Buchstabe klingt. */
+const ABC={A:'Affe',B:'Ball',D:'Dose',F:'Feuerwehr',H:'Haus',K:'Katze',L:'Leiter',M:'Maus',N:'Nase',O:'Ohr',R:'Regenbogen',S:'Sonne',T:'Tisch'};
+const abc=l=>`${l} wie ${ABC[l]}!`; Object.keys(ABC).forEach(l=>R('word',abc(l)));
+const SOUND={B:'D',D:'BT',T:'D',M:'N',N:'M'};   /* klingen oder sehen zu ähnlich aus */
+const byLetter=W3.filter(w=>ABC[w[0]]&&!/^S[cpt]|^Au/.test(w));
+const POOL={ letter:()=>byLetter, count:()=>W3.filter(w=>skill.le||SILB[w].length<4),
+  build:()=>W3.filter(w=>skill.le>1?SILB[w].length>2:SILB[w].length===2),
+  read:()=>W3.filter(w=>!NOPIC.includes(w)&&(skill.le||w.length<=4)), word:()=>W3.filter(w=>!NOPIC.includes(w)&&(skill.le||w.length<=4)) };
+const NOPIC=['Feuerwehr'];   /* als Bild nicht eindeutig */
+/* Bilder, die nicht zusammen zur Wahl stehen, weil beide passen könnten */
+const CLASH=['Auto Rettungswagen','Bein Schuh','Kopf Mund','Kopf Nase','Kopf Ohr','Berg Stein','Kanne Topf','Dose Tonne'];
+const clash=(a,b)=>CLASH.includes([a,b].sort().join(' '));
+/* Ähnliche Wörter zum Verwechseln: gleicher Anfang oder gleicher Reim */
+function others(w,n){
+  const rest=W3.filter(x=>x!==w&&!NOPIC.includes(x)&&!clash(x,w)), rh=x=>WORT[x]&&WORT[w]&&WORT[x].r&&WORT[x].r===WORT[w].r;
+  const like=rest.filter(x=>x[0]===w[0]||rh(x)), far=rest.filter(x=>x[0]!==w[0]&&!rh(x)&&(skill.le||x.length<=5));
+  return (skill.le>1?shuffle(like).concat(shuffle(far)):shuffle(far)).slice(0,n);
+}
+const LES={
+  letter(w,right,next){
+    const l=w[0], n=skill.le?2:1, low=skill.le>1, line=[C3.letter,w+'!'];
+    const bad=shuffle(Object.keys(ABC).filter(x=>x!==l&&!(SOUND[l]||'').includes(x))).slice(0,n);
+    tPick({v:true, box:'nums', cls:'zc plain', left:pic3(w), want:l, ms:SLOW3, line, wrong:k=>[abc(k),C3.listen,w+'!'], right:[abc(l)].concat(right), next,
+      opts:shuffle([l,...bad]).map(x=>({k:x,html:`<b>${low?x.toLowerCase():x}</b>`}))});
+  },
+  count(w,right,next){
+    const n=SILB[w].length, arcs=k=>`<span class="arcs">${'<i></i>'.repeat(k)}</span>`;
+    const o=[n,...shuffle([1,2,3,4].filter(x=>x!==n&&Math.abs(x-n)<3)).slice(0,2)].sort();
+    tPick({v:true, box:'nums', cls:'zc', left:pic3(w,'<span class="wd">&nbsp;</span>'), want:String(n), ms:SLOW3, line:[C3.count,w+'!'],
+      wrong:()=>{ $('.pic3 .wd').outerHTML=colored(w); return [C3.clap,w+'!']; }, right:[NUMS[n],w+'!'].concat(right), next,
+      onRight:()=>$('.pic3 .wd').outerHTML=colored(w), opts:o.map(k=>({k:String(k),html:`<b>${k}</b>${arcs(k)}`}))});
+  },
+  build(w,right,next){
+    const syl=SILB[w], pool=[...new Set(W3.flatMap(x=>SILB[x]))].filter(s=>!syl.includes(s)&&!syl.some(t=>t.toLowerCase()===s.toLowerCase()));
+    /* Falsche Silben: nur klein geschriebene, und sie dürfen kein anderes Wort ergeben */
+    const extra=shuffle(pool.filter(s=>s[0]===s[0].toLowerCase()&&!W3.includes(syl[0]+s))).slice(0,skill.le&&syl.length<4?1:0);
+    let k=0; const line=[C3.build,w+'!'];
+    show(`<div class="v2">${pic3(w,`<div class="slots">${syl.map(()=>'<i></i>').join('')}</div>`)}<div class="row nums">${shuffle([...syl,...extra]).map(s=>`<button class="btn pk sy" data-k="${s}"><b>${s}</b></button>`).join('')}</div></div>`);
+    hearPic(w); say(line); const next1=()=>arm(`.pk[data-k="${syl[k]}"]:not(.in)`,line,SLOW3); next1();
+    stage.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
+      if(k>=syl.length||b.classList.contains('in')) return;
+      if(b.dataset.k!==syl[k]){ nope(); return say([C3.slow,w+'!']); }
+      const i=stage.querySelectorAll('.slots i')[k]; i.textContent=syl[k]; i.className='s'+k%2; b.classList.add('in'); k++; pling(k);
+      if(k<syl.length) return next1();
+      const r=[w+'!'].concat(right); if(next){ hintSel=null; rearm(); then(r,next); } else finish(r);
+    });
+  },
+  read(w,right,next){
+    const o=shuffle([w,...others(w,skill.le?2:1)]);
+    tPick({v:true, box:'words', left:`<div class="big">${colored(w)}</div>`, want:w, ms:SLOW3, line:C3.read, wrong:k=>[k+'!',C2.look,C3.read], right:[w+'!'].concat(right), next,
+      opts:o.map(x=>({k:x,html:PIC[x]()}))});
+  },
+  word(w,right,next){
+    const o=shuffle([w,...others(w,skill.le?2:1)]);
+    tPick({v:true, col:true, cls:'wc', left:pic3(w), want:w, ms:SLOW3, line:C3.word, wrong:k=>[k+'!',C2.look,C3.word], right:[w+'!'].concat(right), next,
+      opts:o.map(x=>({k:x,html:colored(x)}))});
+  }
+};
+const pic3=(w,under='')=>`<div class="pic3"><button class="see" data-w="${w}">${PIC[w]()}</button>${under}</div>`;
+const hearPic=()=>stage.querySelectorAll('.see').forEach(b=>b.onclick=()=>say(b.dataset.w+'!'));
+const cheers3={letter:'yes',count:'yes',build:'yes',read:'well',word:'well'};
+/* Zwei Runden: erst das Wort zum Einsatz, dann eine andere Übung mit einem zufälligen Wort */
+function readTask(kind,w,end){
+  R('end',end);
+  return ()=>{ LES[kind](w,[C3[cheers3[kind]],C2.more],()=>{
+    const k2=pick(Object.keys(LES).filter(k=>k!==kind)); LES[k2](pick(POOL[k2]().filter(x=>x!==w)),[C3[cheers3[k2]],end]); hearPic();
+  }); hearPic(); };
+}
+
+/* Zu jedem Einsatz eine Rechen- und eine Leseaufgabe, in derselben Reihenfolge wie MISSIONS */
+const pl=(art,q1,q2,end,q3=C3.sum)=>calcTask('plus',art,q1,q2,q3,end), mi=(...a)=>calcTask('minus',...a), fe=(...a)=>calcTask('miss',...a);
+const bal=()=>ART.balloon(COL.rot), STUFE3=[
+ [mi(ART.flame,'So viele Flammen brennen:','So viele sind schon aus:','Wie viele Flammen brennen noch?','Alle Flammen sind aus!'), readTask('letter','Feuerwehr','Alle Flammen sind aus!')],
+ [fe(ART.bucket,'Wir brauchen so viele Eimer:',C3.there,'Wie viele Eimer fehlen noch?','Zisch! Die Tonne ist gelöscht.'), readTask('build','Tonne','Zisch! Die Tonne ist gelöscht.')],
+ [sortTask('Jede Leiter hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',ART.ladder,'Die Katze kommt runter!'), readTask('read','Katze','Die Katze kommt runter!')],
+ [rowTask(bal,'Der Drachen ist wieder da!','Auf einem Luftballon fehlt die Zahl. Welche gehört dahin?'), readTask('build','Drachen','Der Drachen ist wieder da!')],
+ [mi(ART.bucket,'So viele Eimer Wasser sind im Keller:','So viele tragen wir raus:','Wie viele Eimer bleiben übrig?','Der Keller ist trocken!'), readTask('read','Haus','Der Keller ist trocken!')],
+ [pl(()=>ART.log(60),'So viele Holzstücke liegen links:','So viele liegen rechts:','Genau! Die Straße ist wieder frei.'), readTask('letter','Baum','Genau! Die Straße ist wieder frei.')],
+ [pl(ART.oil,'So viele Flecken sind auf der Straße:','So viele sind auf dem Gehweg:','Alle Flecken sind weg!'), readTask('word','Helm','Alle Flecken sind weg!')],
+ [pl(ART.duck,'So viele Küken sind schon bei Mama:','So viele sitzen noch im Gully:','Alle Küken sind bei Mama!'), readTask('count','Küken','Alle Küken sind bei Mama!')],
+ [rowTask(ART.fish,'Geschafft! Das Boot ist am Ufer.','Bei einem Fisch fehlt die Zahl. Welche gehört dahin?'), readTask('read','Boot','Geschafft! Das Boot ist am Ufer.')],
+ [fe(ART.plaster,'So viele Pflaster gehören in den Koffer:','So viele sind schon drin:','Wie viele Pflaster fehlen noch?','Das passt! Das Knie ist versorgt.'), readTask('word','Bein','Das passt! Das Knie ist versorgt.')],
+ [mi(ART.star,'So viele Sterne tanzen um den Kopf:','So viele sind schon weg:','Wie viele Sterne tanzen noch?','Ah, das kühlt. Schon viel besser!'), readTask('letter','Kopf','Ah, das kühlt. Schon viel besser!')],
+ [fe(ART.roll,'So viele Verbände brauchen wir:',C3.there,'Wie viele Verbände fehlen noch?','Der Verband sitzt!'), readTask('word','Arm','Der Verband sitzt!')],
+ [sortTask('Jede Decke hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',ART.blanket,'Schön warm! Danke für die große Decke.'), readTask('build','Decke','Schön warm! Danke für die große Decke.')],
+ [rowTask(ART.heli,'Gelandet! Der Wanderer fliegt mit nach Hause.','Welche Zahl fehlt auf dem Landeplatz?'), readTask('count','Hubschrauber','Gelandet! Der Wanderer fliegt mit nach Hause.')],
+ [rowTask(ART.foot,'Da ist der Teddy ja!','Folge den Spuren! Welche Zahl fehlt?'), readTask('build','Teddy','Da ist der Teddy ja!')],
+ [pl(ART.foot,'So viele Spuren sind auf dem Weg:','So viele sind auf der Wiese:','Wuff! Der Hund ist wieder da.'), readTask('read','Hund','Wuff! Der Hund ist wieder da.')],
+ [mi(ART.duck,'So viele Enten wollen rüber:','So viele sind schon drüben:','Wie viele Enten fehlen noch?','Alle Enten sind drüben!'), readTask('build','Ampel','Alle Enten sind drüben!')],
+ [sortTask('Tipp die Schlüssel der Reihe nach an, die kleinste Zahl zuerst!',()=>ART.key(),'Klick! Das Schloss ist offen.'), readTask('count','Schlüssel','Klick! Das Schloss ist offen.')],
+ [fe(ART.screw,'So viele Schrauben brauchen wir:','So viele sind schon fest:','Wie viele Schrauben fehlen noch?','Das Rad ist fest!'), readTask('build','Auto','Das Rad ist fest!')],
+ [mi(ART.sheep,'So viele Schafe sind ausgebüxt:','So viele sind schon wieder da:','Wie viele Schafe laufen noch herum?','Alle Schafe sind zurück auf der Wiese!'), readTask('word','Schaf','Alle Schafe sind zurück auf der Wiese!')]
+];
+STUFE3.forEach(([m3,l3],i)=>Object.assign(MISSIONS[i],{m3,l3}));
+
+/* Welche Aufgabe kommt dran? Ab Stufe 2 in Sprache wechseln sich Mathe und Sprache ab. */
 let turn=0;
 function runTask(){
   miss=0; area=set.ma>1?'ma':null;
-  const math=set.ma>1?M.m2:M.task;
-  if(set.le>1 && turn++%2){ area='le'; return M.l2(); }
+  const math=set.ma>1?M['m'+set.ma]:M.task;
+  if(set.le>1 && turn++%2){ area='le'; return M['l'+set.le](); }
   math();
 }
 MISSIONS.forEach(m=>{ if(m.call){ R('call',m.call); R('ask',m.ask); R('need',m.need); } });
@@ -872,7 +1078,7 @@ function gate(){
   ov.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>+x.dataset.o===a+b?parents():closeOv());
   ov.querySelector('[data-x]').onclick=closeOv;
 }
-const LEVELS=[[1,'★ 3 bis 4 Jahre'],[2,'★★ 5 bis 6 Jahre']];
+const LEVELS=[[1,'★ 3 bis 4 Jahre'],[2,'★★ 5 bis 6 Jahre'],[3,'★★★ 1. Klasse']];
 function parents(){
   const mins=Math.floor((Date.now()-startTs)/60000);
   const grp=(key,list)=>list.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${set[key]===v?'sel':''}">${l}</button>`).join('');
@@ -887,7 +1093,9 @@ function parents(){
     <div class="oline"><b>Stimme</b><div class="orow"><span>${VO?'Aufnahmen geladen':'Computerstimme des Geräts (keine Aufnahmen gefunden)'}</span></div></div>
     <div class="orow"><button data-a="close" class="sel">Fertig</button></div>`;
   ov.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>{
-    const k=x.dataset.set, v=x.dataset.v; set[k]=k==='cc'?v==='true':+v; saveSet();
+    const k=x.dataset.set, v=x.dataset.v;
+    if(k in skill&&set[k]!==+v){ skill[k]=0; streak[k]=0; try{localStorage.setItem('kl-koennen',JSON.stringify(skill))}catch(e){} }   /* neue Stufe beginnt leicht */
+    set[k]=k==='cc'?v==='true':+v; saveSet();
     if(master) master.gain.value=set.vol; setCap(); parents();
   });
   ov.querySelector('[data-a="time"]').onclick=()=>{ startTs=Date.now(); const night=$('#app').classList.contains('night'); parents(); if(night){ closeOv(); ring(); } };

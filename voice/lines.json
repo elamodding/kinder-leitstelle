@@ -50,6 +50,56 @@
 "k": "num"
 },
 {
+"t": "Elf!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Zwölf!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Dreizehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Vierzehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Fünfzehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Sechzehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Siebzehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Achtzehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Neunzehn!",
+"v": "erz",
+"k": "num"
+},
+{
+"t": "Zwanzig!",
+"v": "erz",
+"k": "num"
+},
+{
 "t": "Feuerwehrauto!",
 "v": "erz",
 "k": "veh"
@@ -1486,6 +1536,371 @@
 },
 {
 "t": "Wo sind weniger Schafe?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Schau auf das Punktefeld und zähl nach.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wie viele sind es zusammen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon da:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Die passt hier nicht. Zähl der Reihe nach.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Es gibt noch eine kleinere Zahl.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Mit welchem Buchstaben fängt das Wort an?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Hör noch mal genau hin.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Klatsch das Wort mit. Wie viele Silben hat es?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Klatsch noch mal mit. Zu jeder Silbe gehört ein Bogen.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Bau das Wort aus Silben!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das passt noch nicht. Sprich das Wort ganz langsam.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Lies das Wort. Welches Bild passt dazu?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welches Wort passt zum Bild?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Genau richtig!",
+"v": "erz",
+"k": "praise"
+},
+{
+"t": "Richtig gelesen!",
+"v": "erz",
+"k": "praise"
+},
+{
+"t": "Auto!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Blume!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Telefon!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Luftballon!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "Regenbogen!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "A wie Affe!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "B wie Ball!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "D wie Dose!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "F wie Feuerwehr!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "H wie Haus!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "K wie Katze!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "L wie Leiter!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "M wie Maus!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "N wie Nase!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "O wie Ohr!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "R wie Regenbogen!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "S wie Sonne!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "T wie Tisch!",
+"v": "erz",
+"k": "word"
+},
+{
+"t": "So viele Flammen brennen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon aus:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Flammen brennen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wir brauchen so viele Eimer:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Eimer fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Jede Leiter hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Auf einem Luftballon fehlt die Zahl. Welche gehört dahin?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Eimer Wasser sind im Keller:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele tragen wir raus:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Eimer bleiben übrig?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Holzstücke liegen links:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele liegen rechts:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Flecken sind auf der Straße:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind auf dem Gehweg:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Küken sind schon bei Mama:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sitzen noch im Gully:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bei einem Fisch fehlt die Zahl. Welche gehört dahin?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Pflaster gehören in den Koffer:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon drin:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Pflaster fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Sterne tanzen um den Kopf:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon weg:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Sterne tanzen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Verbände brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Verbände fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Jede Decke hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welche Zahl fehlt auf dem Landeplatz?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Folge den Spuren! Welche Zahl fehlt?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Spuren sind auf dem Weg:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind auf der Wiese:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Enten wollen rüber:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon drüben:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Enten fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp die Schlüssel der Reihe nach an, die kleinste Zahl zuerst!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Schrauben brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon fest:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Schrauben fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Schafe sind ausgebüxt:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon wieder da:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Schafe laufen noch herum?",
 "v": "erz",
 "k": "task"
 },

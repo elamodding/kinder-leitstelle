@@ -7,17 +7,18 @@ Eigenes Spiel, unabhängig von Leitstelle-Live. Das Konzept steht in `docs/KONZE
 
 ## Stand
 
-Spielbar sind Stufe 1 (etwa 3 bis 4 Jahre) und Stufe 2 (etwa 5 bis 6 Jahre):
+Spielbar sind Stufe 1 (etwa 3 bis 4 Jahre), Stufe 2 (etwa 5 bis 6 Jahre) und Stufe 3 (1. Klasse):
 
 - 21 Einsätze: 9 Feuerwehr, 5 Rettung (einer mit Hubschrauber), 6 Polizei, dazu die Notruf-Übung 112
 - Aufgabenarten: zählen, mitzählen, Formen, Farben, groß und klein, ziehen
 - Stufe 2: zählen bis 10, mehr und weniger, Muster, ordnen, Ziffern, Reime, Anlaute
+- Stufe 3: Plus und Minus bis 20, Zahlen ordnen, Buchstaben, Silben, kurze Wörter lesen
 - Stickerheft mit 32 Stickern
 - Elternbereich (Zahnrad zwei Sekunden halten, dann Rechenaufgabe): Stufe für Mathe und Sprache, Spielzeit, Lautstärke, Untertitel
 - Spielzeit-Grenze: danach geht die Sonne unter und die Fahrzeuge schlafen
 - Stimme: Aufnahmen aus `voice/`, sonst die Computerstimme des Geräts
 
-Noch nicht gebaut: Stufen 3 und 4, Level-Baukasten, Android-Hülle (APK) mit Nachladen, gemalte Stadt als Übersicht.
+Noch nicht gebaut: Stufe 4, Level-Baukasten, Android-Hülle (APK) mit Nachladen, gemalte Stadt als Übersicht.
 
 ## Starten
 
