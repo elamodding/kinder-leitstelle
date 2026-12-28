@@ -49,22 +49,23 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
 Nicht geprüft: Ziehen per Finger auf echtem Gerät (vor allem im gedrehten Hochformat), Ton auf
 echtem Gerät.
 
-## Offen: Vertonung mit ElevenLabs
+## Vertonung mit ElevenLabs (fertig, Klang noch abzunehmen)
 
 - Erzählerin: Lola – Kids Adventures, `yWJ7hVkexxVG70fCINyw`
 - Feuerwehrhund: Kevin – Happy & Friendly, `Tdw3mwY0G0cBmz5tx5Nn`
 - Stil: Modell `eleven_v4` mit deutschen Regie-Tags, z. B. `[mitfühlend, besorgt]`,
   `[warm, ermutigend]`, `[fröhlich, stolz]`. Gut verständlich und empathisch.
   Die Stimme Kunibert wurde abgelehnt (lispelt).
-- Probelauf fertig: 30 von 209 Zeilen liegen in `voice/`, der Mülltonnen-Einsatz ist komplett vertont.
-  Im Browser durchgespielt (automatisch): alle Zeilen kamen als Aufnahme. Klang noch nicht vom Nutzer abgenommen.
+- Alle 209 Zeilen liegen in `voice/` (4,9 MB, gut 6 Minuten), `voice/manifest.json` ist vollständig.
+  Geprüft: alle Dateien lassen sich im Browser laden, jeder Schnitt passt laut Wortzeiten zur Zeile, der
+  Mülltonnen-Einsatz läuft ganz mit Aufnahmen. Aussprache und Klang hat noch niemand komplett abgehört.
 - Der Download geht: `elevenlabsusercontent.com` ist in der Umgebung freigegeben.
-- Verfahren: viele Zeilen einer Stimme in eine Generierung (`generations_count` 1), getrennt mit
-  `[long pause]`, Regie-Tag vor jedem Wechsel des Tonfalls. Die Statusabfrage liefert Wortzeiten; daraus
-  `[[Text, Anfang, Ende], ...]` als JSON schreiben und `python3 tools/cut_voice.py aufnahme.mp3 zeiten.json`
-  aufrufen. Das schneidet, gleicht die Lautstärke an und ergänzt `voice/manifest.json`.
-- Kosten im Probelauf: 571 Credits für 30 Zeilen. Die übrigen 179 kosten grob 3.400.
-- Solange Zeilen fehlen, wechselt das Spiel zwischen Aufnahme und Gerätestimme.
+- Neue oder geänderte Zeilen: `tools/export_lines.py`, dann mehrere Zeilen einer Stimme in eine Generierung
+  (`generations_count` 1), getrennt mit `[long pause]`, Regie-Tag vor jedem Wechsel des Tonfalls. Texte als
+  JSON-Liste `[Text, Text, ...]` speichern und `python3 tools/cut_voice.py aufnahme.mp3 texte.json` aufrufen.
+  Das findet die Grenzen, schneidet, gleicht die Lautstärke an und ergänzt das Manifest.
+- Eine Zeile neu aufnehmen geht genauso: Sie behält ihre Datei und wird überschrieben.
+- Kosten insgesamt: 4.346 Credits.
 - Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt.
 
 ## Noch nicht gebaut
