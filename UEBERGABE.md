@@ -12,7 +12,7 @@ Alles ohne Lesen, im Querformat, flacher 2D-Zeichenstil (kein 3D, keine Emojis).
 
 - `index.html`: das ganze Spiel in einer Datei (HTML, CSS, JS, alle Grafiken als Inline-SVG, kein Build)
 - `docs/KONZEPT.txt`: das vollständige Konzept (18 Kapitel)
-- `voice/lines.json`: alle 433 Sprechzeilen (10.278 Zeichen) mit Stimme (`erz`/`hund`) und Art
+- `voice/lines.json`: alle 652 Sprechzeilen (15.394 Zeichen) mit Stimme (`erz`/`hund`) und Art
 - `voice/README.md`: Format der `manifest.json` (`{ "Text": "001.mp3" }`)
 - `tools/cut_voice.py`: zerschneidet Sammelaufnahmen in einzelne Zeilen und pflegt das Manifest
 - `tools/export_lines.py`: erzeugt die Zeilenliste neu (Playwright, ruft `KL_LINES()` auf)
@@ -33,7 +33,7 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
 
 ## Fertig (Stufe 2, etwa 5 bis 6 Jahre)
 
-- Im Elternbereich getrennt wählbar: „Mathe“ und „Sprache“ mit ★ bis ★★★. Grundeinstellung ist überall ★.
+- Im Elternbereich getrennt wählbar: „Mathe“ und „Sprache“ mit ★ bis ★★★★. Grundeinstellung ist überall ★.
 - Alle 20 Einsätze haben je eine Mathe- und eine Sprachaufgabe der Stufe 2 (`STUFE2`), die 112-Übung hat `dial2`.
 - Mathe: zählen und Zahl wählen bis 10, mehr oder weniger, Muster fortsetzen, der Größe nach ordnen,
   genau so viele holen, Ziffern erkennen
@@ -60,6 +60,19 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
 - Offen: Auch diese Aufgaben hat noch keine Lehrkraft geprüft (Silbentrennung, Merkwörter, Schrift: Das kleine a
   sieht je nach Gerät anders aus als in der Schule).
 
+## Fertig (Stufe 4, 2. Klasse)
+
+- Alle 20 Einsätze haben je eine Rechen- und eine Leseaufgabe (`STUFE4`). Die 112-Übung ist dieselbe wie in Stufe 2.
+- Mathe: Plus, Minus, „Wie viele fehlen noch?“ und Zahlenreihen bis 100 (Geschichten aus Stufe 3), Einmaleins, Uhr,
+  Geld passend legen, Zahlen ordnen (auch 47 und 74)
+- Schwierigkeit Rechnen: ohne Zehnerübergang, dann mit, dann zwei zweistellige Zahlen. Hilfe: Zehnerstangen und Punkte
+- Einmaleins: 2er, 5er und 10er, dann bis zum 5er, dann alles. Uhr: volle und halbe Stunden, dann Viertelstunden, dann
+  Digitaluhr bis 24 Uhr (Sonne heißt 7 bis 18 Uhr, Mond 19 bis 6 Uhr)
+- Lesen: 20 Sätze mit je drei Varianten: passendes Bild finden, Wort im Satz ergänzen, „Stimmt das?“. Vorgelesen wird
+  der Satz erst nach dem zweiten Fehler oder nach der Lösung.
+- Offen: Keine Lehrkraft hat die Aufgaben geprüft. „Viertel nach/vor“ ist fest eingestellt, in manchen Gegenden sagt
+  man „viertel zwei“ und „drei viertel zwei“.
+
 ## Aufbau im Code
 
 - `ring()` → `choose()` → `drive()` → `runTask()` → `cheer()` → `wache(true)` → `ring()`
@@ -69,6 +82,8 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
   Wörter mit Bild, Anlaut und Reimgruppe stehen in `WORT`
 - Stufe 3: `calcTask`, `rowTask`, `sortTask`, `readTask` (mit `LES`); Silben in `SILB`, Buchstaben-Merkwörter in `ABC`,
   Bilder, die sich verwechseln lassen, in `CLASH`
+- Stufe 4: `calcTask`, `rowTask`, `sortTask` rechnen ab Stufe 4 bis 100 (`numbers100`); neu sind `mulTask`, `clockTask`,
+  `payTask`, `sentTask`; Sätze mit Bildern in `TEXT`, Übungsarten in `SENT`
 - `#play` hält das Spielfeld bei höchstens 16:9, damit auf 4:3-Tablets nichts abgeschnitten wird
 - Sprechzeilen werden beim Definieren mit `R(art, text, stimme)` registriert; `window.KL_LINES()` gibt sie aus
 - `say(teile)` spielt Aufnahmen aus `voice/manifest.json`; fehlt eine, spricht die Gerätestimme (de-DE)
@@ -80,8 +95,8 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
 - Screenshots aller Bildschirme im Querformat
 - Automatischer Durchlauf aller 21 Einsätze ohne Fehler, keine unregistrierten Sprechzeilen
 - Stufe 2: alle Aufgaben in allen drei Schwierigkeiten automatisch gelöst, mit und ohne falsche Antworten
-- Stufe 3: ebenso, mit zufälligen Wörtern und Zahlen mehrfach wiederholt
-- Screenshots der Aufgaben der Stufen 2 und 3 in 844×390 und 1024×768
+- Stufen 3 und 4: ebenso, mit zufälligen Wörtern und Zahlen mehrfach wiederholt
+- Screenshots der Aufgaben der Stufen 2 bis 4 in 844×390 und 1024×768
 
 Nicht geprüft: Ziehen per Finger auf echtem Gerät (vor allem im gedrehten Hochformat), Ton auf
 echtem Gerät.
@@ -93,9 +108,9 @@ echtem Gerät.
 - Stil: Modell `eleven_v4` mit deutschen Regie-Tags, z. B. `[mitfühlend, besorgt]`,
   `[warm, ermutigend]`, `[fröhlich, stolz]`. Gut verständlich und empathisch.
   Die Stimme Kunibert wurde abgelehnt (lispelt).
-- Klang der Stufen 1 und 2 ist nach Hörproben abgenommen. Die 83 Zeilen der Stufe 3 (gleiche Stimmen) sind noch nicht
+- Klang der Stufen 1 bis 3 ist nach Hörproben abgenommen. Die 219 Zeilen der Stufe 4 (gleiche Stimmen) sind noch nicht
   abgehört.
-- Alle 433 Zeilen liegen in `voice/` (10 MB, gut 12 Minuten), `voice/manifest.json` ist vollständig.
+- Alle 652 Zeilen liegen in `voice/` (15 MB, gut 18 Minuten), `voice/manifest.json` ist vollständig.
   Geprüft: alle Dateien lassen sich im Browser laden, der Mülltonnen-Einsatz
   läuft ganz mit Aufnahmen. Aussprache und Klang hat noch niemand komplett abgehört.
 - Der Download geht: `elevenlabsusercontent.com` ist in der Umgebung freigegeben.
@@ -106,12 +121,11 @@ echtem Gerät.
 - Eine Zeile neu aufnehmen geht genauso: Sie behält ihre Datei und wird überschrieben.
 - Vorsicht: Die Stimme sagt manchmal ein Wort doppelt, dann verrutschen die Schnitte. Auffällig lange oder kurze
   Dauern in der Ausgabe prüfen und die Zeiten notfalls von Hand angeben.
-- Kosten insgesamt: rund 8.450 Credits.
+- Kosten insgesamt: rund 12.600 Credits.
 - Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt.
 
 ## Noch nicht gebaut
 
-- Stufe 4 (2. Klasse)
 - Level-Baukasten
 - Android-APK mit Inhalts-Updates
 - Gemalte Stadtübersicht
