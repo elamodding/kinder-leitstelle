@@ -11,8 +11,8 @@ android {
         applicationId 'io.github.elamodding.kleineleitstelle'
         minSdk 22   // Fire OS 5
         targetSdk 36
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
         buildConfigField 'String', 'SERVER', '"https://raw.githubusercontent.com/elamodding/kinder-leitstelle/main/"'
         buildConfigField 'String', 'INHALT_SCHLUESSEL', "\"${file("$rootDir/inhalt-schluessel.txt").text.replaceAll(/\s/, '')}\""
     }

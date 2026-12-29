@@ -9,8 +9,8 @@ Das ganze Spiel ist schon eingebaut und läuft ohne Internet.
 2. `python3 tools/inhalt.py --schluessel ORDNER` schreibt und unterschreibt `inhalt.txt`.
 3. Alles zusammen auf den Zweig `main` bringen.
 
-Die App fragt beim Start nach, höchstens alle sechs Stunden, und lädt nur geänderte Dateien. Das Neue ist beim nächsten
-Start da. Voreingestellt ist „nur im WLAN“ (Elternbereich). Startet ein neuer Inhalt nicht, nimmt die App von selbst den
+Die App fragt beim Öffnen nach, höchstens alle sechs Stunden, und ab Version 1.3 auch etwa zweimal am Tag im Hintergrund
+(`Hintergrund.java`). Sie lädt nur geänderte Dateien. Das Neue ist beim nächsten Start da, ab 1.3 auch nach fünf Minuten Pause. Voreingestellt ist „nur im WLAN“ (Elternbereich). Startet ein neuer Inhalt nicht, nimmt die App von selbst den
 vorigen. Ältere Stände lehnt sie ab: Zum Zurückziehen den alten Stand mit neuer `inhalt.txt` veröffentlichen.
 
 Quelle ist `raw.githubusercontent.com/…/main/`, eingestellt als `SERVER` in `app/build.gradle`. GitHub sieht dabei die

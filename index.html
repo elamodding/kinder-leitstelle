@@ -43,6 +43,8 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 #bar button{width:17cqh;height:17cqh;padding:2.5cqh;border-radius:4cqh;background:#fff;border:3px solid #2a2a3a;box-shadow:0 .9cqh 0 #2a2a3a}
 #bar .sp{flex:1}
 #bar #par{width:12cqh;height:12cqh;padding:1.6cqh;opacity:.55;transition:opacity .2s,transform 2s linear}
+#bar #par.neu{position:relative;opacity:.9}
+#bar #par.neu::after{content:'';position:absolute;right:0;top:0;width:3.6cqh;height:3.6cqh;border-radius:50%;background:#e5484d}
 #bar #par.hold{opacity:1;transform:rotate(180deg)}
 #app.night #bg{opacity:0}
 #app.night{background:linear-gradient(#1f2a55 0 58%,#2f6b3a 58% 100%)}
@@ -1715,7 +1717,8 @@ function appRows(){
     <div class="oline"><b>Version</b><div class="orow"><span>App ${i.app}, Inhalt vom ${d}</span>${i.appNeu?'<button data-a="appneu" class="sel">App aktualisieren</button>':''}</div></div>`;
 }
 /* Die Hülle ruft das auf, wenn sich der Stand der Updates ändert */
-window.KL_APP=()=>{ const e=document.getElementById('appst'); if(!e||ov.hidden) return; if(appInfo().appNeu&&!ov.querySelector('[data-a="appneu"]')) parents(); else e.textContent=appInfo().status||''; };
+const punkt=()=>par.classList.toggle('neu',!!(APP&&appInfo().appNeu));
+window.KL_APP=()=>{ punkt(); const e=document.getElementById('appst'); if(!e||ov.hidden) return; if(appInfo().appNeu&&!ov.querySelector('[data-a="appneu"]')) parents(); else e.textContent=appInfo().status||''; };
 /* Im Hintergrund ist Ruhe */
 document.addEventListener('visibilitychange',()=>{ if(ac) try{ document.hidden?ac.suspend():ac.resume(); }catch(e){} });
 

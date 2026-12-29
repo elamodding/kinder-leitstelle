@@ -46,7 +46,8 @@ public class InhaltTest {
         m.put("inhalt.txt", o.toByteArray()); return m;
     }
     private void serverHat(Map<String, byte[]> m) { server.clear(); server.putAll(m); }
-    private Inhalt start() throws IOException { return new Inhalt(tmp.getRoot(), p -> { byte[] b = app.get(p); if (b == null) throw new FileNotFoundException(p); return new ByteArrayInputStream(b); }, k.getPublic(), 1); }
+    private Inhalt start() throws IOException { return auf(false); }
+    private Inhalt auf(boolean nurLaden) throws IOException { return new Inhalt(tmp.getRoot(), p -> { byte[] b = app.get(p); if (b == null) throw new FileNotFoundException(p); return new ByteArrayInputStream(b); }, k.getPublic(), 1, nurLaden); }
     private static String lies(Inhalt i, String p) throws IOException { try (InputStream in = i.oeffne(p)) { return in == null ? null : new String(in.readAllBytes(), StandardCharsets.UTF_8); } }
     private void neu(long v, String text) throws Exception { serverHat(stand(v, 1, null, k, "index.html", text, "voice/001.mp3", "ton")); }
     private void scheitert(Inhalt i) { try { i.aktualisiere(url); fail("hätte scheitern müssen"); } catch (IOException e) { /* gut */ } }
@@ -60,6 +61,20 @@ public class InhaltTest {
         Inhalt n = start();
         assertEquals("neu", lies(n, "index.html")); assertEquals("ton", lies(n, "voice/001.mp3")); assertNull(lies(n, "geheim.txt"));
         n.bestaetigt(); for (int z = 0; z < 5; z++) assertEquals(11, start().version());
+    }
+    @Test public void hintergrundLaedtOhneZuWechselnUndOhneZuZaehlen() throws Exception {
+        Inhalt spiel = start(); neu(11, "neu");
+        assertEquals(Inhalt.Ergebnis.GELADEN, auf(true).aktualisiere(url));
+        assertTrue(spiel.wartetNeues()); assertEquals("alt", lies(spiel, "index.html"));
+        for (int z = 0; z < 5; z++) assertEquals(Inhalt.Ergebnis.AKTUELL, auf(true).aktualisiere(url));
+        Inhalt n = start(); assertEquals("neu", lies(n, "index.html")); n.bestaetigt();
+        neu(12, "neuer"); assertEquals(Inhalt.Ergebnis.GELADEN, auf(true).aktualisiere(url));
+        assertEquals("neu", lies(n, "index.html")); assertEquals("ton", lies(n, "voice/001.mp3"));
+        assertEquals("neuer", lies(start(), "index.html"));
+    }
+    @Test public void hintergrundHoltGesperrtesNichtNochmal() throws Exception {
+        neu(11, "kaputt"); auf(true).aktualisiere(url); Inhalt n = start(); assertTrue(n.zurueck());
+        assertEquals(Inhalt.Ergebnis.AKTUELL, auf(true).aktualisiere(url)); assertEquals("alt", lies(start(), "index.html"));
     }
     @Test public void ohneServerLaeuftDasAlte() throws Exception {
         Inhalt i = start(); scheitert(i); srv.stop(0); scheitert(i); assertEquals("alt", lies(start(), "index.html"));

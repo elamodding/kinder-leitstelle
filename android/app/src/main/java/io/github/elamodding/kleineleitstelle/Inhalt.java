@@ -67,13 +67,15 @@ final class Inhalt {
     private volatile Stand aktiv;
     volatile Huelle neueHuelle;
 
-    Inhalt(File ordner, Quelle mitgeliefert, PublicKey schluessel, int huelle) throws IOException {
+    /** nurLaden: für den Hintergrund. Holt Neues, wechselt aber nie den Stand und zählt keinen Startversuch. */
+    Inhalt(File ordner, Quelle mitgeliefert, PublicKey schluessel, int huelle, boolean nurLaden) throws IOException {
         this.ordner = ordner; this.teile = new File(ordner, "teile"); this.mitgeliefert = mitgeliefert;
         this.schluessel = schluessel; this.huelle = huelle;
         if (!teile.isDirectory() && !teile.mkdirs()) throw new IOException("Ordner fehlt: " + teile);
         try (InputStream in = mitgeliefert.oeffne(LISTE)) { basis = lies(alles(in, MAX_LISTE)); }
         for (Datei d : basis.dateien.values()) basisTeile.add(d.sha);
-        aktiv = waehle();
+        Stand da = nurLaden ? gespeichert("stand.txt") : null;
+        aktiv = !nurLaden ? waehle() : da != null ? da : basis;
     }
 
     long version() { return aktiv.version; }

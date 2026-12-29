@@ -2,6 +2,7 @@ package io.github.elamodding.kleineleitstelle;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
@@ -31,6 +32,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
 import java.security.PublicKey;
 import java.security.spec.X509EncodedKeySpec;
@@ -47,18 +49,21 @@ public final class Hauptseite extends Activity {
     private static final String TAG = "Leitstelle";
     /** Von Google für App-Inhalte reservierte Adresse. Sie darf sich nie ändern: Daran hängt der Spielstand. */
     private static final String HOST = "appassets.androidplatform.net", SEITE = "https://" + HOST + "/index.html";
-    private static final long SUCHPAUSE = 6 * 3600_000L, STARTZEIT = 15_000L;
+    private static final long SUCHPAUSE = 6 * 3600_000L, WEG_GENUG = 5 * 60_000L, STARTZEIT = 15_000L;
     private static final int MIN_WEBVIEW = 59;   /* ältere kennen die nötigen CSS-Regeln nicht, getestet ab Chrome 59 */
 
     /** Ein Arbeiter für alle Fenster, damit nie zwei Updates gleichzeitig laufen. */
-    private static final ExecutorService arbeiter = Executors.newSingleThreadExecutor();
+    static final ExecutorService arbeiter = Executors.newSingleThreadExecutor();
+
+    /** Solange jemand spielt, darf sich die App nicht erneuern */
+    static volatile boolean sichtbar;
 
     private final Handler uhr = new Handler(Looper.getMainLooper());
     private SharedPreferences merker;
     private FrameLayout rahmen;
     private WebView web;
     private Inhalt inhalt;
-    private long letzteSuche = -SUCHPAUSE, letztesZurueck;
+    private long letzteSuche = -SUCHPAUSE, letztesZurueck, wegSeit;
     private volatile String status = "";
     private volatile File appNeu;
     private final Runnable startWaechter = () -> { if (inhalt.zurueck()) { Log.w(TAG, "Neuer Inhalt startet nicht, nehme den vorigen"); baueSeite(); } };
@@ -84,10 +89,16 @@ public final class Hauptseite extends Activity {
         setContentView(rahmen);
         vollbild();
         try {
-            PublicKey k = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.decode(BuildConfig.INHALT_SCHLUESSEL, Base64.DEFAULT)));
-            inhalt = new Inhalt(new File(getFilesDir(), "inhalt"), p -> getAssets().open("spiel/" + p), k, BuildConfig.VERSION_CODE);
+            inhalt = oeffneInhalt(this, false);
         } catch (Exception e) { Log.e(TAG, "Inhalt fehlt", e); hinweis("Das Spiel ist beschädigt. Bitte installiere die App neu."); return; }
         baueSeite();
+        Hintergrund.plane(this);
+    }
+
+    static Inhalt oeffneInhalt(Context c, boolean nurLaden) throws IOException, GeneralSecurityException {
+        PublicKey k = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.decode(BuildConfig.INHALT_SCHLUESSEL, Base64.DEFAULT)));
+        android.content.res.AssetManager a = c.getApplicationContext().getAssets();
+        return new Inhalt(new File(c.getFilesDir(), "inhalt"), p -> a.open("spiel/" + p), k, BuildConfig.VERSION_CODE, nurLaden);
     }
 
     private void hinweis(String text) {
@@ -171,7 +182,8 @@ public final class Hauptseite extends Activity {
         android.net.NetworkInfo n = cm.getActiveNetworkInfo(); return n != null && n.isConnected();
     }
 
-    private boolean nurWlan() { return merker.getBoolean("nurWlan", true); }
+    private boolean nurWlan() { return nurWlan(this); }
+    static boolean nurWlan(Context c) { return c.getSharedPreferences("huelle", MODE_PRIVATE).getBoolean("nurWlan", true); }
 
     private void melde(String t) { status = t; uhr.post(() -> { if (web != null) web.evaluateJavascript("window.KL_APP&&KL_APP()", null); }); }
 
@@ -182,7 +194,7 @@ public final class Hauptseite extends Activity {
             try { return new JSONObject().put("app", BuildConfig.VERSION_NAME).put("inhalt", inhalt.version()).put("nurWlan", nurWlan()).put("status", status).put("appNeu", appNeu != null).toString(); }
             catch (JSONException e) { return "{}"; }
         }
-        @JavascriptInterface public void setzeNurWlan(boolean an) { merker.edit().putBoolean("nurWlan", an).apply(); }
+        @JavascriptInterface public void setzeNurWlan(boolean an) { merker.edit().putBoolean("nurWlan", an).apply(); Hintergrund.plane(Hauptseite.this); }
         @JavascriptInterface public void suche() { uhr.post(() -> Hauptseite.this.suche(true)); }
         @JavascriptInterface public void installiere() { starteAppUpdate(true); }
     }
@@ -192,10 +204,18 @@ public final class Hauptseite extends Activity {
         if (f != null) arbeiter.execute(() -> { try { AppUpdate.installiere(getApplicationContext(), f, vonHand); } catch (IOException | RuntimeException e) { Log.w(TAG, "App-Update ging nicht", e); } });
     }
 
-    @Override protected void onStart() { super.onStart(); if (web != null) web.onResume(); suche(false); }
+    @Override protected void onStart() {
+        super.onStart();
+        sichtbar = true;
+        /* War die App eine Weile weg, übernimmt sie Neues sofort, auch wenn sie nie ganz geschlossen wurde */
+        if (inhalt != null && wegSeit > 0 && SystemClock.elapsedRealtime() - wegSeit >= WEG_GENUG && inhalt.wartetNeues()) { wegSeit = 0; recreate(); return; }
+        if (web != null) web.onResume();
+        suche(false);
+    }
 
     @Override protected void onStop() {
         super.onStop();
+        sichtbar = false; wegSeit = SystemClock.elapsedRealtime();
         if (web != null) web.onPause();
         /* Ab Android 12 erneuert sich die App still, sobald niemand mehr spielt */
         if (Build.VERSION.SDK_INT >= 31 && !isChangingConfigurations() && getPackageManager().canRequestPackageInstalls()) starteAppUpdate(false);

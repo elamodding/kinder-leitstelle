@@ -20,6 +20,8 @@ public final class AppUpdate extends BroadcastReceiver {
     /** Lädt die neue APK und prüft sie. Liegt sie schon da, passiert nichts. */
     static File lade(Context c, Inhalt.Huelle h) throws IOException {
         File f = new File(c.getCacheDir(), "app-" + h.version + "-" + h.sha.substring(0, 12) + ".apk");
+        File[] alte = c.getCacheDir().listFiles((d, n) -> n.startsWith("app-") && !n.equals(f.getName()));
+        if (alte != null) for (File a : alte) a.delete();
         if (f.length() != h.groesse) Inhalt.ladeDatei(h.url, h.sha, h.groesse, f);
         return f;
     }
