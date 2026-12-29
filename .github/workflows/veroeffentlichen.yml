@@ -1,0 +1,25 @@
+# Läuft bei jeder Änderung auf main: Release mit APK anlegen und die Updates in der App ankündigen.
+# Eingeschaltet wird das mit dem Geheimnis LEITSTELLE_SCHLUESSEL, siehe android/README.md
+name: Veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: veroeffentlichen
+jobs:
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Release und Updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHLUESSEL_ZIP: ${{ secrets.LEITSTELLE_SCHLUESSEL }}
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          bash tools/veroeffentlichen.sh

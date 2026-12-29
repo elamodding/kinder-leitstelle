@@ -143,6 +143,7 @@ echtem Gerät.
 - Quelltext in `android/`, Anleitung in `android/README.md`. Java ohne fremde Bibliotheken, ab Android 5.1.
 - `Inhalt.java`: Laden, Prüfen und Zurückfallen (14 Tests, alle bestanden). `Hauptseite.java`: Anzeige und Brücke `KLApp`.
   `AppUpdate.java`: erneuert die App selbst.
+- Releases, Tags und Updates macht GitHub Actions, siehe „Automatisch veröffentlichen“ in `android/README.md`.
 - Nach jeder Änderung am Spiel `tools/inhalt.py` ausführen, sonst passt `inhalt.txt` nicht mehr.
 - Version 1.2 (ab Android 5.1, für alte Fire-Tablets) ist gebaut und unterschrieben, läuft aber noch auf keinem Gerät.
   1.0 lief im Emulator (Pixel Tablet): Spiel, Ton und Bedienung gehen.

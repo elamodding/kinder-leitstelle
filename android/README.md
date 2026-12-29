@@ -31,11 +31,22 @@ Der Bau bricht ab, wenn `inhalt.txt` nicht zum Spiel passt.
 - Nie ins Repository legen, es ist öffentlich.
 - `inhalt-schluessel.txt` ist der öffentliche Teil und darf hier liegen.
 
+## Automatisch veröffentlichen
+
+`.github/workflows/veroeffentlichen.yml` läuft bei jeder Änderung auf `main` und ruft `tools/veroeffentlichen.sh` auf:
+
+- Passt `inhalt.txt` nicht zum Spiel, wird sie neu unterschrieben.
+- Hat die Version aus `app/build.gradle` noch kein Release mit APK, wird gebaut, geprüft und das Release samt Tag angelegt.
+- Danach wird „App aktualisieren“ für ältere Apps angekündigt.
+
+Eingeschaltet wird das mit dem Geheimnis `LEITSTELLE_SCHLUESSEL` (Settings → Secrets and variables → Actions): die
+ZIP-Datei mit dem Schlüssel-Ordner als Base64. Ohne das Geheimnis passiert nichts. Wer auf `main` schreiben darf, kann damit
+auch Updates für die Geräte veröffentlichen.
+
 ## Neue App-Version
 
-1. `versionCode` und `versionName` in `app/build.gradle` erhöhen und bauen.
-2. APK unter einer https-Adresse ablegen, zum Beispiel als GitHub-Release.
-3. `python3 tools/inhalt.py --schluessel ORDNER --apk app.apk --apk-version 2 --apk-url https://…` und auf `main` bringen.
+1. `versionCode` und `versionName` in `app/build.gradle` erhöhen, `release-text.md` anpassen.
+2. Auf `main` bringen, den Rest macht GitHub.
 
 Im Elternbereich erscheint dann „App aktualisieren“. Ab Android 12 geht es auch still im Hintergrund, wenn der App das
 Installieren einmal erlaubt wurde. Eine Nachfrage von Android erscheint nur nach diesem Knopfdruck, nie mitten im Spiel.
