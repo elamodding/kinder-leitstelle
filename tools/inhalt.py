@@ -27,6 +27,9 @@ def eintrag(p):
 def dateien():
     manifest = json.loads((WURZEL / 'voice/manifest.json').read_text('utf-8'))
     namen = ['index.html', 'voice/manifest.json'] + sorted({'voice/' + f for f in manifest.values()})
+    # Programm, Schrift, Geräusche und eigene Einsätze
+    for ordner, endungen in {'js': ['.js'], 'schrift': ['.woff2'], 'klang': ['.json', '.mp3'], 'level': ['.json']}.items():
+        namen += sorted(f'{ordner}/{f.name}' for f in (WURZEL / ordner).glob('*') if f.suffix in endungen)
     fehlt = [n for n in namen if not (WURZEL / n).is_file()]
     if fehlt: sys.exit(f'Dateien fehlen: {fehlt[:5]}')
     return {n: eintrag(WURZEL / n) for n in namen}

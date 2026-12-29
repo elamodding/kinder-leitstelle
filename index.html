@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>Kleine Leitstelle – Probeversion</title>
+<title>Kleine Leitstelle</title>
 <meta name="claude:search" content="Probeversion eines Lernspiels für kleine Kinder ohne Schrift, im Querformat. Ein Telefon klingelt, das Kind wählt Feuerwehr, Rettungswagen, Polizei oder Hubschrauber, fährt mit dem Finger zum Einsatz und löst eine kleine Aufgabe: zählen, Formen, Farben, groß und klein, ziehen. Einundzwanzig Einsätze mit Notruf-Übung, Elternbereich und Spielzeit-Grenze, flach gezeichnete 2D-Bilder mit dicken Umrissen, Computerstimme auf Deutsch und ein Stickerheft mit 32 Stickern. Kinderspiel, Rettungsspiel, Einsatzspiel.">
 <style>
+@font-face{font-family:Andika;font-weight:400;src:url(schrift/andika-400.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(schrift/andika-700.woff2) format('woff2');font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#9ad8f5;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Andika,system-ui,sans-serif;background:#9ad8f5;touch-action:none}
 button{font:inherit;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 svg.a{display:block;height:100%;width:auto;overflow:visible}
 svg.a *{stroke:#2a2a3a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
@@ -22,10 +24,9 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 #app{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;container-type:size;display:flex;
   background:linear-gradient(#9ad8f5 0 58%,#7ccf5a 58% 100%)}
 @media (orientation:portrait){#app{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
-#app::before{content:"";position:absolute;right:6cqw;top:6cqh;width:16cqh;height:16cqh;border-radius:50%;background:#ffd84a;border:3px solid #2a2a3a}
 /* Kulisse: wechselt mit jedem Einsatz, tritt bei Aufgaben zurück */
 #bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .5s}
-#app.busy #bg{opacity:.22}
+#app.busy #bg{opacity:.3}
 #bg .strip{position:absolute;left:0;right:0}
 #bg .cl0{position:absolute;animation:drift 60s linear infinite alternate}
 @keyframes drift{to{transform:translateX(14cqw)}}
@@ -35,20 +36,17 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 #app.o-schnee{background:linear-gradient(#bfe0f2 0 58%,#f4faff 58% 100%)}
 #app.o-regen{background:linear-gradient(#a9bccb 0 58%,#74b85a 58% 100%)}
 #app.o-strand{background:linear-gradient(#9ad8f5 0 58%,#f6e2a6 58% 100%)}
-#app.o-regen::before,#app.o-schnee::before{opacity:0}
 /* Spielfeld höchstens 16:9 hoch, sonst passt auf 4:3-Tablets nicht alles nebeneinander */
 #app{align-items:center}
 #play{flex:1;min-width:0;height:min(100cqh,56.25cqw);container-type:size;display:flex;position:relative}
 #bar{display:flex;flex-direction:column;gap:3cqh;padding:3cqh 0 3cqh 3cqh;z-index:2}
-#bar button{width:17cqh;height:17cqh;padding:2.5cqh;border-radius:4cqh;background:#fff;border:3px solid #2a2a3a;box-shadow:0 .9cqh 0 #2a2a3a}
+#bar button{width:15.5cqh;height:15.5cqh;padding:2.5cqh;border-radius:4cqh;background:#fff;border:3px solid #2a2a3a;box-shadow:0 .9cqh 0 #2a2a3a}
 #bar .sp{flex:1}
 #bar #par{width:12cqh;height:12cqh;padding:1.6cqh;opacity:.55;transition:opacity .2s,transform 2s linear}
 #bar #par.neu{position:relative;opacity:.9}
 #bar #par.neu::after{content:'';position:absolute;right:0;top:0;width:3.6cqh;height:3.6cqh;border-radius:50%;background:#e5484d}
 #bar #par.hold{opacity:1;transform:rotate(180deg)}
-#app.night #bg{opacity:0}
 #app.night{background:linear-gradient(#1f2a55 0 58%,#2f6b3a 58% 100%)}
-#app.night::before{display:none}
 #ov{position:absolute;inset:0;z-index:20;background:#fffdf5;padding:4cqh 6cqh;overflow:auto;touch-action:pan-y;font-size:4.6cqh;color:#2a2a3a;display:flex;flex-direction:column;gap:2.4cqh}
 #ov[hidden]{display:none}
 #ov>*{flex:none}
@@ -160,7 +158,7 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .pk.pl{background:#f3d3a4}
 .pk.wide{width:48cqh;height:22cqh;padding:0 3cqh;justify-content:flex-start}
 .pk>div{display:flex;justify-content:center}
-.tap{width:32cqh;height:36cqh;padding:4cqh}
+.tap{width:32cqh;height:36cqh;padding:4cqh}.tap svg.a{max-width:100%}
 .lake{position:absolute;left:24%;right:-4cqh;top:26%;bottom:-3cqh;background:#4db8ff;border:3px solid #2a2a3a;border-radius:10cqh 0 0 0}
 .dock{width:16cqh;height:9cqh;background:#c98432;border:3px solid #2a2a3a;border-radius:1.5cqh}
 .pad{width:28cqh;height:14cqh;border-radius:50%;background:#ffd23f;border:3px solid #2a2a3a;box-shadow:inset 0 0 0 2cqh #fff}
@@ -281,12 +279,138 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .wall span.e{background:#ffffff80;border-style:dashed}
 .wall span.e svg{opacity:0}
 .wall span.new{animation:pop .6s}
+/* ---------- Himmel und Landschaft ---------- */
+#app.o-nacht{background:linear-gradient(#1b2450 0 58%,#2f6b3a 58% 100%)}
+#app.o-stadt{background:linear-gradient(#9ad8f5 0 58%,#8ccb6a 58% 100%)}
+.hue{position:absolute;left:0;right:0;bottom:0;width:100%;height:60%}
+.son{position:absolute;right:4%;top:3%;height:21cqh}
+.son .str{animation:dreh 40s linear infinite;transform-origin:50% 50%}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.gest i{position:absolute;width:1cqh;height:1cqh;border-radius:50%;background:#fff7c2;animation:funkel 2.4s ease-in-out infinite}
+.gest i:nth-child(3n){animation-delay:-1s}.gest i:nth-child(3n+1){animation-delay:-1.7s}
+@keyframes funkel{50%{opacity:.25}}
+.mond{position:absolute;right:6%;top:5%;height:18cqh}
+.meer{top:58%;height:13%;background:#4db8ff;border-top:3px solid #2a8fd0;border-bottom:1.2cqh solid #fff}
+/* ---------- Die Stadt ---------- */
+.stadt{position:absolute;inset:0}
+.ort{position:absolute;translate:-50% 0;padding:0;filter:drop-shadow(0 1cqh 0 #2a2a3a30)}
+.ort:active{transform:translateY(.8cqh)}
+.ort.zu{opacity:.5}
+.ort.neuo{animation:wob .7s ease-in-out infinite}
+.ort.da{animation:pop .7s}
+.ort.ruft{z-index:3;animation:huepf 1.1s ease-in-out infinite}
+@keyframes huepf{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6cqh) scale(1.05)}}
+.alarm{position:absolute;right:-5cqh;top:-6cqh;width:15cqh;height:15cqh;padding:2.4cqh;border-radius:50%;background:#ffd23f;border:3px solid #2a2a3a;display:flex;justify-content:center}
+.alarm svg.a{max-width:100%}
+.telefon{position:absolute;left:51%;bottom:2%;height:30cqh;margin-left:-15cqh;width:30cqh;animation:wob .45s ease-in-out infinite;z-index:4}
+.telefon svg.a{max-width:100%}
+.pf{position:absolute;right:1.5cqh;top:38%;width:12cqh;height:15cqh;padding:2.6cqh;background:#fff;z-index:5;border-radius:4cqh}
+.pf.li{right:auto;left:1.5cqh}.pf.li svg.a{transform:scaleX(-1)}
+.pf svg.a{max-width:100%}
+.freund{position:absolute;left:31%;bottom:2%;height:14cqh;animation:bob 1.8s ease-in-out infinite;pointer-events:none}
+.stadt~#dog{display:none}
+/* ---------- Fahrt mit mitlaufender Strecke ---------- */
+#welt{position:absolute;left:0;top:0;bottom:0}
+#welt #road{pointer-events:none}
+.deko{position:absolute;left:0;right:0;bottom:43cqh;height:30cqh}
+.deko>div{position:absolute}
+#road.nass{background:#4db8ff}#road.nass::before{border-top-color:#bfe6ff}
+#road.weiss{background:#aebccb}
+#road.luft{background:none;border:0}#road.luft::before{display:none}
+#car.swim{animation:bob 1.6s ease-in-out infinite}
+#fang{position:absolute;inset:0;touch-action:none;z-index:6}
+#welt~#dog{display:none}
+.gleis{position:absolute;bottom:0;height:52cqh;width:18cqh;margin-left:3cqh;background:repeating-linear-gradient(#7a4a1a 0 1.6cqh,#a9b2bf 1.6cqh 5cqh);border-left:1.2cqh solid #5f6b78;border-right:1.2cqh solid #5f6b78;z-index:1}
+.gleis~#road::after{content:none}
+.schr{position:absolute;bottom:7cqh;height:38cqh;width:2.4cqh;background:#fff;border:3px solid #2a2a3a;z-index:2}
+.schr i{position:absolute;left:-1cqh;top:8cqh;width:3.4cqh;height:34cqh;border:3px solid #2a2a3a;border-radius:2cqh;background:repeating-linear-gradient(#e5352b 0 4cqh,#fff 4cqh 8cqh);transform-origin:50% 2cqh;transition:transform .8s}
+.schr.auf i{transform:rotate(-150deg)}
+.gleis{overflow:hidden}
+.zug{position:absolute;left:50%;margin-left:-8cqh;width:16cqh;top:-82cqh;height:80cqh;display:flex;justify-content:center}
+.zug.los{animation:zugv 3.8s linear forwards}
+@keyframes zugv{to{transform:translateY(140cqh)}}
+.amp{position:absolute;bottom:34cqh;height:30cqh;width:13cqh;padding:1.6cqh;background:#33333f;border:3px solid #2a2a3a;border-radius:3cqh;z-index:2;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.amp i{width:10cqh;height:10cqh;border-radius:50%;background:#5a5a66}
+.amp .r{background:#ff4a3d}.amp.gr .r{background:#5a5a66}.amp.gr .g{background:#58e06f}
+/* ---------- Neue Spielarten ---------- */
+.spurf{height:88cqh;width:min(156cqh,74cqw);touch-action:none}
+.zeif{height:86cqh;width:86cqh;touch-action:none;background:#ffffffc0;border:3px solid #2a2a3a;border-radius:6cqh}
+.spurf>svg,.zeif>svg,.wege>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.spurf>svg>path,.zeif>svg>path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.spurf .sp0{stroke:#fff;stroke-width:19}.spurf .spm{stroke:#9aa3b0;stroke-width:1.4;stroke-dasharray:3 5}.spurf .sp1{stroke:#ffd23f;stroke-width:12}
+.zeif .sp0{stroke:#d5dce5;stroke-width:15}.zeif .spm{stroke:#7b8494;stroke-width:1.4;stroke-dasharray:3 4}.zeif .sp1{stroke:#e5352b;stroke-width:11}
+.zi,.mv{position:absolute;height:22cqh;width:26cqh;margin:-11cqh 0 0 -13cqh;display:flex;justify-content:center;pointer-events:none}
+.zi svg.a,.mv svg.a{max-width:100%}
+.mv{height:19cqh;z-index:2}
+.zeif .mv{margin:-15.5cqh 0 0 -6cqh;height:16cqh;width:24cqh}
+.wege{width:min(150cqh,72cqw);height:86cqh}
+.wege>svg>path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.wege .wr{stroke:#2a2a3a;stroke-width:4.4cqh}.wege .wi{stroke-width:3cqh}
+.wege .wz{stroke:none;stroke-width:1.2cqh}.wege .wz.an{stroke:#ffd23f}
+.wg,.we{position:absolute;left:0;width:24cqh;height:24cqh;margin-top:-12cqh;padding:2.4cqh;z-index:1}
+.we{left:auto;right:-3cqh;padding:0;display:flex;justify-content:center;align-items:center}
+.wg svg.a,.we svg.a{max-width:100%;max-height:100%}
+.ohr{width:min(44cqh,20cqw);height:50cqh;padding:6cqh;background:#ffd23f}
+.kd{height:30cqh;display:flex;justify-content:center}.kd.an{animation:pop .4s}
+.ki{width:min(56cqh,30cqw);height:46cqh;flex-direction:column;padding:2cqh;background:#f3d3a4}
+.kb{height:24cqh;display:flex;justify-content:center}.kr{height:13cqh;display:flex;justify-content:center}
+.kr span{height:12cqh;width:13cqh;display:flex;justify-content:center}.kb svg.a,.kr svg.a,.kd svg.a{max-width:100%}
+.simon{display:grid;grid-template-columns:repeat(2,36cqh);gap:4cqh}
+.si{height:36cqh;width:36cqh;border-radius:50%;opacity:.55}
+.si.an{opacity:1;transform:scale(1.1);box-shadow:0 0 0 2cqh #fff}
+.puz{width:72cqh;height:72cqh;display:grid;grid-template-columns:repeat(2,36cqh);background:#fff;border:3px solid #2a2a3a;border-radius:3cqh;overflow:hidden}
+.pzs{width:36cqh;height:36cqh;overflow:hidden;position:relative}
+.pzs>div{position:absolute;width:200%;height:200%;display:flex;align-items:center;justify-content:center}
+.pzs svg.a{width:86%;height:86%}
+.pzl{width:36cqh;height:36cqh;border:.8cqh dashed #2a2a3a;background:#ffe9a0}
+.pk.pzo{width:28cqh;height:26cqh;padding:0;overflow:hidden}
+.pzo .pzs{width:26cqh;height:26cqh}
+.fang{display:grid;grid-template-columns:repeat(3,min(48cqh,23cqw));gap:3cqh}
+.fg{height:40cqh;position:relative;overflow:hidden;display:block}
+.fa{position:absolute;left:0;right:0;bottom:6cqh;height:25cqh;display:flex;justify-content:center;transform:translateY(33cqh);transition:transform .35s}
+.fg.on .fa{transform:none}
+.fh{position:absolute;left:0;right:0;bottom:0;height:14cqh;display:flex;justify-content:center}
+.fa svg.a,.fh svg.a{max-width:100%}
+.fl2{transition:opacity .3s,transform .3s}.fl2 b{position:absolute;left:50%;top:50%;margin:-6cqh 0 0 -7cqh;width:14cqh;height:12cqh;line-height:12cqh;text-align:center;font-size:8.6cqh;color:#2a2a3a;background:#fffffff0;border:3px solid #2a2a3a;border-radius:4cqh;line-height:11cqh}
+.fl2.weg{opacity:0;transform:scale(1.7);pointer-events:none;animation:none}
+.malb{height:84cqh;flex:1;display:flex;justify-content:center;align-items:center;background:#fffdf5;border:3px solid #2a2a3a;border-radius:5cqh;padding:5cqh;min-width:0}
+.malb svg.a{max-width:100%;cursor:pointer}
+.pal{display:grid;grid-template-columns:repeat(2,14cqh);gap:1.8cqh;flex:none}
+.pal button{height:13cqh;border-radius:3.5cqh;padding:2cqh}.pal .ok{grid-column:1/-1;background:#8fdc6e}
+.wahl1{outline:1.4cqh solid #ffd23f;outline-offset:-.4cqh;transform:scale(1.08)}
+.xylo{display:flex;gap:min(2cqh,1cqw);align-items:center}
+.xylo button{width:min(14cqh,7.4cqw);touch-action:none}.xylo .kl{animation:pop .25s}
+/* ---------- Wache, Spielplatz, Geschenke ---------- */
+.gar{background:#c4261d;border:3px solid #2a2a3a;border-radius:5cqh 5cqh 0 0;padding:3cqh;box-shadow:0 -5cqh 0 -1cqh #8a3b2f}
+.tore{display:grid;grid-template-columns:repeat(4,min(35cqh,15.6cqw));gap:2.4cqh}
+.tor2{height:36cqh;padding:3cqh 1.6cqh;background:#eef2f6;border:3px solid #2a2a3a;border-radius:3cqh 3cqh 0 0;border-bottom:1.6cqh solid #5f6b78}
+.tor2 svg.a,.sp2 svg.a,.mu svg.a,.kd2 svg.a{max-width:100%}
+.tor2.fr{background:#fff0b8}
+.mus{display:grid;grid-template-columns:repeat(5,min(20cqh,11cqw));gap:2.4cqh}
+.mu{height:19cqh;padding:2.6cqh;width:auto}
+.mu[data-m=""]{background:linear-gradient(to top right,#0000 46%,#e5352b 46% 54%,#0000 54%),#fff}
+.mus.gr{grid-template-columns:repeat(4,min(27cqh,15cqw))}.mus.gr .mu{height:25cqh}
+.kd2{height:40cqh;padding:4cqh}
+.zu2{opacity:.6}
+.menue{display:grid;grid-template-columns:repeat(4,min(31cqh,15.6cqw));gap:3cqh}
+.sp2{height:26cqh;padding:3.4cqh}
+.gabe{height:64cqh;width:64cqh;animation:wob .6s ease-in-out infinite}.gabe.auf{animation:pop .6s}
+.gabe svg.a{max-width:100%}
+.heft{display:flex;flex-direction:column;align-items:center;gap:2cqh}
+.heft .wall{--t:min(13.4cqh,6.1cqw)}
+.punkte{display:flex;gap:3cqh}.punkte button{width:9cqh;height:6cqh;border-radius:3cqh;background:#fff;border:3px solid #2a2a3a}.punkte .da{background:#ffd23f}
+#ov .kt{height:10cqh}#ov button.kt{height:13cqh;padding:1.4cqh 2.4cqh}
+#ov .kann{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqh 4cqh}
+#ov .kann div{display:flex;flex-wrap:wrap;align-items:center;gap:2cqh;padding:1.6cqh 2.4cqh;background:#fff;border:2px solid #2a2a3a30;border-radius:2cqh;font-size:4cqh}
+#ov .kann span{padding:.3cqh 2cqh;border-radius:2cqh;background:#e8ebf0}#ov .kann .gut{background:#c9efc0}#ov .kann .mittel{background:#ffeeb0}
+#ov .kann small{color:#5f6b78;font-size:3.4cqh}
 </style>
 <div id="app">
   <div id="bg"></div>
   <div id="play">
   <div id="bar">
-    <button id="home" aria-label="Stickerheft"></button>
+    <button id="home" aria-label="Stadt"></button>
+    <button id="buch" aria-label="Stickerheft"></button>
     <button id="ear" aria-label="Noch einmal hören"></button>
     <span class="sp"></span>
     <button id="par" aria-label="Elternbereich: zwei Sekunden halten"></button>
@@ -368,1393 +492,12 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
   window.KL_ALT=true;
 })();
 </script>
-<script>
-const $=s=>document.querySelector(s), stage=$('#stage');
-const NUM=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn','zwanzig'];
-const TENS=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
-for(let n=21;n<100;n++) NUM[n]=(n%10?(n%10===1?'ein':NUM[n%10])+'und':'')+TENS[Math.floor(n/10)];
-NUM[100]='hundert';
-const Cap=s=>s[0].toUpperCase()+s.slice(1);
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[rnd(0,a.length-1)];
-const shuffle=a=>{a=a.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]} return a};
-const COL={rot:'#e5352b',blau:'#3a7bd5',gelb:'#ffd23f',grün:'#4fae3c'};
-const SHAPES={
-  kreis:{n:'ein Kreis',a:'einen Kreis',d:'<circle cx="30" cy="30" r="24"'},
-  viereck:{n:'ein Viereck',a:'ein Viereck',d:'<rect x="7" y="7" width="46" height="46" rx="4"'},
-  dreieck:{n:'ein Dreieck',a:'ein Dreieck',d:'<path d="M30 5l26 48H4z"'}
-};
-
-/* ---------- Gezeichnete Bilder (flach, 2D) ---------- */
-const S=(vb,inner)=>`<svg class="a" viewBox="0 0 ${vb}">${inner}</svg>`;
-const wheels=(a,b)=>[a,b].map(x=>`<circle cx="${x}" cy="82" r="13" fill="#3b3b4a"/><circle cx="${x}" cy="82" r="5" fill="#d7dbe0"/>`).join('');
-const cab=f=>`<path d="M108 80V34h26q16 2 18 24v22z" fill="${f}"/><path d="M114 40h18q10 2 12 16h-30z" fill="#bfe6ff"/>`;
-const eyes=(a,b,y,r=2.4)=>`<circle class="ns" cx="${a}" cy="${y}" r="${r}" fill="#2a2a3a"/><circle class="ns" cx="${b}" cy="${y}" r="${r}" fill="#2a2a3a"/>`;
-const shape=(k,fill,extra='')=>S('60 60',`${SHAPES[k].d} fill="${fill}" ${extra}/>`);
-const ART={
- phone:()=>S('120 100',`<path d="M20 60q0-15 15-15h50q15 0 15 15v25q0 7-7 7H27q-7 0-7-7z" fill="#e5352b"/><circle cx="60" cy="68" r="14" fill="#fff"/><circle cx="60" cy="68" r="5" fill="#e5352b"/><path d="M12 38q0-20 48-20t48 20v6q0 4-4 4H90q-4 0-4-4v-6q-26-8-52 0v6q0 4-4 4H16q-4 0-4-4z" fill="#c4261d"/>`),
- fw:()=>S('160 100',`<rect x="10" y="26" width="96" height="9" fill="#d7dbe0"/><path d="M26 26v9M42 26v9M58 26v9M74 26v9M90 26v9" fill="none"/><rect x="8" y="40" width="100" height="40" rx="5" fill="#e5352b"/><rect class="ns" x="10" y="60" width="96" height="7" fill="#fff"/>${cab('#e5352b')}<rect class="bl" x="118" y="24" width="12" height="10" rx="3" fill="#33aaff"/>${wheels(42,122)}`),
- rtw:()=>S('160 100',`<rect x="8" y="24" width="104" height="56" rx="5" fill="#fff"/><rect class="ns" x="10" y="58" width="100" height="10" fill="#f58a1f"/><path class="ns" d="M52 32h12v8h8v10h-8v8H52v-8h-8V40h8z" fill="#e5352b"/>${cab('#f58a1f')}<rect class="bl" x="52" y="15" width="16" height="9" rx="3" fill="#33aaff"/>${wheels(42,122)}`),
- pol:()=>S('160 100',`<path d="M8 80V62q0-8 12-8h20l14-20h46l18 20h22q12 2 12 12v14z" fill="#2e9e4f"/><path class="ns" d="M10 66h140v12H10z" fill="#fff"/><path d="M58 40h18v14H48zM82 40h16l12 14H82z" fill="#bfe6ff"/><rect class="bl" x="70" y="25" width="16" height="9" rx="3" fill="#33aaff"/>${wheels(40,122)}`),
- car:(c='#3a7bd5')=>S('160 100',`<path d="M8 80V62q0-8 12-8h20l14-20h46l18 20h22q12 2 12 12v14z" fill="${c}"/><path d="M58 40h18v14H48zM82 40h16l12 14H82z" fill="#bfe6ff"/>${wheels(40,122)}`),
- heli:()=>S('160 100',`<path d="M16 18h112M72 18v12" fill="none" style="stroke-width:5"/><path d="M40 52L8 42v18l32 8z" fill="#f58a1f"/><ellipse cx="78" cy="56" rx="46" ry="26" fill="#f58a1f"/><path d="M86 36q30 2 36 22H86z" fill="#bfe6ff"/><path class="ns" d="M52 46h10v7h7v10h-7v7H52v-7h-7V53h7z" fill="#fff"/><circle class="bl" cx="72" cy="30" r="5" fill="#33aaff"/><path d="M44 94h68M58 82v12M96 82v12" fill="none"/>`),
- bin:(c='#8a96a3')=>S('80 100',`<path d="M14 34h52l-6 60H20z" fill="${c}"/><path d="M30 44l2 40M50 44l-2 40" fill="none"/><rect x="8" y="24" width="64" height="10" rx="4" fill="#5f6b78"/><rect x="32" y="16" width="16" height="8" rx="3" fill="#5f6b78"/>`),
- flame:()=>S('60 70',`<path d="M30 4c4 16 24 24 22 44-1 12-10 20-22 20S9 60 8 48c-1-12 8-16 10-26 4 6 8 6 8 0 0-8 2-12 4-18z" fill="#ff7a1a"/><path class="ns" d="M30 34c4 8 12 12 10 20-1 7-5 10-10 10s-9-3-10-10c-1-8 6-12 10-20z" fill="#ffd23f"/>`),
- drop:()=>S('60 70',`<path d="M30 6c10 18 20 28 20 40 0 12-9 20-20 20s-20-8-20-20c0-12 10-22 20-40z" fill="#4db8ff"/><path d="M20 46q0 8 8 10" fill="none" style="stroke:#fff"/>`),
- tree:()=>S('160 220',`<rect x="68" y="120" width="24" height="96" fill="#9b5a1a"/><path d="M80 10c40 0 60 30 54 56 24 10 22 58-14 64-20 10-60 10-80 0C4 124 2 76 26 66 20 40 40 10 80 10z" fill="#4fae3c"/>`),
- cat:()=>S('74 60',`<path d="M58 40q12-10 4-24" fill="none" style="stroke-width:9"/><path class="ns" d="M58 40q12-10 4-24" fill="none" style="stroke:#f5a442;stroke-width:4"/><ellipse cx="38" cy="42" rx="22" ry="14" fill="#f5a442"/><path d="M9 20L8 5l11 9zM22 14l10-9-1 15z" fill="#f5a442"/><circle cx="20" cy="28" r="14" fill="#f5a442"/>${eyes(15,25,27,2.2)}<path d="M17 33q3 3 6 0" fill="none" style="stroke-width:2"/>`),
- dog:()=>S('70 70',`<ellipse cx="13" cy="42" rx="7" ry="14" fill="#8a5a2b"/><ellipse cx="57" cy="42" rx="7" ry="14" fill="#8a5a2b"/><circle cx="35" cy="42" r="22" fill="#f7e3c4"/><path d="M12 30Q35-2 58 30z" fill="#e5352b"/><rect class="ns" x="30" y="14" width="10" height="8" rx="2" fill="#ffd23f"/>${eyes(27,43,40)}<ellipse class="ns" cx="35" cy="48" rx="5" ry="3.5" fill="#2a2a3a"/><path d="M28 54q7 6 14 0" fill="none" style="stroke-width:2"/>`),
- hound:(c='#e5352b')=>S('96 74',`<path d="M16 40q-12-8-6-22" fill="none" style="stroke-width:5"/><path d="M26 50v18M38 52v16M54 52v16M64 50v18" fill="none" style="stroke-width:6"/><ellipse cx="44" cy="44" rx="28" ry="14" fill="#b9783f"/><circle cx="74" cy="26" r="15" fill="#b9783f"/><ellipse cx="64" cy="22" rx="6" ry="12" fill="#8a5a2b"/><rect x="60" y="38" width="22" height="8" rx="4" fill="${c}"/><circle class="ns" cx="78" cy="23" r="2.4" fill="#2a2a3a"/><ellipse class="ns" cx="88" cy="29" rx="3.5" ry="3" fill="#2a2a3a"/>`),
- leg:()=>S('120 200',`<rect x="38" y="20" width="44" height="150" rx="18" fill="#f6c9a0"/><path d="M28 0h64v32q0 10-10 10H38q-10 0-10-10z" fill="#3a7bd5"/><rect x="38" y="142" width="44" height="24" fill="#fff"/><path d="M34 166h60q14 0 14 12v14H34z" fill="#e5352b"/>`),
- sad:()=>S('60 60',`<circle cx="30" cy="30" r="24" fill="#f6c9a0"/>${eyes(22,38,26)}<path d="M20 44q10-9 20 0" fill="none"/><path d="M42 31q4 6 0 9-4-3 0-9z" fill="#4db8ff" style="stroke-width:1.5"/>`),
- bump:()=>S('60 60',`<circle cx="46" cy="9" r="9" fill="#ff8a80"/><circle cx="30" cy="30" r="24" fill="#f6c9a0"/>${eyes(22,38,26)}<path d="M20 44q10-9 20 0" fill="none"/>`),
- person:(c='#3a7bd5')=>S('64 100',`<path class="arm" d="M42 60l14-30" fill="none"/><path d="M16 96V62q0-14 14-14t14 14v34z" fill="${c}"/><circle cx="30" cy="28" r="16" fill="#f6c9a0"/>${eyes(24,36,26,2)}<path d="M23 33q7 6 14 0" fill="none" style="stroke-width:2"/>`),
- house:()=>S('120 100',`<rect x="10" y="40" width="100" height="56" fill="#e5352b"/><path d="M4 42L60 8l56 34z" fill="#8a3b2f"/><rect x="30" y="58" width="60" height="38" fill="#d7dbe0"/><path d="M30 70h60M30 83h60" fill="none" style="stroke-width:2"/>`),
- home:()=>S('120 100',`<rect x="14" y="44" width="92" height="52" fill="#ffe9b8"/><path d="M4 46L60 8l56 38z" fill="#c4261d"/><rect x="50" y="62" width="22" height="34" fill="#9b5a1a"/><rect x="24" y="58" width="18" height="16" fill="#bfe6ff"/><rect x="80" y="58" width="18" height="16" fill="#bfe6ff"/>`),
- book:()=>S('60 60',`<rect x="8" y="8" width="44" height="46" rx="5" fill="#3a7bd5"/><path class="ns" d="M30 17l4.2 9.2 10 1.2-7.5 6.7 2.2 9.8L30 39l-8.9 4.9 2.2-9.8-7.5-6.7 10-1.2z" fill="#ffd23f"/><path d="M15 8v46" fill="none"/>`),
- ear:()=>S('60 60',`<path d="M20 36C10 10 50 6 46 30c-2 10-12 10-12 20 0 8-12 8-14 0" fill="#f6c9a0"/><path d="M26 30c-2-12 14-12 12 0-1 5-6 5-6 10" fill="none"/>`),
- arrow:()=>S('60 60',`<path d="M8 22h26V8l22 22-22 22V38H8z" fill="#fff"/>`),
- ladder:()=>S('60 80',`<path d="M16 4v72M44 4v72" fill="none" style="stroke:#9b5a1a;stroke-width:7"/><path d="M16 16h28M16 32h28M16 48h28M16 64h28" fill="none" style="stroke:#c98432;stroke-width:6"/>`),
- plaster:()=>S('80 60',`<rect x="6" y="18" width="68" height="24" rx="12" fill="#f3d3a4" transform="rotate(-18 40 30)"/><rect x="29" y="18" width="22" height="24" fill="#fff7ea" transform="rotate(-18 40 30)"/>`),
- star:()=>S('60 60',`<path d="M30 5l7.5 16.5 18 2-13.5 12 4 17.5L30 44l-16 9 4-17.5-13.5-12 18-2z" fill="#ffd23f"/>`),
- heart:()=>S('60 60',`<path d="M30 52C6 36 6 12 20 10c6-1 9 3 10 6 1-3 4-7 10-6 14 2 14 26-10 42z" fill="#ff6b81"/>`),
- cross:()=>S('60 60',`<path d="M22 6h16v16h16v16H38v16H22V38H6V22h16z" fill="#e5352b"/>`),
- shine:()=>S('60 60',`<path d="M30 4q4 22 26 26-22 4-26 26-4-22-26-26 22-4 26-26z" fill="#fff"/>`),
- oil:()=>S('70 50',`<path d="M12 28c-6-12 10-22 22-16 10-10 30 0 24 12 8 10-6 20-18 14-10 8-30 4-28-10z" fill="#3b3b4a"/><path d="M22 22q6-6 12-2" fill="none" style="stroke:#8a96a3"/>`),
- duck:(c='#ffd23f')=>S('76 60',`<ellipse cx="32" cy="40" rx="24" ry="15" fill="${c}"/><circle cx="52" cy="22" r="12" fill="${c}"/><path d="M62 19l11 4-11 4z" fill="#f58a1f"/><circle class="ns" cx="54" cy="19" r="2.2" fill="#2a2a3a"/><path d="M20 40q10-10 22 0" fill="none"/>`),
- sheep:()=>S('84 62',`<path d="M26 44v14M38 46v12M50 46v12M60 44v14" fill="none" style="stroke-width:5"/><path d="M18 34c-8-10 4-20 12-16 4-10 20-10 24-2 10-4 20 8 12 16 6 10-8 18-16 12-6 8-20 6-22 0-10 4-18-4-10-10z" fill="#fff"/><ellipse cx="68" cy="26" rx="9" ry="12" fill="#3b3b4a"/><circle class="ns" cx="70" cy="23" r="2" fill="#fff"/>`),
- teddy:()=>S('70 82',`<circle cx="17" cy="14" r="9" fill="#b9783f"/><circle cx="53" cy="14" r="9" fill="#b9783f"/><ellipse cx="11" cy="54" rx="7" ry="11" fill="#b9783f"/><ellipse cx="59" cy="54" rx="7" ry="11" fill="#b9783f"/><ellipse cx="35" cy="60" rx="20" ry="20" fill="#b9783f"/><circle cx="35" cy="28" r="20" fill="#b9783f"/><ellipse cx="35" cy="34" rx="8" ry="6" fill="#f3d3a4"/>${eyes(27,43,24)}<circle class="ns" cx="35" cy="32" r="2.5" fill="#2a2a3a"/>`),
- foot:(c='#8a5a2b')=>S('44 60',`<ellipse cx="22" cy="40" rx="12" ry="16" fill="${c}"/><circle cx="8" cy="18" r="5" fill="${c}"/><circle cx="18" cy="10" r="5" fill="${c}"/><circle cx="29" cy="10" r="5" fill="${c}"/><circle cx="38" cy="18" r="5" fill="${c}"/>`),
- kite:()=>S('60 94',`<path d="M30 64q8 10 0 18-6 6 2 10" fill="none"/><path d="M30 4l24 30-24 30L6 34z" fill="#ff6b81"/><path d="M30 4v60M6 34h48" fill="none" style="stroke-width:2"/>`),
- boat:()=>S('100 80',`<path d="M50 50V8" fill="none"/><path d="M54 12l30 32H54z" fill="#fff"/><path d="M46 16L24 44h22z" fill="#ffd23f"/><path d="M8 50h84L80 72H20z" fill="#e5352b"/>`),
- mount:()=>S('200 100',`<path d="M0 100L60 20l40 50 40-60 60 90z" fill="#b8c0cc"/><path d="M60 20l12 15-10-3-8 6-6-2zM140 10l12 18-9-4-9 7-6-3z" fill="#fff"/>`),
- coolpack:()=>S('70 50',`<rect x="5" y="8" width="60" height="34" rx="9" fill="#9fdcff"/><path d="M35 14v22M25 19l20 12M45 19L25 31" fill="none" style="stroke:#fff"/>`),
- armpic:()=>S('200 80',`<rect x="6" y="20" width="150" height="40" rx="18" fill="#f6c9a0"/><ellipse cx="170" cy="40" rx="24" ry="22" fill="#f6c9a0"/><path d="M0 12h44v56H0z" fill="#3a7bd5"/>`),
- roll:()=>S('70 60',`<rect x="30" y="38" width="36" height="14" fill="#fff"/><circle cx="30" cy="30" r="22" fill="#fff"/><circle cx="30" cy="30" r="8" fill="#f3d3a4"/>`),
- blanket:(c='#ff6b81')=>S('100 70',`<rect x="4" y="4" width="92" height="62" rx="8" fill="${c}"/><path d="M4 22h92M4 48h92" fill="none" style="stroke:#fff"/>`),
- log:(w=100)=>S(`${w} 30`,`<rect x="2" y="3" width="${w-4}" height="24" rx="11" fill="#9b5a1a"/><ellipse cx="${w-11}" cy="15" rx="7" ry="10" fill="#e0b47a"/>`),
- padlock:(k='kreis')=>S('80 100',`<path d="M22 46V30a18 18 0 0136 0v16" fill="none" style="stroke-width:8"/><rect x="10" y="44" width="60" height="50" rx="8" fill="#ffd23f"/><g transform="translate(22 51) scale(.6)">${SHAPES[k].d} fill="#2a2a3a"/></g>`),
- key:(k='kreis')=>S('60 96',`<path d="M30 50v40M30 72h12M30 84h10" fill="none" style="stroke-width:7"/>${SHAPES[k].d} fill="#d7dbe0"/>`),
- wheel:()=>S('100 100',`<circle cx="50" cy="50" r="46" fill="#3b3b4a"/><circle cx="50" cy="50" r="30" fill="#d7dbe0"/><circle cx="50" cy="50" r="6" fill="#8a96a3"/>`),
- wrench:()=>S('60 60',`<path d="M14 48l24-24" fill="none" style="stroke-width:10"/><path class="ns" d="M14 48l24-24" fill="none" style="stroke:#d7dbe0;stroke-width:5"/><circle cx="43" cy="17" r="11" fill="#d7dbe0"/><circle cx="43" cy="17" r="4" fill="#fff"/>`),
- pump:()=>S('60 72',`<path d="M30 30V10M14 10h32" fill="none" style="stroke-width:6"/><path d="M42 40h14v12" fill="none" style="stroke-width:6"/><rect x="16" y="28" width="26" height="38" rx="4" fill="#e5352b"/>`),
- balloon:(c='#3a7bd5')=>S('50 84',`<path d="M25 54q-6 14 2 26" fill="none" style="stroke-width:2"/><ellipse cx="25" cy="28" rx="20" ry="24" fill="${c}"/><path d="M21 52h8l-4-5z" fill="${c}"/>`),
- sun:()=>S('60 60',`<path d="M30 3v8M30 49v8M3 30h8M49 30h8M11 11l6 6M43 43l6 6M49 11l-6 6M17 43l-6 6" fill="none"/><circle cx="30" cy="30" r="14" fill="#ffd84a"/>`),
- flower:()=>S('60 60',`${[0,72,144,216,288].map(a=>`<circle cx="30" cy="14" r="10" fill="#ff6b81" transform="rotate(${a} 30 30)"/>`).join('')}<circle cx="30" cy="30" r="9" fill="#ffd23f"/>`),
- cone:()=>S('60 60',`<path d="M24 6h12l12 42H12z" fill="#f58a1f"/><path class="ns" d="M20.5 24h19l2.6 9H18z" fill="#fff"/><rect x="5" y="48" width="50" height="8" rx="2" fill="#f58a1f"/>`),
- helmet:()=>S('60 56',`<path d="M8 40Q30-8 52 40z" fill="#e5352b"/><rect x="3" y="40" width="54" height="8" rx="3" fill="#c4261d"/><rect x="24" y="18" width="12" height="12" rx="2" fill="#ffd23f"/>`),
- medal:()=>S('60 64',`<path d="M18 4h24l-6 24H24z" fill="#3a7bd5"/><circle cx="30" cy="42" r="17" fill="#ffd23f"/><circle cx="30" cy="42" r="9" fill="#fff3b0"/>`),
- gear:()=>S('60 60',`${[0,45,90,135,180,225,270,315].map(a=>`<rect x="25" y="3" width="10" height="13" rx="2" fill="#8a96a3" transform="rotate(${a} 30 30)"/>`).join('')}<circle cx="30" cy="30" r="18" fill="#8a96a3"/><circle cx="30" cy="30" r="7" fill="#fff"/>`),
- moon:()=>S('60 60',`<path d="M38 6a25 25 0 1016 40A21 21 0 0138 6z" fill="#ffe9a8"/><path class="ns" d="M12 12l1.5 3.5L17 17l-3.5 1.5L12 22l-1.5-3.5L7 17l3.5-1.5z" fill="#fff"/>`),
- rainbow:()=>S('60 44',`<path d="M6 40a24 24 0 0148 0" fill="none" style="stroke:#e5352b;stroke-width:7"/><path d="M13 40a17 17 0 0134 0" fill="none" style="stroke:#ffd23f;stroke-width:7"/><path d="M20 40a10 10 0 0120 0" fill="none" style="stroke:#3a7bd5;stroke-width:7"/>`),
- /* Bilder für Stufe 2 */
- bucket:(l=6)=>S('70 80',`<path d="M12 24Q35-10 58 24" fill="none"/><path d="M8 24h54l-7 50H15z" fill="#eef1f4"/><path class="ns" d="M${15-l*.7} ${74-l*5}H${55+l*.7}L55 74H15z" fill="#4db8ff"/><path d="M8 24h54l-7 50H15z" fill="none"/>`),
- check:()=>S('60 60',`<path d="M10 32l14 14 28-32" fill="none" style="stroke:#fff;stroke-width:15"/><path d="M10 32l14 14 28-32" fill="none" style="stroke:#2e9e4f;stroke-width:9"/>`),
- screw:()=>S('40 70',`<path d="M14 20h12v38l-6 9-6-9z" fill="#d7dbe0"/><path d="M14 30l12 5M14 40l12 5M14 50l12 5" fill="none"/><rect x="5" y="6" width="30" height="14" rx="5" fill="#8a96a3"/>`),
- mouse:()=>S('90 60',`<path d="M16 44Q-4 40 6 22" fill="none"/><ellipse cx="42" cy="40" rx="30" ry="17" fill="#a9b2bf"/><circle cx="56" cy="20" r="11" fill="#ffb3c1"/><path d="M62 28q18 4 24 16-10 10-24 8z" fill="#a9b2bf"/><circle class="ns" cx="70" cy="37" r="2.6" fill="#2a2a3a"/><circle cx="86" cy="44" r="3" fill="#ff6b81"/>`),
- mouth:()=>S('80 56',`<path d="M6 24Q24 4 40 14 56 4 74 24 60 52 40 52T6 24z" fill="#e5352b"/><path d="M14 25q26 6 52 0-10 16-26 16T14 25z" fill="#7a1f2b"/><path d="M20 26q20 5 40 0l-3 6q-17 4-34 0z" fill="#fff" style="stroke-width:2"/>`),
- bread:()=>S('90 60',`<path d="M8 40Q4 12 45 12t37 28q0 12-12 12H20Q8 52 8 40z" fill="#d9924a"/><path d="M26 20l8 12M42 17l8 13M58 19l7 12" fill="none" style="stroke:#8a4b1a"/>`),
- snail:()=>S('94 66',`<path d="M6 58q0-10 14-10h42q8 0 10-20l10 2q2 28-14 28z" fill="#f3d3a4"/><path d="M74 28l-4-14M80 29l5-13" fill="none"/><circle cx="38" cy="32" r="22" fill="#c98432"/><path d="M38 32q6-6 8 2t-10 8-10-12 16-10 14 14" fill="none"/>`),
- bowl:()=>S('90 60',`<path d="M6 20h78q-4 32-28 34H34Q10 52 6 20z" fill="#3a7bd5"/><ellipse cx="45" cy="20" rx="39" ry="8" fill="#bfe6ff"/>`),
- fish:()=>S('96 60',`<path d="M24 30L4 12v36z" fill="#f58a1f"/><path d="M18 30Q40 2 66 10t24 20q-6 14-24 20T18 30z" fill="#ffa53d"/><circle class="ns" cx="74" cy="25" r="3" fill="#2a2a3a"/><path d="M58 18q-8 12 0 24" fill="none"/>`),
- table:()=>S('100 74',`<path d="M18 26v44M82 26v44" fill="none" style="stroke-width:10"/><path class="ns" d="M18 26v44M82 26v44" fill="none" style="stroke:#9b5a1a;stroke-width:5"/><rect x="4" y="14" width="92" height="14" rx="4" fill="#c98432"/>`),
- rabbit:()=>S('70 92',`<ellipse cx="24" cy="22" rx="8" ry="20" fill="#d9b48a"/><ellipse cx="46" cy="22" rx="8" ry="20" fill="#d9b48a"/><circle cx="35" cy="60" r="26" fill="#d9b48a"/>${eyes(26,44,54,3)}<path d="M31 63h8l-4 5z" fill="#ff6b81" style="stroke-width:2"/><path d="M31 72h8v9h-8z" fill="#fff" style="stroke-width:2"/><path d="M22 66L6 63M22 70L8 74M48 66l16-3M48 70l14 4" fill="none" style="stroke-width:2"/>`),
- nose:()=>S('60 76',`<path d="M34 6Q30 34 12 48q-8 10 4 16 6 3 12-1 8 8 16 0 10 2 10-10 0-8-8-10z" fill="#f6c9a0"/><path d="M20 58q4-5 8 0M36 58q4-5 8 0" fill="none"/>`),
- trousers:()=>S('70 86',`<path d="M12 6h46l6 74H42L35 34l-7 46H6z" fill="#3a7bd5"/><path d="M11 18h48M35 18v14" fill="none"/>`),
- can:()=>S('56 76',`<path d="M6 14v48q0 9 22 9t22-9V14z" fill="#d7dbe0"/><path class="ns" d="M7.5 26q20 8 41 0v26q-20 8-41 0z" fill="#e5352b"/><ellipse cx="28" cy="14" rx="22" ry="8" fill="#eef1f4"/><ellipse cx="28" cy="13" rx="7" ry="2.5" fill="#8a96a3" style="stroke-width:2"/>`),
- stone:()=>S('90 60',`<path d="M8 48Q4 28 22 20q14-14 34-8 22 2 26 24 4 16-8 18H18q-8 0-10-6z" fill="#a9b2bf"/><path d="M28 28l10-6M58 40l12-4" fill="none"/>`),
- pot:()=>S('100 70',`<path d="M6 34h14M80 34h14" fill="none" style="stroke-width:8"/><path d="M18 26h64v30q0 9-9 9H27q-9 0-9-9z" fill="#e5352b"/><rect x="14" y="18" width="72" height="9" rx="4" fill="#c4261d"/><circle cx="50" cy="12" r="6" fill="#3b3b4a"/>`),
- head:()=>S('60 64',`<circle cx="30" cy="34" r="25" fill="#f6c9a0"/><path d="M5 32Q6 6 30 6t25 26Q44 16 30 18T5 32z" fill="#8a5a2b"/>${eyes(21,39,34,3)}<path d="M19 44q11 11 22 0" fill="none"/>`),
- jug:()=>S('90 80',`<path d="M62 30q22-4 20 16T58 62" fill="none" style="stroke-width:7"/><path d="M22 32L4 22l6 20 14 12z" fill="#4fae3c"/><path d="M24 22h36q8 24 4 50H20q-6-26 4-50z" fill="#4fae3c"/><path d="M22 22q20-14 40 0z" fill="#2e9e4f"/><circle cx="42" cy="10" r="5" fill="#ffd23f"/>`),
- goalnet:()=>S('100 70',`<path d="M8 64V8h84v56" fill="none" style="stroke-width:9"/><path class="ns" d="M8 64V8h84v56" fill="none" style="stroke:#fff;stroke-width:4"/><path d="M22 12v50M36 12v50M50 12v50M64 12v50M78 12v50M12 22h76M12 36h76M12 50h76" fill="none" style="stroke-width:1.5"/>`),
- cow:()=>S('80 80',`<path d="M16 18Q4 12 8 2q8 8 16 8M64 18Q76 12 72 2q-8 8-16 8" fill="#fff3b0"/><ellipse cx="8" cy="32" rx="9" ry="6" fill="#fff"/><ellipse cx="72" cy="32" rx="9" ry="6" fill="#fff"/><path d="M16 14h48v34q0 14-24 14T16 48z" fill="#fff"/><path class="ns" d="M18 16h18q2 18-18 20z" fill="#3b3b4a"/><circle class="ns" cx="28" cy="30" r="5" fill="#fff"/>${eyes(28,52,30,3)}<ellipse cx="40" cy="58" rx="24" ry="15" fill="#ffb3c1"/>${eyes(32,48,56,3)}`),
- shoe:()=>S('96 60',`<path d="M8 12h28q8 18 30 20 24 2 24 16H8z" fill="#e5352b"/><rect x="5" y="46" width="87" height="9" rx="4" fill="#fff"/><path d="M38 20l-8 7M46 27l-7 8M56 31l-5 8" fill="none" style="stroke:#fff"/>`),
- dwarf:()=>S('70 100',`<path d="M35 2l20 40H15z" fill="#e5352b"/><path d="M12 96V76q0-14 23-14t23 14v20z" fill="#3a7bd5"/><circle cx="35" cy="48" r="17" fill="#f6c9a0"/><path d="M18 50q4 34 17 36 13-2 17-36-8 8-17 6-9 2-17-6z" fill="#fff"/>${eyes(28,42,45,2.4)}`),
- apple:()=>S('64 70',`<path d="M32 20Q14 8 6 28q-4 24 16 38 10 2 10-1 0 3 10 1 20-14 16-38-8-20-26-8z" fill="#e5352b"/><path d="M32 20q0-10 4-16" fill="none"/><path d="M36 12q6-10 18-8-4 12-18 8z" fill="#4fae3c"/>`),
- monkey:()=>S('84 70',`<circle cx="12" cy="34" r="10" fill="#d9a066"/><circle cx="72" cy="34" r="10" fill="#d9a066"/><circle cx="42" cy="36" r="29" fill="#8a5a2b"/><path d="M42 24q-20-14-20 8 0 8 4 10-4 18 16 18t16-18q4-2 4-10 0-22-20-8z" fill="#f3d3a4"/>${eyes(33,51,32,3)}<path d="M32 48q10 8 20 0" fill="none"/>`),
- ball:()=>S('60 60',`<circle cx="30" cy="30" r="25" fill="#fff"/><path d="M30 5q-22 25 0 50 22-25 0-50z" fill="#e5352b"/><path d="M5 30h50" fill="none"/>`),
- /* Bilder für die Einsätze ab Nummer 22 */
- villa:()=>S('140 110',`<rect x="14" y="40" width="112" height="68" fill="#ffe9b8"/><path d="M4 42L70 6l66 36z" fill="#c4261d"/>${[[24,48],[59,48],[94,48],[24,80],[94,80]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="20" fill="#bfe6ff"/>`).join('')}<rect x="59" y="78" width="22" height="30" fill="#9b5a1a"/>`),
- tower:()=>S('100 120',`<rect x="10" y="6" width="80" height="112" fill="#c9b8e8"/>${[14,48,82].map(y=>[18,41,64].map(x=>`<rect x="${x}" y="${y}" width="18" height="24" fill="#bfe6ff"/>`).join('')).join('')}`),
- barn:()=>S('130 110',`<path d="M10 108V48L34 18h62l24 30v60z" fill="#b5452f"/><path d="M4 50L32 12h66l28 38" fill="none" style="stroke:#5f6b78;stroke-width:8"/><rect x="42" y="60" width="46" height="48" fill="#7a2f20"/><path d="M42 60l46 48M88 60l-46 48" fill="none" style="stroke:#fff"/><rect x="54" y="28" width="22" height="18" fill="#ffd23f"/>`),
- smoke:()=>S('70 70',`<path d="M18 62c-14-2-14-20-2-22-6-14 10-22 18-14 4-14 26-12 24 4 12 2 12 18 0 20 2 12-14 16-20 8-4 8-16 10-20 4z" fill="#9aa3b0"/>`),
- bush:()=>S('100 70',`<path d="M12 66C-4 56 4 36 18 38 14 18 38 10 48 22 58 6 84 14 80 34c18-2 22 24 8 32z" fill="#4fae3c"/><path d="M30 46q6-6 12 0M58 40q6-6 12 0" fill="none"/>`),
- tent:()=>S('110 80',`<path d="M55 6L104 76H6z" fill="#f58a1f"/><path d="M55 26L76 76H34z" fill="#7a3f0c"/>`),
- chest:()=>S('90 70',`<rect x="6" y="28" width="78" height="38" rx="4" fill="#c98432"/><path d="M6 30Q6 6 26 6h38q20 0 20 24z" fill="#9b5a1a"/><rect x="38" y="24" width="14" height="16" rx="2" fill="#ffd23f"/>`),
- fire:()=>S('90 90',`<path d="M12 74l66 12M78 74L12 86" fill="none" style="stroke-width:13"/><path class="ns" d="M12 74l66 12M78 74L12 86" fill="none" style="stroke:#9b5a1a;stroke-width:7"/><path d="M45 6c6 18 30 26 28 46-2 14-13 22-28 22S19 66 17 52c-1-14 10-18 13-30 5 7 10 7 10 0 0-8 2-10 5-16z" fill="#ff7a1a"/><path class="ns" d="M45 38c5 9 14 12 12 21-1 7-6 11-12 11s-11-4-12-11c-1-9 7-12 12-21z" fill="#ffd23f"/>`),
- oven:()=>S('90 90',`<rect x="6" y="6" width="78" height="80" rx="6" fill="#eef1f4"/>${[18,36,54,72].map(x=>`<circle cx="${x}" cy="17" r="4" fill="#e5352b"/>`).join('')}<rect x="16" y="32" width="58" height="42" rx="4" fill="#3b3b4a"/>`),
- cake:()=>S('90 66',`<path d="M10 34h70v24q0 5-5 5H15q-5 0-5-5z" fill="#b9783f"/><path d="M8 34q0-12 12-12h50q12 0 12 12-6 12-12 0-6 12-12 0-6 12-13 0-6 12-12 0-6 12-13 0-6 12-12 0z" fill="#ff9fb5"/><circle cx="45" cy="14" r="8" fill="#e5352b"/>`),
- window:()=>S('70 80',`<rect x="5" y="5" width="60" height="70" fill="#6b7280"/><path d="M35 5v70M5 40h60" fill="none" style="stroke:#fff;stroke-width:6"/><rect x="5" y="5" width="60" height="70" fill="none"/>`),
- windowopen:()=>S('70 80',`<rect x="5" y="5" width="60" height="70" fill="#bfe6ff"/><circle class="ns" cx="46" cy="24" r="9" fill="#ffd84a"/><path d="M5 5L18 14v58L5 75zM65 5L52 14v58l13 3z" fill="#fff"/>`),
- horse:()=>S('110 100',`<path d="M12 46q-12 10-6 30" fill="none" style="stroke:#5a3512;stroke-width:8"/><path d="M24 64v32M36 66v30M64 66v30M76 62v34" fill="none" style="stroke-width:10"/><path class="ns" d="M24 64v30M36 66v28M64 66v28M76 62v32" fill="none" style="stroke:#c98432;stroke-width:5"/><ellipse cx="48" cy="54" rx="36" ry="17" fill="#c98432"/><path d="M66 52L74 20q4-10 14-8l16 16q2 10-8 10l-8-2-2 22z" fill="#c98432"/><path d="M64 48L72 18q2-8 8-10" fill="none" style="stroke:#5a3512;stroke-width:8"/><circle class="ns" cx="88" cy="23" r="2.6" fill="#2a2a3a"/>`),
- roof:()=>S('140 90',`<rect x="20" y="58" width="100" height="30" fill="#ffe9b8"/><path d="M4 62L34 8h72l30 54z" fill="#c4261d"/><path d="M26 24h88M16 42h108" fill="none" style="stroke-width:1.5"/>`),
- bike:()=>S('120 80',`<circle cx="28" cy="54" r="21" fill="none" style="stroke-width:5"/><circle cx="92" cy="54" r="21" fill="none" style="stroke-width:5"/><path d="M28 54l18-30h34L62 54zM46 24l16 30M92 54L78 14h12M40 18h14" fill="none" style="stroke:#e5352b;stroke-width:6"/>`),
- thermo:(v=0)=>S('40 110',`<rect x="12" y="4" width="16" height="78" rx="8" fill="#fff"/><circle cx="20" cy="90" r="15" fill="#e5352b"/><rect class="ns" x="16" y="${76-v*66}" width="8" height="${10+v*66}" fill="#e5352b"/><path d="M28 24h6M28 38h6M28 52h6M28 66h6" fill="none" style="stroke-width:2"/>`),
- bee:()=>S('80 64',`<ellipse cx="34" cy="18" rx="12" ry="15" fill="#dff3ff" transform="rotate(-20 34 18)"/><ellipse cx="50" cy="18" rx="12" ry="15" fill="#dff3ff" transform="rotate(20 50 18)"/><path d="M12 40L2 42l10 5z" fill="#2a2a3a"/><ellipse cx="42" cy="42" rx="30" ry="17" fill="#ffd23f"/><path d="M28 27v30M42 25v34" fill="none" style="stroke-width:8"/><circle class="ns" cx="61" cy="38" r="3" fill="#2a2a3a"/><path d="M58 46q4 4 8 0" fill="none" style="stroke-width:2"/>`),
- cast:(c='#fff')=>S('120 110',`<path d="M8 8h40v50h40q22 0 22 22v14q0 8-8 8H18q-10 0-10-10z" fill="${c}"/><path d="M8 26h40M16 58l26-10M22 82l26-14M58 100V60M84 100V60" fill="none" style="stroke-width:1.5"/><path d="M96 66q16-2 18 14l-4 14" fill="#f6c9a0"/>`),
- cup:()=>S('80 80',`<path d="M56 36q20-2 18 14T54 64" fill="none" style="stroke-width:6"/><path d="M10 30h48v30q0 16-24 16T10 60z" fill="#4fae3c"/><path d="M24 20q-6-6 0-14M40 20q-6-6 0-14" fill="none" style="stroke:#9aa3b0"/>`),
- baby:()=>S('90 60',`<ellipse cx="54" cy="36" rx="33" ry="20" fill="#9fdcff"/><path d="M40 20l28 34M56 17l22 28" fill="none" style="stroke:#fff"/><circle cx="22" cy="32" r="18" fill="#f6c9a0"/><path d="M14 30q3 3 6 0M24 30q3 3 6 0M18 40q4 3 8 0" fill="none" style="stroke-width:2"/><path d="M20 14q6-8 8 1" fill="none"/>`),
- crib:()=>S('110 70',`<path d="M8 8v58M102 8v58" fill="none" style="stroke:#9b5a1a;stroke-width:8"/><rect x="8" y="42" width="94" height="14" fill="#fff"/><path d="M22 26v30M38 26v30M54 26v30M70 26v30M86 26v30M8 26h94M8 57h94" fill="none" style="stroke:#c98432;stroke-width:4"/>`),
- snowmount:()=>S('200 100',`<path d="M0 100L60 20l40 50 40-60 60 90z" fill="#eef6ff"/><path d="M60 20l-14 44M140 10l16 50M100 70l-10 22" fill="none" style="stroke:#b8c8dc"/>`),
- island:()=>S('140 100',`<path d="M4 96Q20 60 70 60t66 36z" fill="#f3d98a"/><path d="M96 66Q108 40 98 18" fill="none" style="stroke:#9b5a1a;stroke-width:8"/><path d="M98 18Q74 4 62 24q20-8 36-6Q112-2 134 16q-20-4-36 2 18 4 20 22Q108 24 98 18 82 24 80 42 80 24 98 18z" fill="#4fae3c"/>`),
- hospital:()=>S('130 110',`<rect x="8" y="24" width="114" height="84" fill="#fff"/><rect x="44" y="4" width="42" height="34" rx="4" fill="#fff"/><path class="ns" d="M61 9h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#e5352b"/>${[[18,46],[92,46],[18,76],[92,76]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="18" fill="#bfe6ff"/>`).join('')}<rect x="50" y="62" width="30" height="46" fill="#9fdcff"/><path d="M65 62v46" fill="none"/>`),
- medkit:()=>S('80 66',`<path d="M28 16V6h24v10" fill="none" style="stroke-width:6"/><rect x="5" y="16" width="70" height="46" rx="7" fill="#e5352b"/><path class="ns" d="M35 23h10v11h11v10H45v11H35V44H24V34h11z" fill="#fff"/>`),
- thief:(c='#3b3b4a')=>S('64 100',`<path d="M16 96V62q0-14 14-14t14 14v34z" fill="#fff"/><path d="M16 66h28M16 76h28M16 86h28" fill="none" style="stroke-width:5"/><circle cx="30" cy="30" r="16" fill="#f6c9a0"/><path d="M14 24h32v11q-8 4-16 0-8 4-16 0z" fill="#2a2a3a"/><circle class="ns" cx="23" cy="29" r="3.4" fill="#fff"/><circle class="ns" cx="37" cy="29" r="3.4" fill="#fff"/><path d="M12 20Q14 2 30 2t18 18z" fill="${c}"/>`),
- ring:()=>S('60 70',`<circle cx="30" cy="46" r="18" fill="none" style="stroke-width:11"/><circle class="ns" cx="30" cy="46" r="18" fill="none" style="stroke:#ffd23f;stroke-width:6"/><path d="M18 14l6-9h12l6 9-12 14z" fill="#7fd6ff"/>`),
- cage:()=>S('140 110',`<rect x="6" y="14" width="128" height="92" rx="6" fill="#ffffff90"/><path d="M26 14v92M48 14v92M70 14v92M92 14v92M114 14v92" fill="none" style="stroke:#8a96a3;stroke-width:4"/><rect x="2" y="6" width="136" height="12" rx="4" fill="#4fae3c"/>`),
- speaker:()=>S('70 100',`<rect x="6" y="4" width="58" height="92" rx="7" fill="#3b3b4a"/><circle cx="35" cy="27" r="12" fill="#8a96a3"/><circle cx="35" cy="66" r="21" fill="#8a96a3"/><circle cx="35" cy="66" r="8" fill="#2a2a3a"/>`),
- note:()=>S('50 60',`<path d="M20 46V10l22-5v34" fill="none" style="stroke-width:5"/><ellipse cx="13" cy="47" rx="9" ry="7" fill="#e5352b"/><ellipse cx="35" cy="41" rx="9" ry="7" fill="#e5352b"/>`),
- crash:()=>S('60 60',`<path d="M30 2l7 15 16-7-6 16 11 8-13 5 4 16-14-8-9 11-4-15-17 1 10-13L4 18l17-1z" fill="#ffd23f"/>`),
- cloud:()=>S('110 60',`<path d="M22 54C2 54 2 30 20 30 20 10 46 6 54 20 66 8 88 16 86 32c20 0 18 22 2 22z" fill="#fff"/>`),
- light:()=>S('44 92',`<path d="M22 72v18" fill="none" style="stroke-width:7"/><rect x="6" y="4" width="32" height="70" rx="8" fill="#3b3b4a"/><circle cx="22" cy="17" r="8" fill="#e5352b"/><circle cx="22" cy="39" r="8" fill="#ffd23f"/><circle cx="22" cy="61" r="8" fill="#4fae3c"/>`)
-};
-$('#home').innerHTML=ART.book(); $('#ear').innerHTML=ART.ear();
-
-/* ---------- Spielstand und Einstellungen (nur auf diesem Gerät) ---------- */
-const STICKERS=['fw','star','rtw','dog','pol','heart','heli','cat','tree','drop','duck','boat','teddy','sheep','kite','house',
-  'plaster','ladder','flame','balloon','sun','flower','hound','cone','helmet','medal','rainbow','key','phone','car','coolpack','bin',
-  'villa','horse','bee','baby','barn','cake','tent','bike','island','medkit','ring','monkey','cow','hospital','rabbit','fish','snail','chest'];
-let state={stickers:0};
-try{const s=JSON.parse(localStorage.getItem('kl-probe')||'null'); if(s&&typeof s.stickers==='number') state.stickers=s.stickers;}catch(e){}
-const save=()=>{try{localStorage.setItem('kl-probe',JSON.stringify({stickers:state.stickers}))}catch(e){}};
-let set={mins:15,vol:1,cc:false,ma:1,le:1};
-try{const s=JSON.parse(localStorage.getItem('kl-set')||'null'); if(s) set=Object.assign(set,s);}catch(e){}
-const saveSet=()=>{try{localStorage.setItem('kl-set',JSON.stringify(set))}catch(e){}};
-let startTs=Date.now();
-/* Können innerhalb der Stufen 2 bis 4 (0 bis 2), getrennt für Mathe und Sprache. Passt sich unbemerkt an. */
-let skill={ma:0,le:0}, streak={ma:0,le:0}, area=null, miss=0;
-try{const s=JSON.parse(localStorage.getItem('kl-koennen')||'null'); if(s) for(const k of ['ma','le']) if([0,1,2].includes(s[k])) skill[k]=s[k];}catch(e){}
-function rate(){
-  if(!area) return; const a=area; area=null;
-  if(miss===0){ if(++streak[a]>=3){ streak[a]=0; skill[a]=Math.min(2,skill[a]+1); } }
-  else { streak[a]=0; if(miss>=3) skill[a]=Math.max(0,skill[a]-1); }
-  try{localStorage.setItem('kl-koennen',JSON.stringify(skill))}catch(e){}
-}
-
-/* ---------- Sprechzeilen: jede Zeile wird hier angemeldet, damit sie vertont werden kann ---------- */
-/* v = Stimme (erz = Erzählerin, hund = Feuerwehrhund), k = Art der Zeile (bestimmt den Tonfall) */
-const LINES=new Map();
-function R(k,t,v='erz'){ if(!LINES.has(t)) LINES.set(t,{v,k}); return t; }
-const Hn=t=>R('hint',t,'hund');
-const NUMS=['','Eins!','Zwei!','Drei!','Vier!','Fünf!','Sechs!','Sieben!','Acht!','Neun!','Zehn!','Elf!','Zwölf!','Dreizehn!','Vierzehn!','Fünfzehn!','Sechzehn!','Siebzehn!','Achtzehn!','Neunzehn!','Zwanzig!'].map(t=>t&&R('num',t));
-for(let n=21;n<=100;n++) NUMS[n]=R('num',Cap(NUM[n])+'!');
-window.KL_LINES=()=>[...LINES].map(([t,o])=>({t,v:o.v,k:o.k}));
-
-/* ---------- Ton ---------- */
-let ac=null, master=null, sirenT=null, ringT=null;
-function audio(){ try{ if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=set.vol; master.connect(ac.destination); } if(ac.state==='suspended') ac.resume(); }catch(e){} }
-function tone(f,t,d,type='sine',v=.15){
-  if(!ac) return; try{
-    const o=ac.createOscillator(), g=ac.createGain(), s=ac.currentTime+t;
-    o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,s); g.gain.exponentialRampToValueAtTime(.001,s+d);
-    o.connect(g).connect(master); o.start(s); o.stop(s+d+.02);
-  }catch(e){}
-}
-const pling=i=>tone(520+80*(i||0),0,.25,'triangle',.2);
-const nope=()=>{ miss++; tone(300,0,.2,'sine',.1); };
-const fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.2));
-function ringOn(){ ringOff(); const r=()=>{for(let i=0;i<6;i++) tone(i%2?880:700,i*.07,.07,'square',.06)}; r(); ringT=setInterval(r,1500); }
-function ringOff(){ clearInterval(ringT); ringT=null; }
-function sirenOn(){ if(sirenT) return; let hi=false; const s=()=>{hi=!hi; tone(hi?585:440,0,.42,'sawtooth',.07)}; s(); sirenT=setInterval(s,450); }
-function sirenOff(){ clearInterval(sirenT); sirenT=null; }
-
-/* ---------- Stimme: Aufnahmen aus voice/, sonst die Computerstimme des Geräts ---------- */
-let VO=null, lastLine='', lastParts=[], sayId=0, cur=null;
-const bufs=new Map();
-try{ fetch('voice/manifest.json').then(r=>r.ok?r.json():null).then(j=>{ if(j&&typeof j==='object') VO=j; }).catch(()=>{}); }catch(e){}
-const clip=f=>{ if(!bufs.has(f)) bufs.set(f,fetch('voice/'+f).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))); return bufs.get(f); };
-const ccOn=()=>set.cc||!('speechSynthesis' in window)&&!VO;
-const setCap=()=>{ const c=$('#cap'); if(c) c.textContent=ccOn()?lastLine:''; };
-function hush(){ try{ if(cur){ cur.onended=null; cur.stop(); } }catch(e){} cur=null; try{ window.speechSynthesis&&speechSynthesis.cancel(); }catch(e){} }
-function tts(t){
-  return new Promise(res=>{
-    const t0=setTimeout(res,t.length*95+1500);
-    try{
-      const sy=window.speechSynthesis; if(!sy){ clearTimeout(t0); return setTimeout(res,1200); }
-      const u=new SpeechSynthesisUtterance(t); u.lang='de-DE'; u.rate=.85; u.pitch=1.15; u.volume=set.vol;
-      const v=sy.getVoices().find(v=>/^de/i.test(v.lang)); if(v) u.voice=v;
-      u.onend=()=>{ clearTimeout(t0); res(); }; sy.speak(u);
-    }catch(e){}
-  });
-}
-/* Spricht eine Zeile oder mehrere Teile nacheinander; das Ergebnis meldet, wann fertig gesprochen ist */
-async function say(p,onPart){
-  const parts=[].concat(p).filter(Boolean); lastParts=parts; lastLine=parts.join(' '); setCap();
-  const id=++sayId; hush();
-  if(VO&&ac&&parts.every(t=>VO[t])){
-    let i=0;
-    try{
-      for(const t of parts){
-        const b=await clip(VO[t]); if(id!==sayId) return;
-        onPart&&onPart(i++);
-        await new Promise(res=>{ const s=ac.createBufferSource(); s.buffer=b; s.connect(master); s.onended=res; cur=s; s.start(); });
-        if(id!==sayId) return;
-      }
-      return;
-    }catch(e){ if(id!==sayId) return; }
-  }
-  if(!onPart) return tts(lastLine);
-  for(let i=0;i<parts.length;i++){ onPart(i); await tts(parts[i]); if(id!==sayId) return; }
-}
-$('#ear').onclick=()=>{audio(); if(lastParts.length) say(lastParts)};
-
-/* ---------- Hilfe, wenn länger nichts passiert ---------- */
-let hintT=null, hintSel=null, hintLine='', hintMs=8000;
-function arm(sel,line,ms=8000){ hintSel=sel; hintLine=line; hintMs=ms; rearm(); }
-function rearm(){
-  clearTimeout(hintT); document.querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));
-  if(!hintSel) return;
-  hintT=setTimeout(()=>{ const e=stage.querySelector(hintSel); if(e){ e.classList.add('hint'); if(hintLine) say(hintLine); } },hintMs);
-}
-addEventListener('pointerdown',()=>{audio(); rearm()},true);
-
-/* Jeder Bildschirmwechsel bekommt eine Nummer; verspätete Schritte eines alten Bildschirms verfallen */
-let runId=0;
-function show(html){ runId++; $('#app').classList.remove('busy'); lastLine=''; lastParts=[]; hintSel=null; stage.innerHTML='<div id="cap"></div>'+html+'<div id="dog">'+ART.dog()+'</div>'; }
-function later(fn,ms){ const id=runId; setTimeout(()=>{ if(id===runId) fn() },ms); }
-/* Erst zu Ende sprechen, dann weiter */
-function then(parts,fn,ms=500){ const id=runId; say(parts).then(()=>{ if(id===runId) later(fn,ms) }); }
-function finish(parts){ rate(); hintSel=null; rearm(); then(parts,cheer,700); }
-const portrait=()=>matchMedia('(orientation:portrait)').matches;
-/* Fingerposition im Spiel, auch wenn das Spiel gedreht ist */
-function gp(e,el){ const r=el.getBoundingClientRect(); return portrait()? {x:e.clientY-r.top,y:r.right-e.clientX} : {x:e.clientX-r.left,y:e.clientY-r.top}; }
-
-/* ---------- Fahrzeuge ---------- */
-const VEH={ fw:{s:'flame',n:'Feuerwehrauto'}, rtw:{s:'cross',n:'Rettungswagen'}, pol:{s:'star',n:'Polizeiauto'}, heli:{s:'cross',n:'Hubschrauber'} };
-Object.values(VEH).forEach(v=>{ R('veh',v.n+'!'); R('wrong',v.n+'?'); });
-const T={
-  go:R('veh','Los geht es!'), ring:Hn('Das Telefon klingelt! Tipp drauf.'),
-  drive:R('task','Zieh das Auto über die Straße!'), fly:R('task','Flieg mit dem Hubschrauber los! Zieh ihn nach rechts.'), driveHint:Hn('Zieh mit dem Finger nach rechts.'),
-  arrow:Hn('Tipp auf den Pfeil.'), newSticker:R('praise','Dein neuer Sticker klebt im Heft!','hund'),
-  book:R('task','Das ist dein Stickerheft.','hund'), bookEmpty:R('task','Hier kommen deine Sticker hin.','hund'),
-  sleep1:R('sleep','Die Sonne geht unter. Die Fahrzeuge schlafen jetzt.'), sleep2:R('sleep','Bis morgen!')
-};
-const PRAISE=['Super gemacht! Alle sagen danke.','Toll! Du hast geholfen.','Prima! Einsatz geschafft.','Klasse! Hier ist dein Sticker.','Bravo! Das war stark.','Juhu! Alle freuen sich.'].map(t=>R('praise',t,'hund'));
-const FREU=['Wau! Das war spitze.','Juhu, wir sind ein tolles Team!','Hurra! Du bist ein echter Helfer.','Wahnsinn, wie schnell du warst!','Wuff, wuff! Das hast du super gemacht.','Ich bin stolz auf dich!'].map(t=>R('praise',t,'hund'));
-const box=(h,svg,st='')=>`<div style="height:${h};${st}">${svg}</div>`;
-const at=(l,b,h,svg,st='')=>`<div class="abs" style="left:${l}%;bottom:${b}%;height:${h}cqh;${st}">${svg}</div>`;
-
-/* ---------- Aufgaben-Bausteine ---------- */
-/* Zählen: jedes Ding einmal antippen */
-function countTask(c){
-  const lo=c.n?c.n[0]:2, hi=c.n?c.n[1]:5;
-  for(let n=lo;n<=hi;n++) R('task',`${Cap(NUM[n])} ${c.thing}!`);
-  R('task',c.tip); Hn(c.hint); R('end',c.end);
-  return ()=>{
-    const n=rnd(lo,hi); let k=0;
-    show(`<div class="scene s-w">${c.bg||''}${c.slots.slice(0,n).map(s=>`<button class="it" style="left:${s[0]}%;bottom:${s[1]}%;height:${c.h}cqh">${c.art()}</button>`).join('')}</div>`);
-    say([`${Cap(NUM[n])} ${c.thing}!`,c.tip]); arm('.it:not(.out)',c.hint);
-    stage.querySelectorAll('.it').forEach(f=>f.onclick=()=>{
-      if(f.classList.contains('out')) return;
-      f.classList.add('out'); if(c.swap) f.innerHTML=c.swap();
-      if(c.dest){ const d=c.dest(k); f.style.left=d[0]+'%'; f.style.bottom=d[1]+'%'; }
-      k++; pling(k);
-      if(k<n) say(NUMS[k]); else finish([NUMS[k],c.end]);
-    });
-  };
-}
-/* Mitzählen: eine Taste mehrmals antippen */
-function stepsTask(c){
-  R('task',c.intro); Hn(c.hint); R('end',c.end);
-  return ()=>{
-    const n=rnd(c.n?c.n[0]:3,c.n?c.n[1]:5); let k=0;
-    show(`${c.scene(n)}<button class="btn tap" id="up">${c.btn()}</button>`);
-    say(c.intro); arm('#up',c.hint);
-    $('#up').onclick=()=>{
-      if(k>=n) return;
-      k++; c.step(k,n); pling(k);
-      if(k<n) say(NUMS[k]); else { c.done&&c.done(); finish([NUMS[k],c.end]); }
-    };
-  };
-}
-/* Auswählen: das passende Bild antippen (line, wrong, right sind Zeilen oder Listen von Teilen) */
-function tPick(c){
-  let done=false;
-  show(`${c.v?'<div class="v2">':''}${c.left||''}<div class="${c.col?'col':'row'} ${c.box||''}">${c.opts.map(o=>`<button class="btn pk ${c.cls||''}" data-k="${o.k}">${o.html}</button>`).join('')}</div>${c.v?'</div>':''}`);
-  /* names: jedes Bild sagt nach der Frage seinen Namen und hüpft dabei */
-  const pre=[].concat(c.line).length, mark=i=>stage.querySelectorAll('.pk').forEach((b,j)=>b.classList.toggle('say',i-pre===j));
-  if(c.names){ const id=runId; say([].concat(c.line,c.names),mark).then(()=>{ if(id===runId) mark(-1) }); } else say(c.line);
-  arm(`.pk[data-k="${c.want}"]`,c.line,c.ms);
-  stage.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
-    if(done) return; const k=b.dataset.k; mark(-1);
-    if(k===c.want){ done=true; pling(3); c.onRight&&c.onRight(b); if(c.next){ hintSel=null; rearm(); then(c.right,c.next); } else finish(c.right); }
-    else { nope(); say(c.wrong(k)); }
-  });
-}
-/* Ziehen: ein Ding mit dem Finger zum Ziel bringen */
-function dragTask(c){
-  R('task',c.line); R('end',c.end);
-  return ()=>{
-    let done=false, down=false;
-    show(`<div class="scene s-d" id="dz">${c.bg||''}<div class="tg" style="left:${c.to[0]}%;bottom:${c.to[1]}%">${c.tgt||''}</div>
-      <div class="dr" id="dr" style="left:${c.from[0]}%;bottom:${c.from[1]}%;height:${c.h}cqh">${c.art()}</div></div>`);
-    say(c.line); arm('#dr',c.line);
-    const dz=$('#dz'), dr=$('#dr');
-    const move=e=>{
-      if(!down||done) return;
-      const p=gp(e,dz), W=dz.clientWidth, H=dz.clientHeight;
-      const x=Math.max(0,Math.min(W,p.x)), y=Math.max(0,Math.min(H,p.y));
-      dr.style.left=x/W*100+'%'; dr.style.bottom=(1-y/H)*100+'%';
-      if(Math.hypot(x-c.to[0]/100*W, y-(1-c.to[1]/100)*H) < H*.15){
-        done=true; dr.style.left=c.to[0]+'%'; dr.style.bottom=c.to[1]+'%'; fanfare(); finish(c.end);
-      }
-    };
-    dz.onpointerdown=e=>{ down=true; try{dz.setPointerCapture(e.pointerId)}catch(_){ } move(e); };
-    dz.onpointermove=move;
-    dz.onpointerup=dz.onpointercancel=()=>{ down=false };
-  };
-}
-/* Leiter am Baum, oben sitzt eine Katze oder hängt ein Drachen */
-const ladderTask=(topArt,intro,end)=>stepsTask({
-  btn:ART.ladder, intro, hint:'Tipp auf die Leiter.', end,
-  scene:n=>`<div class="scene s-ld"><div class="tree">${ART.tree()}</div><div class="lad" id="lad"></div><div class="top" id="top" style="bottom:${n*11+4}cqh">${topArt()}</div></div>`,
-  step:()=>$('#lad').insertAdjacentHTML('beforeend','<div></div>'),
-  done:()=>{ $('#top').classList.add('ab'); }
-});
-/* Formen zuordnen */
-function shapeTask(left,tile,cls,q,right,onRight){
-  const keys=Object.keys(SHAPES);
-  R('task',q); R('end',right);
-  keys.forEach(k=>{ R('task',`Wir suchen ${SHAPES[k].a}.`); R('wrong',`Das ist ${SHAPES[k].n}.`); });
-  return ()=>{ const want=pick(keys);
-    tPick({left:left(want), cls, want, opts:shuffle(keys).map(k=>({k,html:tile(k)})),
-      line:[q,`Wir suchen ${SHAPES[want].a}.`], wrong:k=>[`Das ist ${SHAPES[k].n}.`,`Wir suchen ${SHAPES[want].a}.`], right, onRight}); };
-}
-/* Farben erkennen: l1, l2, w1, w2 bauen die Sätze aus dem Farbwort */
-function colorTask(tile,o){
-  const all=Object.keys(COL);
-  all.forEach(c=>{ R('task',o.l1(c)); R('task',o.l2(c)); R('wrong',o.w1(c)); R('wrong',o.w2(c)); }); R('end',o.right);
-  return ()=>{ const keys=shuffle(all).slice(0,3), want=pick(keys);
-    tPick({want, opts:keys.map(k=>({k,html:tile(COL[k])})), line:[o.l1(want),o.l2(want)], wrong:k=>[o.w1(k),o.w2(want)], right:o.right, onRight:o.onRight}); };
-}
-/* Groß und klein */
-function sizeTask(o){
-  Object.values(o.line).forEach(t=>R('task',t)); Object.values(o.wrong).forEach(t=>R('wrong',t)); R('end',o.right);
-  return ()=>{ const big=o.only||pick(['big','small']);
-    tPick({left:o.left, cls:o.cls, col:o.col, want:big, opts:shuffle(['small','mid','big']).map(k=>({k,html:o.tile(k)})),
-      line:o.line[big], wrong:()=>o.wrong[big], right:o.right}); };
-}
-/* Den Notruf 112 üben. Das Spiel ruft nie wirklich an. */
-const DIG=['','Eins','Zwei','Drei','Vier','Fünf','Sechs','Sieben','Acht','Neun'];
-const D112={a:R('task','Wir üben den Notruf.'),b:R('task','Tipp eins, eins, zwei!'),
-  end:R('end','Eins, eins, zwei! So rufst du Hilfe, wenn es brennt oder jemand verletzt ist.')};
-for(let d=1;d<=9;d++) R('wrong',`Das ist die ${DIG[d]}.`);
-[1,2].forEach(d=>{ R('wrong',`Wir suchen die ${DIG[d]}.`); Hn(`Tipp auf die ${DIG[d]}.`); });
-function dial(intro=[D112.a,D112.b],next2){
-  const seq=[1,1,2]; let i=0;
-  show(`<div style="height:56cqh">${ART.phone()}</div><div><div class="dots">${seq.map(()=>'<i></i>').join('')}</div>
-    <div class="pad9">${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="btn dg" data-d="${d}">${d}</button>`).join('')}</div></div>`);
-  say(intro);
-  const next=()=>arm(`.dg[data-d="${seq[i]}"]`,`Tipp auf die ${DIG[seq[i]]}.`,next2?14000:8000); next();
-  stage.querySelectorAll('.dg').forEach(b=>b.onclick=()=>{
-    if(i>=seq.length) return; const d=+b.dataset.d;
-    if(d===seq[i]){ stage.querySelectorAll('.dots i')[i].textContent=d; i++; pling(i);
-      if(i<seq.length){ say(NUMS[d]); next(); } else if(next2){ hintSel=null; rearm(); then([NUMS[d],D112.end],next2); } else finish(D112.end); }
-    else { nope(); say([`Das ist die ${DIG[d]}.`,`Wir suchen die ${DIG[seq[i]]}.`]); }
-  });
-}
-
-/* ---------- Orte und Wetter: reine Kulisse ---------- */
-const ORTE={
-  wiese:()=>[[ART.tree,6,30],[ART.tree,94,24],[ART.bush,70,9]],
-  stadt:()=>[[ART.tower,8,34],[ART.home,24,20],[ART.tower,40,26],[ART.home,62,18],[ART.tower,82,36],[ART.home,97,20]],
-  wald:()=>[4,15,27,40,54,67,80,93].map((x,i)=>[ART.tree,x,[34,26,38,28,36,27,35,30][i]]),
-  berge:()=>[[ART.mount,20,30],[ART.mount,66,38],[ART.tree,94,18]],
-  hof:()=>[[ART.barn,18,30],[ART.tree,42,24],[ART.sheep,62,8],[ART.cow,76,9],[ART.tree,94,28]],
-  strand:()=>[[ART.boat,24,16],[ART.boat,70,11],[ART.island,92,20]],
-  schnee:()=>[[ART.snowmount,24,32],[ART.snowmount,72,38],[ART.home,48,14]],
-  abend:()=>[[ART.home,10,22],[ART.tree,30,30],[ART.home,68,20],[ART.tree,90,32]],
-  regen:()=>[[ART.home,14,22],[ART.tree,36,30],[ART.home,74,24],[ART.bush,92,10]]
-};
-let ort='';
-function kulisse(o){
-  ort=o||pick(Object.keys(ORTE).filter(x=>x!==ort)); const app=$('#app');
-  Object.keys(ORTE).forEach(x=>app.classList.toggle('o-'+x,x===ort));
-  const wolken=ort==='schnee'?0:ort==='regen'?4:rnd(1,3), fall=ort==='regen'?14:ort==='schnee'?18:0;
-  $('#bg').innerHTML=Array.from({length:wolken},(_,i)=>`<div class="cl0" style="left:${10+i*24+rnd(-5,5)}%;top:${rnd(3,14)}%;height:${rnd(9,15)}cqh;opacity:.85">${ART.cloud()}</div>`).join('')
-    +(ort==='strand'?'<div class="strip" style="top:52%;height:9%;background:#4db8ff"></div>':'')
-    +ORTE[ort]().map(([a,x,h])=>`<div class="abs" style="left:${x}%;bottom:41%;height:${h}cqh">${a()}</div>`).join('')
-    +Array.from({length:fall},(_,i)=>`<div class="fall" style="left:${i*(104/fall)+rnd(0,4)}%;animation-duration:${ort==='regen'?1.2+Math.random():6+Math.random()*5}s;animation-delay:-${Math.random()*9}s;${ort==='regen'?'width:.7cqh;height:5cqh;background:#5f9fd0;border-radius:1cqh':'width:2cqh;height:2cqh;background:#fff;border-radius:50%'}"></div>`).join('');
-}
-
-/* ---------- Weitere Spielarten ---------- */
-const SP={ spray:Hn('Spritz mit dem Finger auf die Flammen.'), no:R('wrong','Hier nicht. Such weiter!'), hs:Hn('Tipp auf ein Versteck.'),
-  pair:R('task','Finde immer zwei gleiche Bilder!'), pairH:Hn('Tipp auf eine Karte.'), pairNo:R('wrong','Die sind nicht gleich.'),
-  shad:R('task','Welches Bild passt zum Schatten?'), odd:R('task','Eins ist anders. Findest du es?'), oddNo:R('wrong','Das ist wie die anderen. Schau noch mal!'),
-  block:R('task','Da ist etwas im Weg! Tipp drauf.','hund') };
-/* Löschen: mit dem Finger Wasser auf die Flammen spritzen */
-function sprayTask(c){
-  R('task',c.line); R('end',c.end);
-  return ()=>{
-    const all=shuffle(c.slots).slice(0,rnd(3,c.slots.length)), n=all.length; let k=0, down=false, at0=null; const id=0;
-    show(`<div class="scene s-w spray" id="sz">${c.bg}${all.map(([x,y,h])=>`<div class="fl" style="left:${x}%;bottom:${y}%;height:${h||20}cqh"><div>${ART.flame()}</div></div>`).join('')}
-      <div class="abs" style="left:19%;bottom:0;height:22cqh;z-index:2">${ART.fw()}</div><svg class="jet"><path/></svg></div>`);
-    const sz=$('#sz'), jet=sz.querySelector('.jet path'), fl=[...sz.querySelectorAll('.fl')], run=runId; fl.forEach(f=>f.hp=1);
-    say(c.line); arm('.fl:not(.out)',SP.spray);
-    const hit=(f,d)=>{ if(f.hp<=0) return; f.hp-=d;
-      if(f.hp>0) return void(f.style.transform=`scale(${.35+f.hp*.65})`);
-      f.classList.add('out'); f.style.transform=''; f.innerHTML=ART.drop(); k++; pling(k); if(k<n) say(NUMS[k]); else { stop(); finish([NUMS[k],c.end]); } };
-    const splash=d=>{ if(!at0) return; const W=sz.clientWidth, H=sz.clientHeight;
-      fl.forEach(f=>{ const fx=parseFloat(f.style.left)/100*W, fy=H-parseFloat(f.style.bottom)/100*H-f.offsetHeight/2; if(Math.hypot(fx-at0.x,fy-at0.y)<H*.15) hit(f,d); }); };
-    const draw=()=>{ if(!at0) return jet.removeAttribute('d'); const W=sz.clientWidth, H=sz.clientHeight, x0=W*.27, y0=H*.8;
-      jet.setAttribute('d',`M${x0} ${y0}Q${(x0+at0.x)/2} ${Math.min(y0,at0.y)-H*.12} ${at0.x} ${at0.y}`); jet.style.strokeWidth=H*.035; };
-    let tick=null; const stop=()=>{ down=false; at0=null; clearInterval(tick); tick=null; draw(); };
-    sz.onpointerdown=e=>{ if(k>=n) return; down=true; try{sz.setPointerCapture(e.pointerId)}catch(_){ } at0=gp(e,sz); draw(); splash(.35);
-      clearInterval(tick); tick=setInterval(()=>{ if(run!==runId) return clearInterval(tick); splash(.09); },60); };
-    sz.onpointermove=e=>{ if(down){ at0=gp(e,sz); draw(); } };
-    sz.onpointerup=sz.onpointercancel=stop;
-    fl.forEach(f=>f.onclick=()=>hit(f,1));
-  };
-}
-/* Suchen: Hinter einem der Verstecke steckt etwas */
-const HIDE=[ART.bush,ART.bin,ART.tent,ART.chest,ART.home,ART.tree,ART.barn];
-function searchTask(q,art,end){
-  R('task',q); R('end',end);
-  return ()=>{ const w=rnd(0,3); let done=false;
-    show(`<div class="row">${shuffle(HIDE).slice(0,4).map((h,i)=>`<button class="btn hs" data-k="${i}">${h()}</button>`).join('')}</div>`);
-    say(q); arm(`.hs[data-k="${w}"]`,SP.hs);
-    stage.querySelectorAll('.hs').forEach(b=>b.onclick=()=>{ if(done||b.classList.contains('no')) return;
-      if(+b.dataset.k===w){ done=true; b.classList.add('yes'); b.innerHTML=art(); fanfare(); finish(end); }
-      else { b.classList.add('no'); tone(300,0,.2,'sine',.1); say(SP.no); rearm(); } });
-  };
-}
-/* Bilder, die sich gut unterscheiden lassen, auch als Schatten */
-const VAR=['fw','heli','tree','cat','hound','duck','sheep','teddy','kite','boat','bin','flower','star','heart','key','cone','horse','bee','cake','tent','bike','ladder','phone','rabbit','fish','snail','shoe','jug','monkey','barn','ring','cup'];
-/* Paare finden */
-function pairs(end){
-  const lv=Math.max(set.ma,set.le), n=lv>1?skill.ma>1?6:4:3, big=n>3, cards=shuffle(shuffle(VAR).slice(0,n).flatMap(a=>[a,a])); let first=null, lock=false, k=0;
-  show(`<div class="mem ${big?'gross':''}" style="grid-template-columns:repeat(${n===3?3:4},auto)">${cards.map((a,i)=>`<button class="btn mc" data-i="${i}" data-a="${a}" aria-label="Karte"><div>${ART[a]()}</div></button>`).join('')}</div>`);
-  const hint=()=>first?arm(`.mc[data-a="${first.dataset.a}"]:not(.on)`,SP.pair,SLOW1*2):arm('.mc:not(.on)',SP.pairH,SLOW1); say(SP.pair); hint();
-  stage.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
-    if(lock||b.classList.contains('on')) return; b.classList.add('on');
-    if(!first){ first=b; tone(600,0,.12,'triangle',.15); return hint(); }
-    const a=first; first=null;
-    if(a.dataset.a===b.dataset.a){ a.classList.add('ok'); b.classList.add('ok'); k++; pling(k); if(k<n){ say(NUMS[k]); hint(); } else finish([NUMS[k],end]); }
-    else { lock=true; say(SP.pairNo); later(()=>{ a.classList.remove('on'); b.classList.remove('on'); lock=false; hint(); },1300); }
-  });
-}
-const SLOW1=8000;
-function shadow(end){
-  const o=shuffle(VAR).slice(0,3), w=o[0];
-  tPick({v:true, left:`<div class="shad">${ART[w]()}</div>`, want:w, ms:SLOW1, line:SP.shad, wrong:()=>[C2.look,SP.shad], right:end, opts:shuffle(o).map(k=>({k,html:ART[k]()})), onRight:()=>$('.shad').style.filter='none'});
-}
-/* Eins ist anders: andere Farbe oder anderes Ding */
-const TINT=['car','balloon','bin','hound','person','blanket','thief','foot'];
-function odd(end){
-  const col=Math.random()<.5, a=col?pick(TINT):'', c=shuffle(Object.values(COL)), v=shuffle(VAR), w=rnd(0,5), x=()=>col?ART[a](c[0]):ART[v[0]](), y=()=>col?ART[a](c[1]):ART[v[1]]();
-  tPick({box:'odd', want:String(w), ms:SLOW1, line:SP.odd, wrong:()=>SP.oddNo, right:end, opts:Array.from({length:6},(_,i)=>({k:String(i),html:i===w?y():x()}))});
-}
-
-/* ---------- Die Einsätze, Stufe 1 ---------- */
-const W='Wir brauchen ', STOP='Jemand muss die Autos anhalten.';
-const MISSIONS=[
- /* Feuerwehr */
- {right:'fw', call:'Oh je, die Mülltonne brennt!', need:W+'Wasser.', ask:'Wer kann löschen?',
-  pic:()=>box('70%',ART.bin())+box('45%',ART.flame(),'align-self:flex-start'), goal:ART.bin,
-  task:countTask({h:25,art:ART.flame,swap:ART.drop,bg:at(50,0,44,ART.bin()),slots:[[29,46],[50,62],[71,46],[10,62],[90,62]],
-    thing:'Flammen',tip:'Tipp auf jede Flamme.',hint:'Tipp auf eine Flamme.',end:'Alle Flammen sind aus!'})},
- {right:'fw', call:'Oh je, eine Tonne qualmt!', need:W+'Wasser.', ask:'Wer kann löschen?',
-  pic:()=>box('50%',ART.bin(COL.blau))+box('50%',ART.bin(COL.gelb))+box('50%',ART.bin(COL.rot)), goal:()=>ART.bin(COL.blau),
-  task:colorTask(c=>ART.bin(c),{l1:c=>`Die ${c}e Tonne qualmt.`,l2:c=>`Tipp auf die ${c}e Tonne!`,w1:c=>`Das ist die ${c}e Tonne.`,w2:c=>`Wir suchen die ${c}e Tonne.`,
-    right:'Zisch! Die Tonne ist gelöscht.',onRight:b=>b.innerHTML=ART.drop()})},
- {right:'fw', call:'Oh je, die Katze kommt nicht mehr runter!', need:W+'eine Leiter.', ask:'Wer hat eine Leiter?',
-  pic:()=>box('100%',ART.tree())+box('30%',ART.cat(),'align-self:flex-start;margin-left:-20cqh'), goal:ART.tree,
-  task:ladderTask(ART.cat,'Die Katze sitzt ganz oben. Tipp auf die Leiter und zähl mit!','Die Katze kommt runter!')},
- {right:'fw', call:'Oh nein, der Drachen hängt im Baum!', need:W+'eine Leiter.', ask:'Wer hat eine Leiter?',
-  pic:()=>box('100%',ART.tree())+box('45%',ART.kite(),'align-self:flex-start;margin-left:-18cqh'), goal:ART.tree,
-  task:ladderTask(ART.kite,'Der Drachen hängt ganz oben. Tipp auf die Leiter und zähl mit!','Der Drachen ist wieder da!')},
- {right:'fw', call:'Oh je, der Keller ist voll Wasser!', need:W+'eine Pumpe.', ask:'Wer hat eine Pumpe?',
-  pic:()=>box('80%',ART.home())+box('40%',ART.drop()), goal:ART.home,
-  task:stepsTask({btn:ART.pump,intro:'Der Keller ist voll Wasser. Tipp auf die Pumpe und zähl mit!',hint:'Tipp auf die Pumpe.',
-    scene:()=>`<div class="scene s-ke">${at(50,40,48,ART.home())}<div class="cellar"><div class="water" id="wa"></div></div></div>`,
-    step:(k,n)=>$('#wa').style.height=(n-k)/n*100+'%', end:'Der Keller ist trocken!'})},
- {right:'fw', call:'Ein Baum liegt auf der Straße!', need:W+'starke Helfer mit einer Säge.', ask:'Wer räumt den Baum weg?',
-  pic:()=>box('22%',ART.log(110))+box('45%',ART.cone()), goal:ART.cone,
-  task:sizeTask({col:true,cls:'wide',tile:k=>box('50%',ART.log({small:36,mid:66,big:100}[k])),
-    line:{big:'Der Baum ist zersägt. Welches Holz ist am längsten?',small:'Der Baum ist zersägt. Welches Holz ist am kürzesten?'},
-    wrong:{big:'Wir suchen das längste Holz. Schau noch mal!',small:'Wir suchen das kürzeste Holz. Schau noch mal!'},right:'Genau! Die Straße ist wieder frei.'})},
- {right:'fw', call:'Igitt, Öl auf der Straße! Das ist rutschig.', need:W+'jemanden zum Saubermachen.', ask:'Wer macht die Straße sauber?',
-  pic:()=>box('35%',ART.oil())+box('50%',ART.car()), goal:ART.cone,
-  task:countTask({h:19,art:ART.oil,swap:ART.shine,bg:'<div class="band" style="bottom:6%;height:74%"></div>',slots:[[15,16],[40,44],[64,14],[86,40],[18,52]],
-    thing:'Flecken',tip:'Tipp auf jeden Fleck.',hint:'Tipp auf einen Fleck.',end:'Alle Flecken sind weg!'})},
- {right:'fw', call:'Piep, piep! Die Küken sitzen im Gully fest.', need:W+'starke Helfer.', ask:'Wer holt die Küken raus?',
-  pic:()=>box('28%',ART.duck())+box('28%',ART.duck())+box('48%',ART.duck('#fff')), goal:()=>ART.duck('#fff'),
-  task:countTask({h:16,art:ART.duck,bg:'<div class="gully"></div>'+at(90,30,34,ART.duck('#fff')),slots:[[10,10],[22,28],[32,8],[12,46],[30,46]],
-    dest:i=>[50+i*6.5,6+(i%2)*15], thing:'Küken sitzen fest',tip:'Tipp auf jedes Küken.',hint:'Tipp auf ein Küken.',end:'Alle Küken sind bei Mama!'})},
- {right:'fw', call:'Das Boot treibt auf dem See!', need:W+'ein Seil.', ask:'Wer zieht das Boot ans Ufer?',
-  pic:()=>box('70%',ART.boat())+box('35%',ART.drop()), goal:ART.boat,
-  task:dragTask({h:32,art:ART.boat,from:[82,34],to:[26,34],bg:'<div class="lake"></div>',tgt:'<div class="dock"></div>',
-    line:'Zieh das Boot ans Ufer!',end:'Geschafft! Das Boot ist am Ufer.'})},
- /* Rettung */
- {right:'rtw', call:'Aua! Das Knie ist aufgeschürft.', need:W+'ein Pflaster.', ask:'Wer hat ein Pflaster?',
-  pic:()=>box('100%',ART.leg())+box('50%',ART.sad(),'align-self:flex-start'), goal:ART.sad,
-  task:shapeTask(w=>`<div class="scene s-kn"><div class="leg">${ART.leg()}</div><div class="wound" id="w">${shape(w,'#ff8a80','style="stroke:#c0261c;stroke-dasharray:6 6"')}</div></div>`,
-    k=>shape(k,'#fff7ea'),'pl','Welches Pflaster passt?','Das passt! Das Knie ist versorgt.',()=>$('#w').innerHTML=ART.plaster())},
- {right:'rtw', call:'Aua! Eine Beule am Kopf.', need:W+'etwas Kaltes.', ask:'Wer kann kühlen?',
-  pic:()=>box('80%',ART.bump())+box('35%',ART.coolpack()), goal:ART.bump,
-  task:dragTask({h:20,art:ART.coolpack,from:[80,35],to:[36,74],bg:at(28,22,56,ART.bump()),
-    line:'Leg das Kühlkissen auf die Beule!',end:'Ah, das kühlt. Schon viel besser!'})},
- {right:'rtw', call:'Aua! Der Arm tut weh.', need:W+'einen Verband.', ask:'Wer hat einen Verband?',
-  pic:()=>box('35%',ART.armpic())+box('50%',ART.sad(),'align-self:flex-start'), goal:ART.sad,
-  task:stepsTask({btn:ART.roll,intro:'Der Arm braucht einen Verband. Tipp auf den Verband und zähl mit!',hint:'Tipp auf den Verband.',
-    scene:()=>`<div class="armw" id="aw">${ART.armpic()}</div>`,
-    step:k=>$('#aw').insertAdjacentHTML('beforeend',`<div class="wrap" style="left:${14+k*11}%"></div>`), end:'Der Verband sitzt!'})},
- {right:'rtw', call:'Brrr! Dem Kind ist ganz kalt.', need:W+'eine warme Decke.', ask:'Wer hat eine Decke?',
-  pic:()=>box('80%',ART.sad())+box('40%',ART.blanket()), goal:ART.sad,
-  task:sizeTask({only:'big',tile:k=>box({small:'32%',mid:'55%',big:'82%'}[k],ART.blanket({small:COL.gelb,mid:COL.blau,big:'#ff6b81'}[k])),
-    line:{big:'Welche Decke ist die größte?'},wrong:{big:'Die ist zu klein. Wir suchen die größte Decke.'},right:'Schön warm! Danke für die große Decke.'})},
- {right:'heli', call:'Der Wanderer ist müde und sitzt oben auf dem Berg.', need:'Auf den Berg fährt kein Auto.', ask:'Wer kann fliegen?',
-  pic:()=>box('50%',ART.mount())+box('50%',ART.person('#8a5a2b')), goal:ART.mount,
-  task:dragTask({h:28,art:ART.heli,from:[16,76],to:[58,18],bg:at(82,30,60,ART.mount())+at(84,8,34,ART.person('#8a5a2b')),tgt:'<div class="pad"></div>',
-    line:'Lande den Hubschrauber auf dem gelben Kreis!',end:'Gelandet! Der Wanderer fliegt mit nach Hause.'})},
- /* Polizei */
- {right:'pol', call:'Oh nein, der Teddy ist weg!', need:'Wir müssen suchen.', ask:'Wer hilft beim Suchen?',
-  pic:()=>box('70%',ART.teddy())+box('35%',ART.foot()), goal:ART.foot,
-  task:countTask({h:15,art:ART.foot,swap:()=>ART.foot(COL.grün),bg:at(91,30,32,ART.teddy()),slots:[[10,18],[26,40],[42,20],[58,42],[73,24]],
-    thing:'Fußspuren',tip:'Tipp auf jede Spur.',hint:'Tipp auf eine Spur.',end:'Da ist der Teddy ja!'})},
- {right:'pol', call:'Der Hund ist weggelaufen!', need:'Wir müssen suchen.', ask:'Wer hilft beim Suchen?',
-  pic:()=>box('70%',ART.hound())+box('35%',ART.foot()), goal:ART.foot,
-  task:colorTask(c=>ART.hound(c),{l1:c=>`Der Hund hat ein ${c}es Halsband.`,l2:()=>'Welcher Hund ist es?',w1:c=>`Dieser Hund hat ein ${c}es Halsband.`,w2:c=>`Wir suchen das ${c}e Halsband.`,
-    right:'Wuff! Der Hund ist wieder da.'})},
- {right:'pol', call:'Die Enten wollen über die Straße.', need:STOP, ask:'Wer hält die Autos an?',
-  pic:()=>box('30%',ART.duck())+box('30%',ART.duck())+box('32%',ART.car(COL.rot)), goal:ART.duck,
-  task:countTask({h:16,art:ART.duck,bg:'<div class="zebra"></div>',slots:[[9,4],[22,22],[9,40],[22,58],[9,76]],
-    dest:i=>[78+(i%2)*13,4+i*18], thing:'Enten wollen rüber',tip:'Tipp auf jede Ente!',hint:'Tipp auf eine Ente.',end:'Alle Enten sind drüben!'})},
- {right:'pol', call:'Das Fahrradschloss klemmt!', need:W+'den richtigen Schlüssel.', ask:'Wer hilft beim Schloss?',
-  pic:()=>box('80%',ART.padlock())+box('50%',ART.key('dreieck')), goal:()=>ART.padlock(),
-  task:shapeTask(w=>box('70cqh',ART.padlock(w)),k=>ART.key(k),'','Welcher Schlüssel passt?','Klick! Das Schloss ist offen.')},
- {right:'pol', call:'Das Auto hat eine Panne! Das Rad ist locker.', need:'Jemand muss die Straße absichern.', ask:'Wer sichert die Straße ab?',
-  pic:()=>box('55%',ART.car())+box('40%',ART.cone()), goal:()=>ART.car(),
-  task:stepsTask({btn:ART.wrench,n:[3,5],intro:'Das Rad ist locker. Tipp auf den Schlüssel und zähl die Schrauben!',hint:'Tipp auf den Schraubenschlüssel.',
-    scene:n=>`<div class="whl">${ART.wheel()}${Array.from({length:n},(_,i)=>{const a=i/n*6.283-1.57;return `<div class="scr" style="left:${50+19*Math.cos(a)}%;top:${50+19*Math.sin(a)}%"></div>`}).join('')}</div>`,
-    step:k=>stage.querySelectorAll('.scr')[k-1].classList.add('in'), end:'Das Rad ist fest!'})},
- {right:'pol', call:'Mäh! Die Schafe laufen auf der Straße.', need:STOP, ask:'Wer hält die Autos an?',
-  pic:()=>box('32%',ART.sheep())+box('32%',ART.sheep())+box('32%',ART.car(COL.gelb)), goal:ART.sheep,
-  task:countTask({h:20,art:ART.sheep,bg:'<div class="meadow"></div>',slots:[[11,8],[32,34],[12,60],[44,6],[46,62]],
-    dest:i=>[73+(i%2)*15,8+i*15], thing:'Schafe sind ausgebüxt',tip:'Tipp auf jedes Schaf.',hint:'Tipp auf ein Schaf.',end:'Alle Schafe sind zurück auf der Wiese!'})},
- /* Lernen fürs echte Leben */
- {special:dial}
-];
-
-/* ---------- Stufe 2 (etwa 5 bis 6 Jahre): zählen bis 10, vergleichen, Muster, Reime, Anlaute ---------- */
-const SLOW=14000;   /* Hilfe kommt später als in Stufe 1, damit Zeit zum Nachdenken bleibt */
-const range=()=>rnd(...[[3,6],[5,8],[6,10]][skill.ma]);
-const numCard=n=>`<b>${n}</b><span class="pips">${'<i></i>'.repeat(n)}</span>`;
-const near=(n,lo,hi)=>shuffle([n-2,n-1,n+1,n+2].filter(x=>x>=lo&&x<=hi)).slice(0,2);
-const C2={
-  recount:R('wrong','Zähl noch mal! Tipp dabei auf jedes Bild.'), look:R('wrong','Schau noch mal genau hin!'),
-  few:R('wrong','Das sind noch zu wenig.'), many:R('wrong','Das sind zu viele. Tipp ins Feld, dann geht eins weg.'),
-  ok:Hn('Genug? Dann tipp auf den grünen Haken.'), add:Hn('Tipp auf das Bild, dann kommt eins dazu.'),
-  pat:R('task','Schau dir das Muster an. Was kommt als Nächstes?'), notyet:R('wrong','Das ist noch nicht dran.'),
-  rhyme:R('praise','Das reimt sich!'), same:R('praise','Das fängt gleich an!'), more:R('task','Und noch eins!')
-};
-/* Wie viele sind es? Die Bilder zählen beim Antippen laut mit. */
-function howMany(q,art,end){
-  R('task',q); R('end',end);
-  return ()=>{
-    const n=range(); let k=0;
-    tPick({v:true, cls:'zc', want:String(n), ms:SLOW, line:q, wrong:()=>[C2.recount], right:[NUMS[n],end],
-      opts:[n,...near(n,1,10)].sort((a,b)=>a-b).map(x=>({k:String(x),html:numCard(x)})),
-      left:`<div class="many">${Array.from({length:n},()=>`<button style="transform:translate(${rnd(-12,12)}%,${rnd(-8,8)}%)">${art()}</button>`).join('')}</div>`});
-    stage.querySelectorAll('.many button').forEach(b=>b.onclick=()=>{
-      if(b.classList.contains('out')) return; b.classList.add('out'); k++; pling(k); say(NUMS[k]);
-    });
-  };
-}
-/* Mehr oder weniger: tile(n) zeichnet eine Menge */
-const cluster=art=>n=>`<div class="cl">${Array.from({length:n},()=>`<div>${art()}</div>`).join('')}</div>`;
-function moreTask(more,less,tile,end,max=10){
-  R('task',more); R('task',less); R('end',end);
-  return ()=>{
-    const d=[3,2,1][skill.ma], a=rnd(2,max-d), b=a+d, up=Math.random()<.5;
-    tPick({cls:'grp', want:up?'b':'a', ms:SLOW, line:up?more:less, wrong:()=>[C2.look,up?more:less], right:end,
-      opts:shuffle([['a',a],['b',b]]).map(([k,n])=>({k,html:tile(n)}))});
-  };
-}
-/* Muster fortsetzen */
-function patternTask(tiles,end){
-  R('end',end);
-  return ()=>{
-    const t=shuffle(tiles).slice(0,3), u=pick([['AB'],['AAB','ABB'],['ABC','AAB','ABB']][skill.ma]).split('').map(c=>'ABC'.indexOf(c));
-    const len=u.length*2+rnd(0,u.length-1), want=u[len%u.length];
-    tPick({v:true, want:String(want), ms:SLOW, line:C2.pat, wrong:()=>[C2.look,C2.pat], right:end,
-      left:`<div class="pat" style="--n:${len+2}">${Array.from({length:len},(_,i)=>`<div>${t[u[i%u.length]]()}</div>`).join('')}<div class="gap"></div></div>`,
-      opts:shuffle([0,1,2]).map(i=>({k:String(i),html:t[i]()})),
-      onRight:()=>{ const g=$('.gap'); g.innerHTML=t[want](); g.classList.add('in'); }});
-  };
-}
-/* Der Größe nach antippen */
-function orderTask(q,tile,end,col){
-  R('task',q); R('end',end);
-  return ()=>{
-    const n=[3,4,4][skill.ma]; let k=0;
-    show(`<div class="${col?'col':'row'} ord">${shuffle(Array.from({length:n},(_,i)=>i)).map(i=>`<button class="btn pk" data-k="${i}">${tile(i,n)}</button>`).join('')}</div>`);
-    say(q); const next=()=>arm(`.pk[data-k="${k}"]`,q,SLOW); next();
-    stage.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
-      if(k>=n||b.classList.contains('in')) return;
-      if(+b.dataset.k===k){ b.classList.add('in'); k++; pling(k); if(k<n){ say(NUMS[k]); next(); } else finish([NUMS[k],end]); }
-      else { nope(); say([C2.notyet,q]); }
-    });
-  };
-}
-/* Genau so viele holen. Ein Tipp ins Feld nimmt eins wieder weg, der Haken heißt fertig. */
-function fetchTask(q,art,end,draw){
-  R('task',q); R('end',end);
-  draw=draw||(k=>`<div class="o">${art()}</div>`.repeat(k));
-  return ()=>{
-    const n=range(); let k=0, done=false;
-    show(`<div class="btn zc" id="soll">${numCard(n)}</div><div class="shelf" id="sh">${draw(0)}</div>
-      <div class="col"><button class="btn fbtn" id="add">${art()}</button><button class="btn fbtn ok" id="ok">${ART.check()}</button></div>`);
-    say([q,NUMS[n]]);
-    const upd=()=>{ $('#sh').innerHTML=draw(k); k<n?arm('#add',C2.add,SLOW):arm(k>n?'#sh':'#ok',k>n?C2.many:C2.ok,k>n?SLOW:8000); };
-    arm('#add',C2.add,SLOW);
-    $('#soll').onclick=()=>say(NUMS[n]);
-    $('#add').onclick=()=>{ if(done||k>=10) return; k++; pling(k); say(NUMS[k]); upd(); };
-    $('#sh').onclick=()=>{ if(done||!k) return; k--; tone(400,0,.15,'triangle',.15); upd(); if(k) say(NUMS[k]); };
-    $('#ok').onclick=()=>{ if(done) return;
-      if(k===n){ done=true; fanfare(); finish([NUMS[n],end]); }
-      else { nope(); say(k<n?[C2.few,q,NUMS[n]]:C2.many); } };
-  };
-}
-/* Eine Ziffer erkennen */
-function digitTask(q,left,end){
-  R('task',q); R('end',end); for(let d=1;d<=9;d++) R('wrong',`Wir suchen die ${DIG[d]}.`);
-  return ()=>{
-    const o=shuffle([1,2,3,4,5,6,7,8,9].slice(0,[5,7,9][skill.ma])).slice(0,3), w=o[0], find=`Wir suchen die ${DIG[w]}.`;
-    tPick({v:true, left:left(), cls:'zc plain', want:String(w), ms:SLOW, line:[q,find], wrong:k=>[`Das ist die ${DIG[k]}.`,find], right:end,
-      opts:shuffle(o).map(d=>({k:String(d),html:`<b>${d}</b>`}))});
-  };
-}
-
-/* Wörter mit Bild: a = Anlaut (so, wie er klingt), r = Reimgruppe */
-const WORT={
-  Haus:{p:ART.home,a:'h',r:'aus'}, Maus:{p:ART.mouse,a:'m',r:'aus'}, Boot:{p:ART.boat,a:'b',r:'ot'}, Brot:{p:ART.bread,a:'b',r:'ot'},
-  Hund:{p:ART.hound,a:'h',r:'und'}, Mund:{p:ART.mouth,a:'m',r:'und'}, Tonne:{p:ART.bin,a:'t',r:'onne'}, Sonne:{p:ART.sun,a:'s',r:'onne'},
-  Katze:{p:ART.cat,a:'k',r:'atze'}, Tatze:{p:ART.foot,a:'t',r:'atze'}, Decke:{p:ART.blanket,a:'d',r:'ecke'}, Schnecke:{p:ART.snail,a:'sch',r:'ecke'},
-  Bein:{p:ART.leg,a:'b',r:'ein'}, Stein:{p:ART.stone,a:'sch',r:'ein',x:1}, Kopf:{p:ART.head,a:'k',r:'opf'}, Topf:{p:ART.pot,a:'t',r:'opf'},
-  Berg:{p:ART.mount,a:'b',r:'erg'}, Zwerg:{p:ART.dwarf,a:'z',r:'erg'}, 'Schlüssel':{p:ART.key,a:'sch',r:'üssel'}, 'Schüssel':{p:ART.bowl,a:'sch',r:'üssel'},
-  Panne:{p:()=>ART.car(COL.rot),a:'p',r:'anne',x:1,only:1}, Kanne:{p:ART.jug,a:'k',r:'anne'}, Hase:{p:ART.rabbit,a:'h',r:'ase'}, Nase:{p:ART.nose,a:'n',r:'ase'},
-  Hose:{p:ART.trousers,a:'h',r:'ose'}, Dose:{p:ART.can,a:'d',r:'ose'}, Tisch:{p:ART.table,a:'t',r:'isch'}, Fisch:{p:ART.fish,a:'f',r:'isch'},
-  Kuh:{p:ART.cow,a:'k',r:'uh'}, Schuh:{p:ART.shoe,a:'sch',r:'uh'}, Ohr:{p:ART.ear,a:'o',r:'or'}, Tor:{p:ART.goalnet,a:'t',r:'or'},
-  Feuerwehr:{p:ART.fw,a:'f',only:1}, Flamme:{p:ART.flame,a:'f'}, Baum:{p:ART.tree,a:'b'}, Ball:{p:ART.ball,a:'b'}, Drachen:{p:ART.kite,a:'d'},
-  Helm:{p:ART.helmet,a:'h'}, 'Küken':{p:ART.duck,a:'k'}, Arm:{p:ART.armpic,a:'a'}, Apfel:{p:ART.apple,a:'a'}, Affe:{p:ART.monkey,a:'a'}, Ampel:{p:ART.light,a:'a'},
-  Teddy:{p:ART.teddy,a:'t'}, Schaf:{p:ART.sheep,a:'sch'}, Mond:{p:ART.moon,a:'m'}, Herz:{p:ART.heart,a:'h'}, Leiter:{p:ART.ladder,a:'l'}
-};
-const WORDS=Object.keys(WORT), RHYME=WORDS.filter(w=>WORT[w].r&&WORDS.some(x=>x!==w&&!WORT[x].only&&WORT[x].r===WORT[w].r));
-const START=['Feuerwehr','Drachen','Baum','Helm','Küken','Arm','Teddy','Ampel','Schaf','Maus','Katze'];
-WORDS.forEach(w=>R('word',w+'!'));
-RHYME.forEach(w=>R('task',`Was reimt sich auf ${w}?`));
-START.forEach(w=>R('task',`Was fängt so an wie ${w}?`));
-/* Eine Runde: rhyme = reimen, sonst gleicher Anfang. Falsche Bilder reimen sich nicht und fangen anders an. */
-function wordRound(rhyme,w,right,next){
-  const A=WORT[w], fits=x=>rhyme?WORT[x].r===A.r:WORT[x].a===A.a&&!WORT[x].x;
-  const good=pick(WORDS.filter(x=>x!==w&&!WORT[x].only&&fits(x)));
-  const bad=shuffle(WORDS.filter(x=>x!==w&&!WORT[x].only&&WORT[x].a!==A.a&&(!A.r||WORT[x].r!==A.r)&&(rhyme||WORT[x].a!==WORT[good].a))).slice(0,skill.le?2:1);
-  const opts=shuffle([good,...bad]), q=rhyme?`Was reimt sich auf ${w}?`:`Was fängt so an wie ${w}?`;
-  tPick({v:true, box:'words', left:`<div class="ank">${A.p()}</div>`, want:good, ms:SLOW, line:q, names:opts.map(x=>x+'!'),
-    opts:opts.map(x=>({k:x,html:WORT[x].p()})), wrong:k=>[k+'!',C2.look,q], right:[w+'!',good+'!',rhyme?C2.rhyme:C2.same].concat(right), next});
-}
-/* Zwei Runden: erst das Wort zum Einsatz, dann ein zufälliges */
-function wordTask(rhyme,w,end){
-  R('end',end);
-  return ()=>wordRound(rhyme,w,C2.more,()=>{
-    const r2=Math.random()<.5; wordRound(r2,pick((r2?RHYME:START).filter(x=>x!==w&&!(rhyme&&WORT[x].r===WORT[w].r))),end);
-  });
-}
-
-/* Notruf ohne Vorsagen, dazu: Wo ist es? Was ist passiert? */
-const N2={ a:R('call','Wir brauchen Hilfe!'), b:R('ask','Weißt du die Nummer für den Notruf?'), wo:R('ask','Wo ist es?'), was:R('ask','Was ist passiert?'),
-  end:R('end','Super! Jetzt kommt Hilfe.'),
-  what:{flame:R('call','Es brennt!'),sad:R('call','Ein Kind hat sich wehgetan!'),cat:R('call','Eine Katze braucht Hilfe!')} };
-function dial2(){
-  miss=0; area=null;
-  const ort=pick(['Haus','Baum','Berg']), was=pick(Object.keys(N2.what));
-  const card=`<div class="card" style="height:50cqh">${box('100%',WORT[ort].p())}${box('50%',ART[was]())}</div>`;
-  dial([N2.a,N2.b],()=>
-    tPick({v:true, left:card, want:ort, ms:SLOW, line:N2.wo, wrong:k=>[k+'!',C2.look,N2.wo], right:ort+'!', opts:shuffle(['Haus','Baum','Berg']).map(k=>({k,html:WORT[k].p()})),
-      next:()=>tPick({v:true, left:card, want:was, ms:SLOW, line:N2.was, wrong:()=>[C2.look,N2.was], right:[N2.what[was],N2.end],
-        opts:shuffle(Object.keys(N2.what)).map(k=>({k,html:ART[k]()}))})}));
-}
-
-/* Zu jedem Einsatz eine Mathe- und eine Sprachaufgabe, in derselben Reihenfolge wie MISSIONS */
-const cols=(art,keys=Object.keys(COL))=>keys.map(c=>()=>art(COL[c]));
-const rungs=k=>`<div class="lad">${'<div></div>'.repeat(k)}</div>`;
-const STUFE2=[
- [moreTask('Welcher Eimer hat mehr Wasser?','Welcher Eimer hat weniger Wasser?',n=>ART.bucket(n),'Alle Flammen sind aus!',9), wordTask(true,'Tonne','Alle Flammen sind aus!')],
- [patternTask(cols(ART.bin),'Zisch! Die Tonne ist gelöscht.'), wordTask(false,'Feuerwehr','Zisch! Die Tonne ist gelöscht.')],
- [fetchTask('Bau die Leiter! So viele Sprossen brauchen wir:',ART.ladder,'Die Katze kommt runter!',rungs), wordTask(true,'Katze','Die Katze kommt runter!')],
- [patternTask(cols(ART.balloon),'Der Drachen ist wieder da!'), wordTask(false,'Drachen','Der Drachen ist wieder da!')],
- [fetchTask('Trag das Wasser raus! So viele Eimer brauchen wir:',ART.bucket,'Der Keller ist trocken!'), wordTask(true,'Haus','Der Keller ist trocken!')],
- [orderTask('Tipp vom kürzesten zum längsten Holz!',(i,n)=>box('9cqh',ART.log(60+i*(180/(n-1)))),'Genau! Die Straße ist wieder frei.',true), wordTask(false,'Baum','Genau! Die Straße ist wieder frei.')],
- [howMany('Wie viele Flecken sind auf der Straße?',ART.oil,'Alle Flecken sind weg!'), wordTask(false,'Helm','Alle Flecken sind weg!')],
- [howMany('Wie viele Küken sind es?',ART.duck,'Alle Küken sind bei Mama!'), wordTask(false,'Küken','Alle Küken sind bei Mama!')],
- [moreTask('Wo schwimmen mehr Fische?','Wo schwimmen weniger Fische?',cluster(ART.fish),'Geschafft! Das Boot ist am Ufer.'), wordTask(true,'Boot','Geschafft! Das Boot ist am Ufer.')],
- [patternTask(Object.keys(SHAPES).map(k=>()=>shape(k,'#f3d3a4')),'Das passt! Das Knie ist versorgt.'), wordTask(true,'Bein','Das passt! Das Knie ist versorgt.')],
- [howMany('Wie viele Sterne tanzen um den Kopf?',ART.star,'Ah, das kühlt. Schon viel besser!'), wordTask(true,'Kopf','Ah, das kühlt. Schon viel besser!')],
- [fetchTask('Wickel den Verband! So oft geht er herum:',ART.roll,'Der Verband sitzt!',k=>`<div class="armw">${ART.armpic()}${Array.from({length:k},(_,i)=>`<div class="wrap" style="left:${23+i*5.2}%"></div>`).join('')}</div>`), wordTask(false,'Arm','Der Verband sitzt!')],
- [orderTask('Tipp von der kleinsten zur größten Decke!',(i,n)=>(h=>box(`min(${h}cqh,${h*.36}cqw)`,ART.blanket(Object.values(COL)[i])))(14+i*(30/(n-1))),'Schön warm! Danke für die große Decke.'), wordTask(true,'Decke','Schön warm! Danke für die große Decke.')],
- [digitTask('Lande auf der richtigen Zahl!',()=>`<div style="height:34cqh">${ART.heli()}</div>`,'Gelandet! Der Wanderer fliegt mit nach Hause.'), wordTask(true,'Berg','Gelandet! Der Wanderer fliegt mit nach Hause.')],
- [patternTask(cols(ART.foot),'Da ist der Teddy ja!'), wordTask(false,'Teddy','Da ist der Teddy ja!')],
- [moreTask('Wo sind mehr Spuren?','Wo sind weniger Spuren?',cluster(ART.foot),'Wuff! Der Hund ist wieder da.'), wordTask(true,'Hund','Wuff! Der Hund ist wieder da.')],
- [fetchTask('Hilf den Enten rüber! So viele wollen gehen:',ART.duck,'Alle Enten sind drüben!'), wordTask(false,'Ampel','Alle Enten sind drüben!')],
- [digitTask('Welche Zahl öffnet das Schloss?',()=>box('42cqh',ART.padlock()),'Klick! Das Schloss ist offen.'), wordTask(true,'Schlüssel','Klick! Das Schloss ist offen.')],
- [fetchTask('Das Rad ist locker. So viele Schrauben brauchen wir:',ART.screw,'Das Rad ist fest!'), wordTask(true,'Panne','Das Rad ist fest!')],
- [moreTask('Wo sind mehr Schafe?','Wo sind weniger Schafe?',cluster(ART.sheep),'Alle Schafe sind zurück auf der Wiese!'), wordTask(false,'Schaf','Alle Schafe sind zurück auf der Wiese!')]
-];
-STUFE2.forEach(([m2,l2],i)=>Object.assign(MISSIONS[i],{m2,l2}));
-/* ---------- Stufe 3 (1. Klasse): Plus und Minus bis 20, Zahlen ordnen, Buchstaben, Silben, kurze Wörter ---------- */
-const SLOW3=20000;
-const C3={
-  dots:R('wrong','Schau auf das Punktefeld und zähl nach.'), sum:R('task','Wie viele sind es zusammen?'), there:R('task','So viele sind schon da:'),
-  rowNo:R('wrong','Die passt hier nicht. Zähl der Reihe nach.'),
-  small:R('wrong','Es gibt noch eine kleinere Zahl.'),
-  letter:R('task','Mit welchem Buchstaben fängt das Wort an?'), listen:R('wrong','Hör noch mal genau hin.'),
-  count:R('task','Klatsch das Wort mit. Wie viele Silben hat es?'), clap:R('wrong','Klatsch noch mal mit. Zu jeder Silbe gehört ein Bogen.'),
-  build:R('task','Bau das Wort aus Silben!'), slow:R('wrong','Das passt noch nicht. Sprich das Wort ganz langsam.'),
-  read:R('task','Lies das Wort. Welches Bild passt dazu?'), word:R('task','Welches Wort passt zum Bild?'),
-  yes:R('praise','Genau richtig!'), well:R('praise','Richtig gelesen!')
-};
-/* Rechengeschichte x + y = s. Können 0: bis 10, 1: bis 20 ohne Zehnerübergang, 2: bis 20 mit Zehnerübergang */
-function numbers(){
-  if(skill.ma===0){ const s=rnd(4,10), y=rnd(1,s-1); return {s,x:s-y,y}; }
-  if(skill.ma===1){ const s=rnd(12,20), y=rnd(1,s-10); return {s,x:s-y,y}; }
-  const s=rnd(11,18), y=rnd(s-9,9); return {s,x:s-y,y};
-}
-/* Zwei Zehnerfelder; kind(i) sagt, wie Feld i aussieht: a, b, x (weggenommen), o (fehlt noch) oder leer */
-const field=(s,art,kind)=>`<div class="tens">${Array.from({length:s>10?20:10},(_,i)=>{ const k=i<s?kind(i):''; return `<i class="${k}">${k&&k!=='o'?art():''}</i>`; }).join('')}</div>`;
-/* how: plus (x + y = ?), minus (s − y = ?) oder miss (x + ? = s). q1 und q2 kommen vor den beiden Zahlen, q3 ist die Frage. */
-function calcTask(how,art,q1,q2,q3,end){
-  R('task',q1); R('task',q2); R('task',q3); R('end',end);
-  return ()=>{
-    const big=set.ma>3, {s,x,y}=big?numbers100():numbers(), a={plus:x,minus:s,miss:s}[how], b={plus:y,minus:y,miss:x}[how], want={plus:s,minus:x,miss:y}[how];
-    const n=v=>`<b data-n="${v}">${v}</b>`, gap='<b class="gap">?</b>';
-    const eq={plus:n(x)+'<u>+</u>'+n(y)+'<u>=</u>'+gap, minus:n(s)+'<u>−</u>'+n(y)+'<u>=</u>'+gap, miss:n(x)+'<u>+</u>'+gap+'<u>=</u>'+n(s)}[how];
-    const kind={plus:i=>i<x?'a':'b', minus:i=>i<x?'a':'x', miss:i=>i<x?'a':'o'}[how];
-    const show10=()=>$('.v3 .help').innerHTML=big?`<div class="tens2">${how==='plus'?rods(x,'a')+rods(y,'b'):how==='minus'?rods(s,'a')+rods(y,'x'):rods(x,'a')+rods(s,'b')}</div>`:field(s,art,kind);
-    const line=[q1,NUMS[a],q2,NUMS[b],q3];
-    tPick({v:true, box:'nums', cls:'zc plain', want:String(want), ms:SLOW3, line, right:[NUMS[want],end],
-      left:`<div class="v3"><div class="help">${art()}</div><div class="eq">${eq}</div></div>`,
-      opts:[want,...(big?near100(want):near(want,1,20))].sort((p,q)=>p-q).map(v=>({k:String(v),html:num(v)})),
-      wrong:k=>{ show10(); return [NUMS[k],big?C4.rods:C3.dots,q3]; },
-      onRight:()=>{ const g=$('.eq .gap'); g.textContent=want; g.classList.add('in'); }});
-    if(!skill.ma) show10();
-    stage.querySelectorAll('.eq [data-n]').forEach(e=>e.onclick=()=>say(NUMS[e.dataset.n]));
-  };
-}
-/* Eine Zahl fehlt in der Reihe */
-function rowTask(art,end,q){
-  R('task',q); R('end',end);
-  return ()=>{
-    const L=5, big=set.ma>3, d=big?pick([[10],[5,-5,-10],[3,4,6,-3,-4]][skill.ma]):[1,pick([1,-1]),pick([2,-2])][skill.ma], e=Math.abs(d), hi=big?100:skill.ma?20:10, span=e*(L-1);
-    const lo=big&&e!==10?e*rnd(1,Math.min(12,Math.floor((hi-span)/e))):rnd(!big&&skill.ma===1?4:1,hi-span);
-    const row=Array.from({length:L},(_,i)=>d>0?lo+i*d:lo+span+i*d), g=rnd(1,L-1), want=row[g];
-    tPick({v:true, box:'nums', cls:'zc plain', want:String(want), ms:SLOW3, line:q, right:[NUMS[want],end], wrong:k=>[NUMS[k],C3.rowNo],
-      left:`<div class="nrow">${row.map((v,i)=>`<div>${art()}<b class="${i===g?'gap':''}" data-n="${i===g?'':v}">${i===g?'?':v}</b></div>`).join('')}</div>`,
-      opts:shuffle([want,...big?near100(want,100,row):shuffle([want-2,want-1,want+1,want+2].filter(v=>v>0&&v<=20&&!row.includes(v)).concat(row.includes(want+1)||row.includes(want-1)?[want-3,want+3,want+4,want-4].filter(v=>v>0&&v<=20&&!row.includes(v)):[])).slice(0,2)]).map(v=>({k:String(v),html:num(v)})),
-      onRight:()=>{ const e=$('.nrow .gap'); e.textContent=want; e.classList.add('in'); }});
-    stage.querySelectorAll('.nrow b').forEach(e=>e.onclick=()=>{ if(e.dataset.n) say(NUMS[e.dataset.n]); });
-  };
-}
-/* Zahlen der Reihe nach antippen, die kleinste zuerst */
-function sortTask(q,art,end){
-  R('task',q); R('end',end);
-  return ()=>{
-    const big=set.ma>3, all=Array.from({length:big?99:skill.ma?20:10},(_,i)=>i+1), t=rnd(1,8), z=pick([12,13,24,35,37,46,58,69,79]), y=z%10*10+Math.floor(z/10);
-    const set4=big&&skill.ma?shuffle([z,y,...shuffle([...new Set([z+1,z-1,y+1,y-1,z+10])].filter(v=>v<100&&v!==y&&v!==z)).slice(0,2)]):skill.ma<2||big?shuffle(all).slice(0,4):shuffle([t,t+10,...shuffle(all.filter(v=>v!==t&&v!==t+10)).slice(0,2)]), ord=[...set4].sort((a,b)=>a-b); let k=0;
-    show(`<div class="row nsort">${set4.map(v=>`<button class="btn pk zc plain" data-k="${v}"><span>${art()}</span>${num(v)}</button>`).join('')}</div>`);
-    say(q); const next=()=>arm(`.pk[data-k="${ord[k]}"]`,q,SLOW3); next();
-    stage.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
-      if(k>=4||b.classList.contains('in')) return; const v=+b.dataset.k;
-      if(v===ord[k]){ b.classList.add('in'); k++; pling(k); if(k<4){ say(NUMS[v]); next(); } else finish([NUMS[v],end]); }
-      else { nope(); say([NUMS[v],C3.small]); }
-    });
-  };
-}
-
-/* Wörter in Silben. Bilder kommen aus WORT, dazu ein paar neue mit mehr Silben. */
-const PIC=Object.assign(Object.fromEntries(WORDS.map(w=>[w,WORT[w].p])),{ Auto:()=>ART.car(COL.rot), Blume:ART.flower, Telefon:ART.phone,
-  Luftballon:()=>ART.balloon(COL.rot), Hubschrauber:ART.heli, Regenbogen:ART.rainbow, Rettungswagen:ART.rtw });
-const SILB={};
-('Haus Maus Boot Brot Hund Mund Ton-ne Son-ne Kat-ze De-cke Schne-cke Bein Stein Kopf Topf Berg Zwerg Schlüs-sel Schüs-sel Kan-ne Ha-se Na-se Ho-se Do-se '+
- 'Tisch Fisch Kuh Schuh Ohr Tor Feu-er-wehr Baum Ball Dra-chen Helm Kü-ken Arm Ap-fel Af-fe Am-pel Ted-dy Schaf Mond Herz Lei-ter '+
- 'Au-to Blu-me Te-le-fon Luft-bal-lon Hub-schrau-ber Re-gen-bo-gen Ret-tungs-wa-gen').split(' ').forEach(s=>SILB[s.replace(/-/g,'')]=s.split('-'));
-const W3=Object.keys(SILB); W3.forEach(w=>R('word',w+'!'));
-/* Silben abwechselnd rot und blau, wie im Lesebuch */
-const colored=w=>`<span class="wd">${SILB[w].map((s,i)=>`<span class="s${i%2}">${s}</span>`).join('')}</span>`;
-/* Merkwort zu jedem Buchstaben. Nur Wörter, die so anfangen, wie der Buchstabe klingt. */
-const ABC={A:'Affe',B:'Ball',D:'Dose',F:'Feuerwehr',H:'Haus',K:'Katze',L:'Leiter',M:'Maus',N:'Nase',O:'Ohr',R:'Regenbogen',S:'Sonne',T:'Tisch'};
-const abc=l=>`${l} wie ${ABC[l]}!`; Object.keys(ABC).forEach(l=>R('word',abc(l)));
-const SOUND={B:'D',D:'BT',T:'D',M:'N',N:'M'};   /* klingen oder sehen zu ähnlich aus */
-const byLetter=W3.filter(w=>ABC[w[0]]&&!/^S[cpt]|^Au/.test(w));
-const POOL={ letter:()=>byLetter, count:()=>W3.filter(w=>skill.le||SILB[w].length<4),
-  build:()=>W3.filter(w=>skill.le>1?SILB[w].length>2:SILB[w].length===2),
-  read:()=>W3.filter(w=>!NOPIC.includes(w)&&(skill.le||w.length<=4)), word:()=>W3.filter(w=>!NOPIC.includes(w)&&(skill.le||w.length<=4)) };
-const NOPIC=['Feuerwehr'];   /* als Bild nicht eindeutig */
-/* Bilder, die nicht zusammen zur Wahl stehen, weil beide passen könnten */
-const CLASH=['Auto Rettungswagen','Bein Schuh','Kopf Mund','Kopf Nase','Kopf Ohr','Berg Stein','Kanne Topf','Dose Tonne'];
-const clash=(a,b)=>CLASH.includes([a,b].sort().join(' '));
-/* Ähnliche Wörter zum Verwechseln: gleicher Anfang oder gleicher Reim */
-function others(w,n){
-  const rest=W3.filter(x=>x!==w&&!NOPIC.includes(x)&&!clash(x,w)), rh=x=>WORT[x]&&WORT[w]&&WORT[x].r&&WORT[x].r===WORT[w].r;
-  const like=rest.filter(x=>x[0]===w[0]||rh(x)), far=rest.filter(x=>x[0]!==w[0]&&!rh(x)&&(skill.le||x.length<=5));
-  return (skill.le>1?shuffle(like).concat(shuffle(far)):shuffle(far)).slice(0,n);
-}
-const LES={
-  letter(w,right,next){
-    const l=w[0], n=skill.le?2:1, low=skill.le>1, line=[C3.letter,w+'!'];
-    const bad=shuffle(Object.keys(ABC).filter(x=>x!==l&&!(SOUND[l]||'').includes(x))).slice(0,n);
-    tPick({v:true, box:'nums', cls:'zc plain', left:pic3(w), want:l, ms:SLOW3, line, wrong:k=>[abc(k),C3.listen,w+'!'], right:[abc(l)].concat(right), next,
-      opts:shuffle([l,...bad]).map(x=>({k:x,html:`<b>${low?x.toLowerCase():x}</b>`}))});
-  },
-  count(w,right,next){
-    const n=SILB[w].length, arcs=k=>`<span class="arcs">${'<i></i>'.repeat(k)}</span>`;
-    const o=[n,...shuffle([1,2,3,4].filter(x=>x!==n&&Math.abs(x-n)<3)).slice(0,2)].sort();
-    tPick({v:true, box:'nums', cls:'zc', left:pic3(w,'<span class="wd">&nbsp;</span>'), want:String(n), ms:SLOW3, line:[C3.count,w+'!'],
-      wrong:()=>{ $('.pic3 .wd').outerHTML=colored(w); return [C3.clap,w+'!']; }, right:[NUMS[n],w+'!'].concat(right), next,
-      onRight:()=>$('.pic3 .wd').outerHTML=colored(w), opts:o.map(k=>({k:String(k),html:`<b>${k}</b>${arcs(k)}`}))});
-  },
-  build(w,right,next){
-    const syl=SILB[w], pool=[...new Set(W3.flatMap(x=>SILB[x]))].filter(s=>!syl.includes(s)&&!syl.some(t=>t.toLowerCase()===s.toLowerCase()));
-    /* Falsche Silben: nur klein geschriebene, und sie dürfen kein anderes Wort ergeben */
-    const extra=shuffle(pool.filter(s=>s[0]===s[0].toLowerCase()&&!W3.includes(syl[0]+s))).slice(0,skill.le&&syl.length<4?1:0);
-    let k=0; const line=[C3.build,w+'!'];
-    show(`<div class="v2">${pic3(w,`<div class="slots">${syl.map(()=>'<i></i>').join('')}</div>`)}<div class="row nums">${shuffle([...syl,...extra]).map(s=>`<button class="btn pk sy" data-k="${s}"><b>${s}</b></button>`).join('')}</div></div>`);
-    hearPic(w); say(line); const next1=()=>arm(`.pk[data-k="${syl[k]}"]:not(.in)`,line,SLOW3); next1();
-    stage.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{
-      if(k>=syl.length||b.classList.contains('in')) return;
-      if(b.dataset.k!==syl[k]){ nope(); return say([C3.slow,w+'!']); }
-      const i=stage.querySelectorAll('.slots i')[k]; i.textContent=syl[k]; i.className='s'+k%2; b.classList.add('in'); k++; pling(k);
-      if(k<syl.length) return next1();
-      const r=[w+'!'].concat(right); if(next){ hintSel=null; rearm(); then(r,next); } else finish(r);
-    });
-  },
-  read(w,right,next){
-    const o=shuffle([w,...others(w,skill.le?2:1)]);
-    tPick({v:true, box:'words', left:`<div class="big">${colored(w)}</div>`, want:w, ms:SLOW3, line:C3.read, wrong:k=>[k+'!',C2.look,C3.read], right:[w+'!'].concat(right), next,
-      opts:o.map(x=>({k:x,html:PIC[x]()}))});
-  },
-  word(w,right,next){
-    const o=shuffle([w,...others(w,skill.le?2:1)]);
-    tPick({v:true, col:true, cls:'wc', left:pic3(w), want:w, ms:SLOW3, line:C3.word, wrong:k=>[k+'!',C2.look,C3.word], right:[w+'!'].concat(right), next,
-      opts:o.map(x=>({k:x,html:colored(x)}))});
-  }
-};
-const pic3=(w,under='')=>`<div class="pic3"><button class="see" data-w="${w}">${PIC[w]()}</button>${under}</div>`;
-const hearPic=()=>stage.querySelectorAll('.see').forEach(b=>b.onclick=()=>say(b.dataset.w+'!'));
-const cheers3={letter:'yes',count:'yes',build:'yes',read:'well',word:'well'};
-/* Zwei Runden: erst das Wort zum Einsatz, dann eine andere Übung mit einem zufälligen Wort */
-function readTask(kind,w,end){
-  R('end',end);
-  return ()=>{ LES[kind](w,[C3[cheers3[kind]],C2.more],()=>{
-    const k2=pick(Object.keys(LES).filter(k=>k!==kind)); LES[k2](pick(POOL[k2]().filter(x=>x!==w)),[C3[cheers3[k2]],end]); hearPic();
-  }); hearPic(); };
-}
-
-/* Zu jedem Einsatz eine Rechen- und eine Leseaufgabe, in derselben Reihenfolge wie MISSIONS */
-const pl=(art,q1,q2,end,q3=C3.sum)=>calcTask('plus',art,q1,q2,q3,end), mi=(...a)=>calcTask('minus',...a), fe=(...a)=>calcTask('miss',...a);
-const bal=()=>ART.balloon(COL.rot), STUFE3=[
- [mi(ART.flame,'So viele Flammen brennen:','So viele sind schon aus:','Wie viele Flammen brennen noch?','Alle Flammen sind aus!'), readTask('letter','Feuerwehr','Alle Flammen sind aus!')],
- [fe(ART.bucket,'Wir brauchen so viele Eimer:',C3.there,'Wie viele Eimer fehlen noch?','Zisch! Die Tonne ist gelöscht.'), readTask('build','Tonne','Zisch! Die Tonne ist gelöscht.')],
- [sortTask('Jede Leiter hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',ART.ladder,'Die Katze kommt runter!'), readTask('read','Katze','Die Katze kommt runter!')],
- [rowTask(bal,'Der Drachen ist wieder da!','Auf einem Luftballon fehlt die Zahl. Welche gehört dahin?'), readTask('build','Drachen','Der Drachen ist wieder da!')],
- [mi(ART.bucket,'So viele Eimer Wasser sind im Keller:','So viele tragen wir raus:','Wie viele Eimer bleiben übrig?','Der Keller ist trocken!'), readTask('read','Haus','Der Keller ist trocken!')],
- [pl(()=>ART.log(60),'So viele Holzstücke liegen links:','So viele liegen rechts:','Genau! Die Straße ist wieder frei.'), readTask('letter','Baum','Genau! Die Straße ist wieder frei.')],
- [pl(ART.oil,'So viele Flecken sind auf der Straße:','So viele sind auf dem Gehweg:','Alle Flecken sind weg!'), readTask('word','Helm','Alle Flecken sind weg!')],
- [pl(ART.duck,'So viele Küken sind schon bei Mama:','So viele sitzen noch im Gully:','Alle Küken sind bei Mama!'), readTask('count','Küken','Alle Küken sind bei Mama!')],
- [rowTask(ART.fish,'Geschafft! Das Boot ist am Ufer.','Bei einem Fisch fehlt die Zahl. Welche gehört dahin?'), readTask('read','Boot','Geschafft! Das Boot ist am Ufer.')],
- [fe(ART.plaster,'So viele Pflaster gehören in den Koffer:','So viele sind schon drin:','Wie viele Pflaster fehlen noch?','Das passt! Das Knie ist versorgt.'), readTask('word','Bein','Das passt! Das Knie ist versorgt.')],
- [mi(ART.star,'So viele Sterne tanzen um den Kopf:','So viele sind schon weg:','Wie viele Sterne tanzen noch?','Ah, das kühlt. Schon viel besser!'), readTask('letter','Kopf','Ah, das kühlt. Schon viel besser!')],
- [fe(ART.roll,'So viele Verbände brauchen wir:',C3.there,'Wie viele Verbände fehlen noch?','Der Verband sitzt!'), readTask('word','Arm','Der Verband sitzt!')],
- [sortTask('Jede Decke hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',ART.blanket,'Schön warm! Danke für die große Decke.'), readTask('build','Decke','Schön warm! Danke für die große Decke.')],
- [rowTask(ART.heli,'Gelandet! Der Wanderer fliegt mit nach Hause.','Welche Zahl fehlt auf dem Landeplatz?'), readTask('count','Hubschrauber','Gelandet! Der Wanderer fliegt mit nach Hause.')],
- [rowTask(ART.foot,'Da ist der Teddy ja!','Folge den Spuren! Welche Zahl fehlt?'), readTask('build','Teddy','Da ist der Teddy ja!')],
- [pl(ART.foot,'So viele Spuren sind auf dem Weg:','So viele sind auf der Wiese:','Wuff! Der Hund ist wieder da.'), readTask('read','Hund','Wuff! Der Hund ist wieder da.')],
- [mi(ART.duck,'So viele Enten wollen rüber:','So viele sind schon drüben:','Wie viele Enten fehlen noch?','Alle Enten sind drüben!'), readTask('build','Ampel','Alle Enten sind drüben!')],
- [sortTask('Tipp die Schlüssel der Reihe nach an, die kleinste Zahl zuerst!',()=>ART.key(),'Klick! Das Schloss ist offen.'), readTask('count','Schlüssel','Klick! Das Schloss ist offen.')],
- [fe(ART.screw,'So viele Schrauben brauchen wir:','So viele sind schon fest:','Wie viele Schrauben fehlen noch?','Das Rad ist fest!'), readTask('build','Auto','Das Rad ist fest!')],
- [mi(ART.sheep,'So viele Schafe sind ausgebüxt:','So viele sind schon wieder da:','Wie viele Schafe laufen noch herum?','Alle Schafe sind zurück auf der Wiese!'), readTask('word','Schaf','Alle Schafe sind zurück auf der Wiese!')]
-];
-STUFE3.forEach(([m3,l3],i)=>Object.assign(MISSIONS[i],{m3,l3}));
-/* ---------- Stufe 4 (2. Klasse): Rechnen bis 100, Einmaleins, Uhr, Geld, kurze Sätze ---------- */
-const C4={
-  rods:R('wrong','Eine Stange ist zehn, ein Punkt ist eins. Zähl noch mal nach.'),
-  clock:R('task','Welche Uhr zeigt das?'), dig:R('task','Wie spät ist es? Tipp auf die passende Uhrzeit.'),
-  hands:R('wrong','Der kleine Zeiger zeigt die Stunden, der große die Minuten. Schau noch mal.'),
-  pay:R('task','Leg genau so viel Geld in das Feld.'), coin:Hn('Tipp auf das Geld, dann liegt es im Feld.'),
-  poor:R('wrong','Das ist noch zu wenig Geld.'), rich:R('wrong','Das ist zu viel Geld. Tipp ins Feld, dann geht etwas weg.'),
-  full:R('wrong','Das Feld ist voll. Tipp hinein, dann geht etwas weg.'),
-  read:R('task','Lies genau. Welches Bild passt dazu?'), gap:R('task','Welches Wort fehlt im Satz?'), truth:R('task','Lies den Satz. Stimmt das?'),
-  again:R('wrong','Lies noch mal ganz genau.'), no:R('praise','Genau, das stimmt nicht!'), sun:R('end','Die Sonne scheint.'), moon:R('end','Der Mond scheint.')
-};
-/* Rechnen bis 100. Können 0: Zehner oder ohne Zehnerübergang, 1: Einer mit Zehnerübergang oder ganze Zehner dazu, 2: zwei zweistellige Zahlen */
-function numbers100(){
-  let x,y;
-  if(skill.ma===0){ if(Math.random()<.5){ x=rnd(1,8)*10; y=rnd(1,10-x/10)*10; } else { const e=rnd(1,8); x=rnd(2,9)*10+e; y=rnd(1,9-e); } }
-  else if(skill.ma===1){ if(Math.random()<.6){ const e=rnd(3,9); x=rnd(1,8)*10+e; y=rnd(11-e,9); } else { x=rnd(1,7)*10+rnd(1,9); y=rnd(1,Math.floor((100-x)/10))*10; } }
-  else { x=rnd(12,75); y=rnd(12,Math.min(80,100-x)); }
-  return {s:x+y,x,y};
-}
-/* Falsche Antworten, die zu typischen Fehlern passen: um eins oder zehn daneben, Ziffern vertauscht */
-function near100(n,hi=100,not=[]){
-  const o=[n-10,n+10,n-1,n+1]; if(n>10&&n<100) o.push(n%10*10+Math.floor(n/10)); if(n<12||n>89) o.push(n-2,n+2);
-  return shuffle([...new Set(o)].filter(v=>v>0&&v<=hi&&v!==n&&!not.includes(v))).slice(0,2);
-}
-const num=v=>`<b${set.ma>3&&v>9?` class="${v>99?'h':'z'}"`:''}>${v}</b>`;
-/* Zehnerstangen und Einerpunkte */
-const rods=(v,c)=>`<div class="rods ${c}">${'<i></i>'.repeat(Math.floor(v/10))}<span>${'<u></u>'.repeat(v%10)}</span></div>`;
-
-/* Einmaleins: n Gruppen mit je m Dingen */
-function mulTask(art,q1,q2,q3,end){
-  R('task',q1); R('task',q2); R('task',q3); R('end',end);
-  return ()=>{
-    const m=pick([[2,5,10],[2,3,4,5,10],[3,4,6,7,8,9]][skill.ma]), n=rnd(2,skill.ma?10:5), want=n*m;
-    const show10=()=>$('.v3 .help').innerHTML=`<div class="arr" style="--m:${m};--k:${n}">${`<div>${'<i></i>'.repeat(m)}</div>`.repeat(n)}</div>`;
-    tPick({v:true, box:'nums', cls:'zc plain', want:String(want), ms:SLOW3, line:[q1,NUMS[n],q2,NUMS[m],q3], right:[NUMS[want],end],
-      left:`<div class="v3"><div class="help">${art()}</div><div class="eq"><b data-n="${n}">${n}</b><u>·</u><b data-n="${m}">${m}</b><u>=</u><b class="gap">?</b></div></div>`,
-      opts:[want,...shuffle([...new Set([want-m,want+m,want+n,want-n,n+m,want+1])].filter(v=>v>0&&v<=100&&v!==want)).slice(0,2)].sort((a,b)=>a-b).map(v=>({k:String(v),html:num(v)})),
-      wrong:k=>{ show10(); return [NUMS[k],C3.dots,q3]; }, onRight:()=>{ const g=$('.eq .gap'); g.textContent=want; g.classList.add('in'); }});
-    if(!skill.ma) show10();
-    stage.querySelectorAll('.eq [data-n]').forEach(e=>e.onclick=()=>say(NUMS[e.dataset.n]));
-  };
-}
-
-/* Uhr: h = 1 bis 12, q = Viertelstunden (0 volle Stunde, 1 Viertel nach, 2 halb, 3 Viertel vor) */
-const HOUR=h=>NUM[(h-1)%12+1];
-const timeLine=(h,q)=>[`Es ist ${h===1?'ein':NUM[h]} Uhr.`,`Es ist Viertel nach ${HOUR(h)}.`,`Es ist halb ${HOUR(h+1)}.`,`Es ist Viertel vor ${HOUR(h+1)}.`][q];
-for(let h=1;h<=12;h++) for(let q=0;q<4;q++) R('end',timeLine(h,q));
-ART.clock=(h,q)=>{
-  const hand=(deg,len,w,c)=>{ const a=deg*Math.PI/180; return `<path d="M50 50L${(50+len*Math.sin(a)).toFixed(1)} ${(50-len*Math.cos(a)).toFixed(1)}" fill="none" style="stroke:${c};stroke-width:${w}"/>`; };
-  return S('100 100',`<circle cx="50" cy="50" r="47" fill="#fff"/>${Array.from({length:12},(_,i)=>{ const a=(i+1)*Math.PI/6; return `<text class="ns" x="${(50+37*Math.sin(a)).toFixed(1)}" y="${(50-37*Math.cos(a)+4.3).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2a3a">${i+1}</text>`; }).join('')}${hand(h*30+q*7.5,20,6,'#e5352b')}${hand(q*90,30,4,'#1f5fc0')}<circle cx="50" cy="50" r="3" fill="#2a2a3a"/>`);
-};
-/* Mit Sonne ist es 7 bis 18 Uhr, mit Mond 19 bis 6 Uhr */
-const digital=(h,q,day)=>`${day?(h<7?h+12:h):h===12?0:h>6?h+12:h}:${['00','15','30','45'][q]}`;
-function clockTask(end){
-  R('end',end);
-  return ()=>{
-    const h=rnd(1,12), q=skill.ma?rnd(0,3):pick([0,2]), qs=skill.ma?[0,1,2,3]:[0,2], id=(a,b)=>a+'_'+b, t=timeLine(h,q), nx=h%12+1, pv=(h+10)%12+1;
-    const o=[[h,q],...shuffle([[nx,q],[pv,q],...qs.filter(x=>x!==q).map(x=>[h,x]),...(q===3?[[nx,3]]:q===1?[[h,3]]:[])].filter((v,i,a)=>a.findIndex(w=>id(...w)===id(...v))===i)).slice(0,2)];
-    if(skill.ma<2) return tPick({box:'clocks', want:id(h,q), ms:SLOW3, line:[t,C4.clock], right:[t,end], wrong:k=>[timeLine(...k.split('_').map(Number)),C4.hands,t],
-      opts:shuffle(o).map(v=>({k:id(...v),html:ART.clock(...v)}))});
-    const day=Math.random()<.5;
-    tPick({v:true, box:'nums', cls:'dig', want:id(h,q), ms:SLOW3, line:C4.dig, right:[t,end], wrong:k=>[timeLine(...k.split('_').map(Number)),C4.hands],
-      left:`<div class="bigclock">${ART.clock(h,q)}<div class="day">${day?ART.sun():ART.moon()}</div></div>`, opts:shuffle(o).map(v=>({k:id(...v),html:`<b>${digital(v[0],v[1],day)}</b>`}))});
-  };
-}
-
-/* Geld: genau passend bezahlen */
-ART.coin=v=>v<5
-  ?S('60 60',`<circle cx="30" cy="30" r="27" fill="${v===1?'#ffd23f':'#d7dbe0'}"/><circle cx="30" cy="30" r="18" fill="${v===1?'#d7dbe0':'#ffd23f'}"/><text class="ns" x="30" y="39" text-anchor="middle" font-size="26" font-weight="800" fill="#2a2a3a">${v}</text>`)
-  :S('100 60',`<rect x="3" y="5" width="94" height="50" rx="5" fill="${{5:'#b9c3c9',10:'#f2938c',20:'#7fb2ea'}[v]}"/><circle cx="76" cy="30" r="13" fill="#ffffff90"/><text class="ns" x="36" y="41" text-anchor="middle" font-size="32" font-weight="800" fill="#2a2a3a">${v}</text>`);
-function payTask(q,art,end){
-  R('task',q); R('end',end);
-  return ()=>{
-    const cash=[[1,2,5],[1,2,5,10],[1,2,10,20]][skill.ma], n=rnd(...[[4,10],[11,30],[31,79]][skill.ma]), MAX=12; let on=[], done=false;
-    const sum=()=>on.reduce((a,b)=>a+b,0);
-    show(`<div class="btn zc price" id="soll"><span>${art()}</span><b>${n} €</b></div><div class="shelf cash" id="sh"></div>
-      <div class="till">${cash.map(v=>`<button class="btn" data-c="${v}">${ART.coin(v)}</button>`).join('')}<button class="btn ok" id="ok">${ART.check()}</button></div>`);
-    say([q,NUMS[n],C4.pay]);
-    const upd=()=>{ $('#sh').innerHTML=on.map(v=>`<div class="o">${ART.coin(v)}</div>`).join(''); const r=n-sum();
-      r===0?arm('#ok',C2.ok):r<0?arm('#sh',C4.rich,SLOW3):on.length>=MAX?arm('#sh',C4.full,SLOW3):arm(`[data-c="${Math.max(...cash.filter(v=>v<=r))}"]`,C4.coin,SLOW3); };
-    upd();
-    $('#soll').onclick=()=>say([q,NUMS[n]]);
-    stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ if(done) return; if(on.length>=MAX) return say(C4.full); on.push(+b.dataset.c); pling(on.length); if(sum()<=100) say(NUMS[sum()]); upd(); });
-    $('#sh').onclick=()=>{ if(done||!on.length) return; on.pop(); tone(400,0,.15,'triangle',.15); upd(); if(on.length&&sum()<=100) say(NUMS[sum()]); };
-    $('#ok').onclick=()=>{ if(done) return; const s=sum();
-      if(s===n){ done=true; fanfare(); finish([NUMS[n],end]); } else { nope(); say(s<n?[C4.poor,q,NUMS[n]]:C4.rich); } };
-  };
-}
-
-/* Sätze: Vorlage mit Lücke, drei Wörter und dazu je ein Bild. sc() setzt ein Bild aus Teilen zusammen: [Zeichnung, links %, unten %, Höhe %] */
-const sc=(...p)=>`<div class="scn">${p.map(([a,l,b,h])=>`<div style="left:${l}%;bottom:${b}%;height:${h}%">${a}</div>`).join('')}</div>`;
-const herd=(art,h,n)=>Array.from({length:n},(_,i)=>[art(),n<5?[27,73,27,73][i]:[20,50,80,20,50,80][i],i<(n<5?2:3)?56:14,h]);
-const TEXT=[
- ['Vor dem Haus steht {}.',{'ein Auto':ART.car,'ein Baum':ART.tree,'ein Hund':ART.hound},x=>sc([ART.home(),42,30,64],[x(),66,2,44])],
- ['Die {} Tonne brennt.',{blaue:COL.blau,gelbe:COL.gelb,rote:COL.rot},x=>sc([ART.flame(),50,46,52],[ART.bin(x),50,2,58])],
- ['Auf dem Baum sitzt {}.',{'eine Katze':ART.cat,'ein Affe':ART.monkey,'ein Küken':ART.duck},x=>sc([ART.tree(),50,0,78],[x(),50,64,34])],
- ['Der Drachen fliegt über {}.',{'das Haus':ART.home,'den Baum':ART.tree,'den Berg':ART.mount},x=>sc([ART.kite(),50,54,44],[x(),50,2,48])],
- ['Im Keller schwimmt {}.',{'ein Schuh':ART.shoe,'ein Ball':ART.ball,'ein Topf':ART.pot},x=>sc([x(),50,34,36],['<div class="wet"></div>',50,4,44])],
- ['Auf der Straße liegen {} Äste.',{zwei:2,drei:3,vier:4},n=>sc(['<div class="strt"></div>',50,2,96],...Array.from({length:n},(_,i)=>[ART.log(110),50,8+i*22,17]))],
- ['Das {} Auto steht neben dem Öl.',{rote:COL.rot,blaue:COL.blau,gelbe:COL.gelb},x=>sc([ART.car(x),42,30,48],[ART.oil(),78,4,28])],
- ['Im Gully sitzen {} Küken.',{zwei:2,vier:4,sechs:6},n=>sc(['<div class="grate"></div>',50,2,96],...herd(ART.duck,n<5?30:22,n))],
- ['Neben dem Boot schwimmt {}.',{'eine Ente':ART.duck,'ein Fisch':ART.fish,'ein Ball':ART.ball},x=>sc(['<div class="wet"></div>',50,2,40],[ART.boat(),34,24,56],[x(),78,12,26])],
- ['Auf dem Pflaster ist {}.',{'ein Herz':ART.heart,'ein Stern':ART.star,'eine Blume':ART.flower},x=>sc(['<div class="plst"></div>',50,24,52],[x(),50,33,34])],
- ['Das Kind hat {} auf dem Kopf.',{'einen Helm':ART.helmet,'einen Topf':ART.pot,'einen Apfel':ART.apple},x=>sc([ART.head(),50,2,64],[x(),50,58,34])],
- ['Neben dem Arm liegt {}.',{'ein Teddy':ART.teddy,'ein Apfel':ART.apple,'ein Schuh':ART.shoe},x=>sc([ART.armpic(),50,58,32],[x(),50,6,42])],
- ['Das Kind bekommt eine {} Decke.',{rote:COL.rot,gelbe:COL.gelb,grüne:COL.grün},x=>sc([ART.head(),50,42,54],[ART.blanket(x),50,2,54])],
- ['Der Hubschrauber fliegt über {}.',{'das Boot':ART.boat,'das Haus':ART.home,'den Berg':ART.mount},x=>sc([ART.heli(),50,58,40],[x(),50,2,48])],
- ['Der Teddy sitzt {} dem Tisch.',{auf:0,unter:1,neben:2},i=>sc([ART.table(),i>1?33:50,4,i>1?42:52],[ART.teddy(),[50,50,82][i],[49,5,4][i],[46,34,46][i]])],
- ['Der Hund findet {}.',{'einen Ball':ART.ball,'einen Schuh':ART.shoe,'ein Brot':ART.bread},x=>sc([ART.hound(),40,30,60],[x(),76,4,32])],
- ['Hinter der Ente läuft {}.',{'ein Schaf':ART.sheep,'eine Maus':ART.mouse,'eine Katze':ART.cat},x=>sc([ART.duck(),78,18,36],[x(),28,18,34])],
- ['Der Schlüssel liegt {} dem Stein.',{auf:0,unter:1,neben:2},i=>sc([ART.stone(),i>1?35:50,[8,40,16][i],i>1?46:54],[ART.key(),[50,50,84][i],[60,2,14][i],[38,36,50][i]])],
- ['Neben dem Auto steht {}.',{'eine Leiter':ART.ladder,'ein Eimer':ART.bucket,'ein Kind':ART.person},x=>sc([ART.car(COL.rot),34,14,38],[x(),82,12,44])],
- ['Auf der Wiese stehen {} Schafe.',{zwei:2,drei:3,sechs:6},n=>sc(['<div class="lawn"></div>',50,2,96],...herd(ART.sheep,n<5?32:24,n))]
-].map(([t,w,pic])=>({ words:Object.keys(w), pic:k=>pic(w[k]), text:k=>t.replace('{}',k), holes:t.split('{}') }));
-TEXT.forEach(g=>g.words.forEach(k=>R('end',g.text(k))));
-ART.wrongx=()=>S('60 60',`<path d="M14 14l32 32M46 14L14 46" fill="none" style="stroke:#fff;stroke-width:15"/><path d="M14 14l32 32M46 14L14 46" fill="none" style="stroke:#e5352b;stroke-width:9"/>`);
-/* Nach dem zweiten Fehler liest die Stimme den Satz vor */
-const reread=(...t)=>miss>1?[C4.again,...t]:C4.again;
-const SENT={
-  pick(g,right,next){
-    const w=pick(g.words), a=shuffle(g.words.filter(x=>x!==w)), sky=skill.le>1?pick(['sun','moon']):'', other=sky==='sun'?'moon':'sun';
-    const o=sky?[[w,sky],[w,other],[a[0],sky],[a[0],other]]:[w,...a].slice(0,skill.le?3:2).map(x=>[x,'']), full=[g.text(w),sky&&C4[sky]];
-    tPick({v:true, box:'words sents', left:`<div class="big snt">${full.filter(Boolean).join(' ')}</div>`, want:w+'_'+sky, ms:SLOW3, line:C4.read, wrong:()=>reread(...full), right:[...full,...right], next,
-      opts:shuffle(o).map(([x,s])=>({k:x+'_'+s,html:`<div class="sky">${g.pic(x)}${s?`<div class="corner">${ART[s]()}</div>`:''}</div>`}))});
-  },
-  gap(g,right,next){
-    const w=pick(g.words), o=shuffle([w,...shuffle(g.words.filter(x=>x!==w))].slice(0,skill.le?3:2));
-    tPick({v:true, box:'wordrow', cls:'wc', left:`<div class="pic4">${g.pic(w)}</div><div class="big snt">${g.holes[0]}<span class="gap">${'&nbsp;'.repeat(12)}</span>${g.holes[1]}</div>`,
-      want:w, ms:SLOW3, line:C4.gap, wrong:()=>reread(g.text(w)), right:[g.text(w),...right], next, onRight:()=>{ const e=$('.snt .gap'); e.textContent=w; e.classList.add('in'); },
-      opts:o.map(x=>({k:x,html:`<span class="wd">${x}</span>`}))});
-  },
-  truth(g,right,next){
-    const w=pick(g.words), yes=Math.random()<.5, t=yes?w:pick(g.words.filter(x=>x!==w));
-    tPick({v:true, box:'yesno', cls:'zc', left:`<div class="pic4">${g.pic(w)}</div><div class="big snt">${g.text(t)}</div>`, want:yes?'ja':'nein', ms:SLOW3, line:C4.truth,
-      wrong:()=>reread(g.text(t)), right:[...(yes?[g.text(t),C3.yes]:[C4.no,g.text(w)]),...right.filter(x=>x!==C3.well)], next,
-      opts:[{k:'ja',html:ART.check()},{k:'nein',html:ART.wrongx()}]});
-  }
-};
-/* Zwei Runden: erst der Satz zum Einsatz, dann eine andere Übung mit einem zufälligen Satz */
-function sentTask(i,end){
-  R('end',end); const kinds=Object.keys(SENT), kind=kinds[i%3];
-  return ()=>SENT[kind](TEXT[i],[C3.well,C2.more],()=>SENT[pick(kinds.filter(k=>k!==kind))](pick(TEXT.filter((_,j)=>j!==i)),[C3.well,end]));
-}
-
-/* Zu jedem Einsatz eine Rechen- und eine Leseaufgabe. Wo null steht, gilt die Rechengeschichte aus Stufe 3, nur mit größeren Zahlen. */
-const STUFE4=[
- mulTask(ART.bucket,'So viele Feuerwehrleute kommen:','Jeder bringt so viele Eimer mit:','Wie viele Eimer sind es zusammen?','Alle Flammen sind aus!'),
- null, clockTask('Die Katze kommt runter!'), null, null, null,
- payTask('So viele Euro kostet der neue Helm:',ART.helmet,'Alle Flecken sind weg!'),
- mulTask(ART.duck,'So viele Enten-Mamas sind da:','Jede hat so viele Küken:','Wie viele Küken sind es zusammen?','Alle Küken sind bei Mama!'),
- clockTask('Geschafft! Das Boot ist am Ufer.'),
- payTask('So viele Euro kosten die Pflaster:',ART.plaster,'Das passt! Das Knie ist versorgt.'),
- null, null,
- payTask('So viele Euro kostet die warme Decke:',ART.blanket,'Schön warm! Danke für die große Decke.'),
- clockTask('Gelandet! Der Wanderer fliegt mit nach Hause.'),
- null, null,
- mulTask(ART.duck,'So viele Reihen Enten laufen los:','In jeder Reihe sind so viele Enten:','Wie viele Enten sind es zusammen?','Alle Enten sind drüben!'),
- null,
- mulTask(ART.wheel,'So viele Räder liegen da:','Jedes Rad braucht so viele Schrauben:','Wie viele Schrauben sind es zusammen?','Das Rad ist fest!'),
- null
-];
-const ENDE=['Alle Flammen sind aus!','Zisch! Die Tonne ist gelöscht.','Die Katze kommt runter!','Der Drachen ist wieder da!','Der Keller ist trocken!','Genau! Die Straße ist wieder frei.','Alle Flecken sind weg!',
- 'Alle Küken sind bei Mama!','Geschafft! Das Boot ist am Ufer.','Das passt! Das Knie ist versorgt.','Ah, das kühlt. Schon viel besser!','Der Verband sitzt!','Schön warm! Danke für die große Decke.',
- 'Gelandet! Der Wanderer fliegt mit nach Hause.','Da ist der Teddy ja!','Wuff! Der Hund ist wieder da.','Alle Enten sind drüben!','Klick! Das Schloss ist offen.','Das Rad ist fest!','Alle Schafe sind zurück auf der Wiese!'];
-STUFE4.forEach((m4,i)=>Object.assign(MISSIONS[i],{m4:m4||MISSIONS[i].m3,l4:sentTask(i,ENDE[i])}));
-
-/* ---------- Noch mehr Einsätze: jeder bringt seine Aufgaben für alle vier Stufen gleich mit ---------- */
-const WASSER=W+'Wasser.', LOESCH='Wer kann löschen?', FLIEG='Wer kann fliegen?', LEIT=W+'eine Leiter.', LEITQ='Wer hat eine Leiter?', HELF=W+'starke Helfer.';
-const per=()=>ART.person(pick(Object.values(COL)));
-const NEU=[
- /* Feuerwehr */
- {right:'fw', call:'Oh nein, das Haus brennt!', need:WASSER, ask:LOESCH, end:'Das Haus ist gelöscht!', pic:()=>box('90%',ART.villa())+box('55%',ART.flame()), goal:ART.villa,
-  task:sprayTask({line:'Spritz Wasser auf die Flammen!',end:'Das Haus ist gelöscht!',bg:at(62,0,74,ART.villa()),slots:[[44,33],[62,33],[80,33],[44,8],[80,8],[62,68]]}),
-  m2:howMany('Wie viele Fenster brennen?',ART.flame,'Das Haus ist gelöscht!'), l2:[true,'Haus'], l3:['read','Haus'],
-  m3:mi(ART.flame,'So viele Fenster brennen:','So viele sind schon gelöscht:','Wie viele Fenster brennen noch?','Das Haus ist gelöscht!'),
-  text:['Aus dem {} kommt Rauch.',{Haus:ART.home,Topf:ART.pot,Auto:()=>ART.car(COL.rot)},x=>sc([ART.smoke(),50,52,46],[x(),50,2,54])]},
- {right:'fw', ort:'stadt', call:'Im Hochhaus ist Rauch! Die Leute stehen am Fenster.', need:LEIT, ask:LEITQ, end:'Alle sind sicher unten!', pic:()=>box('100%',ART.tower())+box('40%',ART.smoke(),'align-self:flex-start'), goal:ART.tower,
-  task:countTask({h:19,art:per,bg:at(50,0,86,ART.tower()),slots:[[37.5,70],[50,42],[62.5,70],[37.5,14],[62.5,42]],dest:i=>[i%2?92-(i>2?12:0):6+i*6,0],
-   thing:'Leute warten',tip:'Hol alle mit der Leiter runter!',hint:'Tipp auf einen Menschen am Fenster.',end:'Alle sind sicher unten!'}),
-  m2:orderTask('Tipp vom kleinsten zum größten Haus!',(i,n)=>box(`min(${15+i*(27/(n-1))}cqh,${7+i*(9/(n-1))}cqw)`,ART.tower()),'Alle sind sicher unten!'), l2:[false,'Feuerwehr'], l3:['build','Leiter'],
-  m3:fe(per,'So viele Leute wohnen im Haus:','So viele sind schon unten:','Wie viele Leute fehlen noch?','Alle sind sicher unten!'),
-  m4:mulTask(ART.tower,'So viele Stockwerke hat das Haus:','In jedem wohnen so viele Leute:','Wie viele Leute sind es zusammen?','Alle sind sicher unten!'),
-  text:['Am Fenster sitzt {}.',{'eine Katze':ART.cat,'ein Hase':ART.rabbit,'ein Affe':ART.monkey},x=>sc([ART.window(),50,2,96],[x(),50,8,46])]},
- {right:'fw', ort:'hof', call:'Oh je, die Scheune brennt! Die Tiere müssen raus.', need:HELF, ask:'Wer rettet die Tiere?', end:'Alle Tiere sind gerettet!', pic:()=>box('90%',ART.barn())+box('45%',ART.cow()), goal:ART.barn,
-  task:countTask({h:22,art:ART.cow,bg:at(24,14,72,ART.barn())+'<div class="meadow"></div>',slots:[[12,2],[27,24],[40,2],[14,46],[36,48]],dest:i=>[73+(i%2)*16,8+i*14],
-   thing:'Kühe sind noch drin',tip:'Tipp auf jede Kuh.',hint:'Tipp auf eine Kuh.',end:'Alle Tiere sind gerettet!'}),
-  m2:moreTask('Wo sind mehr Kühe?','Wo sind weniger Kühe?',cluster(ART.cow),'Alle Tiere sind gerettet!'), l2:[true,'Kuh'], l3:['word','Kuh'],
-  m3:pl(ART.cow,'So viele Kühe sind schon draußen:','So viele stehen noch in der Scheune:','Alle Tiere sind gerettet!'),
-  text:['Vor der Scheune steht {}.',{'ein Pferd':ART.horse,'ein Schaf':ART.sheep,'ein Hund':ART.hound},x=>sc([ART.barn(),50,26,72],[x(),50,2,40])]},
- {right:'fw', ort:'stadt', call:'Oh je, aus dem Auto kommen Flammen!', need:WASSER, ask:LOESCH, end:'Das Auto ist gelöscht!', pic:()=>box('55%',ART.car(COL.blau))+box('50%',ART.flame()), goal:()=>ART.car(COL.blau),
-  task:sprayTask({line:'Spritz Wasser auf die Flammen!',end:'Das Auto ist gelöscht!',bg:at(62,4,56,ART.car(COL.blau)),slots:[[42,28],[55,46],[70,46],[82,28],[62,10]]}),
-  m2:patternTask(cols(ART.car),'Das Auto ist gelöscht!'), l2:[true,'Tonne'], l3:['count','Auto'],
-  m3:sortTask('Jedes Auto hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',()=>ART.car(COL.blau),'Das Auto ist gelöscht!'),
-  text:['Das {} Auto qualmt.',{grüne:COL.grün,blaue:COL.blau,gelbe:COL.gelb},x=>sc([ART.smoke(),50,50,46],[ART.car(x),50,4,54])]},
- {right:'fw', ort:'wald', call:'Im Wald brennt es!', need:WASSER, ask:LOESCH, end:'Der Wald ist gerettet!', pic:()=>box('90%',ART.tree())+box('45%',ART.flame())+box('70%',ART.tree()), goal:ART.tree,
-  task:sprayTask({line:'Spritz Wasser auf die Flammen!',end:'Der Wald ist gerettet!',bg:at(44,0,62,ART.tree())+at(68,6,76,ART.tree())+at(89,0,60,ART.tree()),slots:[[40,26],[52,4],[62,40],[74,56],[78,6],[91,30]]}),
-  m2:howMany('Wie viele Bäume stehen im Wald?',ART.tree,'Der Wald ist gerettet!'), l2:[false,'Baum'], l3:['letter','Regenbogen'],
-  m3:rowTask(ART.tree,'Der Wald ist gerettet!','An einem Baum fehlt die Zahl. Welche gehört dahin?'), m4:clockTask('Der Wald ist gerettet!'),
-  text:['Im Wald sitzt {} unter dem Baum.',{'ein Hase':ART.rabbit,'eine Maus':ART.mouse,'ein Zwerg':ART.dwarf},x=>sc([ART.tree(),42,4,92],[x(),74,4,34])]},
- {right:'fw', call:'Hust, hust! Der Kuchen im Ofen ist verbrannt.', need:'Der Rauch muss raus.', ask:'Wer hilft gegen den Rauch?', end:'Der Rauch ist weg!', pic:()=>box('75%',ART.oven())+box('50%',ART.smoke(),'align-self:flex-start'), goal:ART.home,
-  task:countTask({h:30,art:ART.window,swap:ART.windowopen,bg:at(50,4,34,ART.oven()),slots:[[14,56],[38,56],[62,56],[86,56],[14,10]],n:[2,5],
-   thing:'Fenster sind zu',tip:'Mach jedes Fenster auf!',hint:'Tipp auf ein Fenster.',end:'Der Rauch ist weg!'}),
-  m2:fetchTask('Wir backen neue Kuchen! So viele brauchen wir:',ART.cake,'Der Rauch ist weg!'), l2:[true,'Brot'], l3:['read','Brot'],
-  m3:fe(ART.cake,'So viele Kuchen wollen wir backen:',C3.there,'Wie viele Kuchen fehlen noch?','Der Rauch ist weg!'), m4:payTask('So viele Euro kostet der neue Kuchen:',ART.cake,'Der Rauch ist weg!'),
-  text:['Auf dem Ofen steht {}.',{'ein Topf':ART.pot,'ein Kuchen':ART.cake,'eine Kanne':ART.jug},x=>sc([ART.oven(),50,2,58],[x(),50,59,36])]},
- {right:'fw', ort:'abend', call:'Das Lagerfeuer ist viel zu groß!', need:WASSER, ask:LOESCH, end:'Zisch! Das Feuer ist aus.', pic:()=>box('70%',ART.fire())+box('60%',ART.tent()), goal:ART.tent,
-  task:dragTask({h:30,art:ART.bucket,from:[16,40],to:[62,28],bg:at(86,34,34,ART.tent())+at(62,12,36,ART.fire()),line:'Zieh den Eimer zum Feuer!',end:'Zisch! Das Feuer ist aus.'}),
-  m2:moreTask('Wo sind mehr Zelte?','Wo sind weniger Zelte?',cluster(ART.tent),'Zisch! Das Feuer ist aus.'), l2:[true,'Stein'], l3:['letter','Mond'],
-  m3:pl(ART.tent,'So viele Zelte stehen am See:','So viele stehen im Wald:','Zisch! Das Feuer ist aus.'), m4:mulTask(ART.tent,'So viele Zelte stehen da:','In jedem schlafen so viele Kinder:','Wie viele Kinder sind es zusammen?','Zisch! Das Feuer ist aus.'),
-  text:['Neben dem Feuer liegt {}.',{'ein Stein':ART.stone,'ein Ball':ART.ball,'ein Schuh':ART.shoe},x=>sc([ART.fire(),34,6,64],[x(),78,6,32])]},
- {right:'fw', ort:'hof', call:'Das Pferd steckt im Graben fest!', need:HELF, ask:'Wer zieht das Pferd raus?', end:'Das Pferd ist wieder frei!', pic:()=>box('85%',ART.horse())+box('30%',ART.drop()), goal:ART.horse,
-  task:dragTask({h:36,art:ART.horse,from:[20,18],to:[78,56],bg:'<div class="graben"></div>',tgt:'<div class="pad gr"></div>',line:'Zieh das Pferd auf die Wiese!',end:'Das Pferd ist wieder frei!'}),
-  m2:digitTask('In welchen Stall gehört das Pferd?',()=>box('34cqh',ART.horse()),'Das Pferd ist wieder frei!'), l2:[false,'Helm'], l3:['build','Hase'],
-  m3:mi(ART.apple,'So viele Äpfel haben wir für das Pferd:','So viele hat es schon gefressen:','Wie viele Äpfel sind noch da?','Das Pferd ist wieder frei!'),
-  text:['Neben dem Pferd steht {}.',{'ein Eimer':ART.bucket,'ein Kind':ART.person,'ein Schaf':ART.sheep},x=>sc([ART.horse(),36,12,62],[x(),80,8,42])]},
- {right:'fw', ort:'regen', call:'Der Sturm hat ein Loch ins Dach gemacht!', need:LEIT, ask:LEITQ, end:'Das Dach ist wieder dicht!', pic:()=>box('70%',ART.roof())+box('40%',ART.drop()), goal:ART.home,
-  task:shapeTask(w=>`<div class="dachl">${ART.roof()}<div id="w">${shape(w,'#3b3b4a')}</div></div>`,k=>shape(k,'#c98432'),'','Welches Brett passt auf das Loch?','Das Dach ist wieder dicht!',()=>{$('#w').style.filter='invert(.45) sepia(1) saturate(3)'}),
-  m2:patternTask(Object.keys(SHAPES).map((k,i)=>()=>shape(k,Object.values(COL)[i])),'Das Dach ist wieder dicht!'), l2:[true,'Topf'], l3:['word','Haus'],
-  m3:fe(()=>ART.log(60),'So viele Bretter brauchen wir:',C3.there,'Wie viele Bretter fehlen noch?','Das Dach ist wieder dicht!'), m4:payTask('So viele Euro kostet das Holz:',()=>ART.log(60),'Das Dach ist wieder dicht!'),
-  text:['Auf dem Dach sitzt {}.',{'ein Küken':ART.duck,'eine Katze':ART.cat,'ein Affe':ART.monkey},x=>sc([ART.home(),50,2,62],[x(),50,56,38])]},
- /* Rettung */
- {right:'rtw', ort:'stadt', call:'Aua! Ein Kind ist vom Fahrrad gefallen.', need:W+'viele Pflaster.', ask:'Wer hat ein Pflaster?', end:'Alles verbunden! Tut gar nicht mehr weh.', pic:()=>box('60%',ART.bike())+box('50%',ART.sad()), goal:ART.bike,
-  task:countTask({h:15,art:()=>S('60 40','<path d="M8 12l30-4M12 22l36-6M16 32l28-4" fill="none" style="stroke:#e5352b;stroke-width:5"/>'),swap:ART.plaster,bg:at(50,20,50,ART.armpic()),slots:[[44,48],[58,36],[69,52],[78,34],[88,48]],
-   thing:'Kratzer',tip:'Kleb auf jeden Kratzer ein Pflaster!',hint:'Tipp auf einen Kratzer.',end:'Alles verbunden! Tut gar nicht mehr weh.'}),
-  m2:fetchTask('Hol die Pflaster! So viele brauchen wir:',ART.plaster,'Alles verbunden! Tut gar nicht mehr weh.'), l2:[false,'Helm'], l3:['read','Schuh'],
-  m3:rowTask(ART.bike,'Alles verbunden! Tut gar nicht mehr weh.','Bei einem Fahrrad fehlt die Zahl. Welche gehört dahin?'), m4:payTask('So viele Euro kostet die neue Klingel:',ART.bike,'Alles verbunden! Tut gar nicht mehr weh.'),
-  text:['Neben dem Fahrrad liegt {}.',{'ein Helm':ART.helmet,'ein Apfel':ART.apple,'ein Teddy':ART.teddy},x=>sc([ART.bike(),40,32,50],[x(),76,4,36])]},
- {right:'rtw', ort:'abend', call:'Das Kind ist ganz heiß. Es hat Fieber.', need:W+'ein Thermometer.', ask:'Wer kann Fieber messen?', end:'Gemessen! Jetzt schnell ins Bett.', pic:()=>box('80%',ART.sad())+box('75%',ART.thermo(.7)), goal:ART.home,
-  task:stepsTask({btn:()=>ART.thermo(.4),intro:'Miss das Fieber! Tipp auf das Thermometer und zähl mit.',hint:'Tipp auf das Thermometer.',scene:()=>`<div style="height:44cqh">${ART.sad()}</div><div id="th" style="height:78cqh">${ART.thermo(0)}</div>`,
-   step:(k,n)=>$('#th').innerHTML=ART.thermo(k/n),end:'Gemessen! Jetzt schnell ins Bett.'}),
-  m2:orderTask('Tipp vom kältesten zum heißesten Thermometer!',(i,n)=>box('40cqh',ART.thermo(.05+i*(.95/(n-1)))),'Gemessen! Jetzt schnell ins Bett.'), l2:[true,'Nase'], l3:['letter','Nase'],
-  m3:mi(ART.cup,'So viele Tassen Tee haben wir gekocht:','So viele sind schon leer:','Wie viele Tassen sind noch voll?','Gemessen! Jetzt schnell ins Bett.'), m4:clockTask('Gemessen! Jetzt schnell ins Bett.'),
-  text:['Auf dem Tisch steht {}.',{'eine Tasse':ART.cup,'eine Kanne':ART.jug,'ein Topf':ART.pot},x=>sc([ART.table(),50,2,52],[x(),50,45,42])]},
- {right:'rtw', ort:'wiese', call:'Aua! Eine Biene hat gestochen.', need:W+'etwas Kaltes.', ask:'Wer kann kühlen?', end:'Der Stich ist gekühlt!', pic:()=>box('55%',ART.bee())+box('50%',ART.sad()), goal:ART.flower,
-  task:dragTask({h:20,art:ART.coolpack,from:[16,76],to:[62,30],bg:at(50,14,36,ART.armpic())+at(80,64,18,ART.bee()),tgt:`<div style="height:9cqh">${S('40 40','<circle cx="20" cy="20" r="15" fill="#ff6b5e"/>')}</div>`,line:'Leg das Kühlkissen auf den Stich!',end:'Der Stich ist gekühlt!'}),
-  m2:howMany('Wie viele Bienen summen hier?',ART.bee,'Der Stich ist gekühlt!'), l2:[false,'Arm'], l3:['build','Blume'],
-  m3:pl(ART.bee,'So viele Bienen sitzen auf der Blume:','So viele fliegen herum:','Der Stich ist gekühlt!'), m4:mulTask(ART.flower,'So viele Blumen blühen hier:','Auf jeder sitzen so viele Bienen:','Wie viele Bienen sind es zusammen?','Der Stich ist gekühlt!'),
-  text:['Die Biene sitzt auf {}.',{'der Blume':ART.flower,'dem Apfel':ART.apple,'dem Ball':ART.ball},x=>sc([x(),50,2,58],[ART.bee(),50,58,34])]},
- {right:'rtw', call:'Aua! Das Bein ist gebrochen.', need:W+'einen Gips.', ask:'Wer bringt das Kind ins Krankenhaus?', end:'Der Gips sitzt! Bald ist alles gut.', pic:()=>box('70%',ART.cast())+box('50%',ART.sad()), goal:ART.hospital,
-  task:colorTask(c=>ART.cast(c),{l1:c=>`Das Kind möchte einen ${c}en Gips.`,l2:()=>'Welcher Gips ist es?',w1:c=>`Das ist der ${c}e Gips.`,w2:c=>`Wir suchen den ${c}en Gips.`,right:'Der Gips sitzt! Bald ist alles gut.'}),
-  m2:patternTask(cols(ART.cast),'Der Gips sitzt! Bald ist alles gut.'), l2:[true,'Bein'], l3:['read','Bein'],
-  m3:sortTask('Tipp die Zimmer im Krankenhaus der Reihe nach an, die kleinste Zahl zuerst!',ART.hospital,'Der Gips sitzt! Bald ist alles gut.'),
-  text:['Der Gips ist {}.',{rot:COL.rot,blau:COL.blau,grün:COL.grün},x=>sc([ART.cast(x),50,8,84])]},
- {right:'rtw', call:'Oh je, das Kind hat Bauchweh.', need:W+'einen warmen Tee.', ask:'Wer hilft dem Kind?', end:'Mmh, das tut gut!', pic:()=>box('80%',ART.sad())+box('55%',ART.cup()), goal:ART.home,
-  task:dragTask({h:24,art:ART.cup,from:[80,28],to:[42,40],bg:at(30,20,58,ART.sad()),line:'Bring dem Kind den warmen Tee!',end:'Mmh, das tut gut!'}),
-  m2:fetchTask('Koch Tee für alle! So viele Tassen brauchen wir:',ART.cup,'Mmh, das tut gut!'), l2:[true,'Mund'], l3:['build','Kanne'],
-  m3:fe(ART.cup,'So viele Tassen brauchen wir:',C3.there,'Wie viele Tassen fehlen noch?','Mmh, das tut gut!'),
-  text:['Neben der Tasse liegt {}.',{'ein Apfel':ART.apple,'ein Brot':ART.bread,'ein Schlüssel':()=>ART.key()},x=>sc([ART.cup(),32,14,58],[x(),76,14,40])]},
- {right:'rtw', call:'Das Baby kommt! Schnell ins Krankenhaus.', need:'Es muss ganz schnell gehen.', ask:'Wer fährt Mama ins Krankenhaus?', end:'Schlaf gut, kleines Baby!', pic:()=>box('60%',ART.baby())+box('70%',ART.hospital()), goal:ART.hospital,
-  task:dragTask({h:24,art:ART.baby,from:[18,70],to:[68,30],bg:at(68,8,44,ART.crib()),line:'Leg das Baby ins Bettchen!',end:'Schlaf gut, kleines Baby!'}),
-  m2:howMany('Wie viele Babys schlafen hier?',ART.baby,'Schlaf gut, kleines Baby!'), l2:[true,'Decke'], l3:['build','Decke'],
-  m3:pl(ART.baby,'So viele Babys schlafen:','So viele sind wach:','Schlaf gut, kleines Baby!'), m4:clockTask('Schlaf gut, kleines Baby!'),
-  text:['Neben dem Baby sitzt {}.',{'ein Teddy':ART.teddy,'ein Hase':ART.rabbit,'eine Katze':ART.cat},x=>sc([ART.baby(),36,8,48],[x(),80,10,50])]},
- /* Hubschrauber */
- {right:'heli', ort:'schnee', call:'Brrr! Jemand sitzt im Schnee auf dem Berg fest.', need:'Auf den Berg fährt kein Auto.', ask:FLIEG, end:'Gerettet! Jetzt gibt es warmen Tee.', pic:()=>box('55%',ART.snowmount())+box('50%',ART.person('#3a7bd5')), goal:ART.snowmount,
-  task:dragTask({h:28,art:ART.heli,from:[14,20],to:[47,50],bg:at(62,0,56,ART.snowmount())+at(77,46,26,ART.person('#3a7bd5')),tgt:'<div class="pad"></div>',line:'Flieg auf den Berg zum gelben Kreis!',end:'Gerettet! Jetzt gibt es warmen Tee.'}),
-  m2:digitTask('Auf welcher Zahl soll der Hubschrauber landen?',()=>`<div style="height:34cqh">${ART.heli()}</div>`,'Gerettet! Jetzt gibt es warmen Tee.'), l2:[true,'Berg'], l3:['word','Berg'],
-  m3:mi(ART.cup,'So viele Tassen Tee haben wir gekocht:','So viele sind schon leer:','Wie viele Tassen sind noch voll?','Gerettet! Jetzt gibt es warmen Tee.'),
-  text:['Auf dem Berg steht {}.',{'ein Haus':ART.home,'ein Baum':ART.tree,'ein Kind':ART.person},x=>sc([ART.snowmount(),50,0,46],[x(),50,34,44])]},
- {right:'heli', ort:'strand', call:'Hilfe! Leute sitzen auf der kleinen Insel fest.', need:'Zur Insel fährt kein Auto.', ask:FLIEG, end:'Alle sind wieder an Land!', pic:()=>box('80%',ART.island())+box('45%',ART.person('#e5352b')), goal:ART.island,
-  task:countTask({h:22,art:per,bg:at(34,0,50,ART.island())+at(86,62,30,ART.heli()),slots:[[14,20],[26,24],[38,24],[50,20],[60,6]],dest:i=>[72+(i%3)*12,4+Math.floor(i/3)*28],
-   thing:'Leute warten auf der Insel',tip:'Zieh alle hoch! Tipp auf jeden Menschen.',hint:'Tipp auf einen Menschen auf der Insel.',end:'Alle sind wieder an Land!'}),
-  m2:moreTask('Wo sind mehr Boote?','Wo sind weniger Boote?',cluster(ART.boat),'Alle sind wieder an Land!'), l2:[true,'Fisch'], l3:['count','Hubschrauber'],
-  m3:fe(per,'So viele Leute waren auf der Insel:','So viele sind schon gerettet:','Wie viele Leute fehlen noch?','Alle sind wieder an Land!'),
-  m4:mulTask(ART.heli,'So oft fliegt der Hubschrauber:','Jedes Mal nimmt er so viele Leute mit:','Wie viele Leute sind es zusammen?','Alle sind wieder an Land!'),
-  text:['Auf der Insel sitzt {}.',{'ein Affe':ART.monkey,'ein Hase':ART.rabbit,'ein Zwerg':ART.dwarf},x=>sc(['<div class="wet"></div>',50,2,28],[ART.island(),50,12,62],[x(),36,32,38])]},
- {right:'heli', ort:'berge', call:'Die Medizin muss schnell ins Krankenhaus!', need:'Auf der Straße ist ein langer Stau.', ask:FLIEG, end:'Danke! Die Medizin ist da.', pic:()=>box('55%',ART.medkit())+box('80%',ART.hospital()), goal:ART.hospital,
-  task:dragTask({h:22,art:ART.medkit,from:[16,64],to:[72,22],bg:at(18,72,24,ART.heli())+at(72,16,70,ART.hospital()),line:'Bring den Koffer zur Tür!',end:'Danke! Die Medizin ist da.'}),
-  m2:fetchTask('Pack die Koffer ein! So viele brauchen wir:',ART.medkit,'Danke! Die Medizin ist da.'), l2:[true,'Kopf'], l3:['count','Rettungswagen'],
-  m3:rowTask(ART.medkit,'Danke! Die Medizin ist da.','Auf einem Koffer fehlt die Zahl. Welche gehört dahin?'), m4:clockTask('Danke! Die Medizin ist da.'),
-  text:['Vor dem Krankenhaus steht {}.',{'ein Auto':()=>ART.car(COL.rot),'ein Fahrrad':ART.bike,'ein Pferd':ART.horse},x=>sc([ART.hospital(),50,28,70],[x(),50,2,38])]},
- /* Polizei */
- {right:'pol', ort:'stadt', call:'Haltet den Dieb! Der goldene Ring ist weg.', need:'Jemand muss den Dieb fangen.', ask:'Wer fängt den Dieb?', end:'Erwischt! Der Ring ist wieder da.', pic:()=>box('90%',ART.thief())+box('45%',ART.ring()), goal:()=>ART.thief(),
-  task:colorTask(c=>ART.thief(c),{l1:c=>`Der Dieb hat eine ${c}e Mütze.`,l2:()=>'Welcher Dieb ist es?',w1:c=>`Dieser Mann hat eine ${c}e Mütze.`,w2:c=>`Wir suchen die ${c}e Mütze.`,right:'Erwischt! Der Ring ist wieder da.'}),
-  m2:howMany('Wie viele Ringe hat der Dieb geklaut?',ART.ring,'Erwischt! Der Ring ist wieder da.'), l2:[true,'Hose'], l3:['build','Hose'],
-  m3:mi(ART.ring,'So viele Ringe hat der Dieb geklaut:','So viele haben wir gefunden:','Wie viele Ringe fehlen noch?','Erwischt! Der Ring ist wieder da.'), m4:payTask('So viele Euro kostet der Ring:',ART.ring,'Erwischt! Der Ring ist wieder da.'),
-  text:['Der Dieb klaut {}.',{'einen Ring':ART.ring,'einen Schuh':ART.shoe,'ein Brot':ART.bread},x=>sc([ART.thief(),34,4,88],[x(),76,24,36])]},
- {right:'pol', ort:'stadt', call:'Die Ampel ist kaputt! Alle Autos warten.', need:'Jemand muss den Verkehr regeln.', ask:'Wer zeigt den Autos, wann sie fahren dürfen?', end:'Alle Autos fahren wieder!', pic:()=>box('90%',ART.light())+box('40%',ART.car(COL.rot)), goal:ART.light,
-  task:countTask({h:19,art:()=>ART.car(pick(Object.values(COL))),bg:'<div class="band" style="bottom:0;height:78%"></div>'+at(50,70,30,ART.light()),slots:[[12,2],[12,28],[12,54],[34,14],[34,42]],dest:i=>[70+(i%2)*19,4+i*14],
-   thing:'Autos warten',tip:'Wink jedes Auto weiter!',hint:'Tipp auf ein Auto.',end:'Alle Autos fahren wieder!'}),
-  m2:patternTask(cols(ART.car),'Alle Autos fahren wieder!'), l2:[false,'Ampel'], l3:['build','Ampel'],
-  m3:pl(()=>ART.car(COL.gelb),'So viele Autos warten links:','So viele warten rechts:','Alle Autos fahren wieder!'), m4:mulTask(()=>ART.car(COL.rot),'So viele Autos kommen:','In jedem sitzen so viele Leute:','Wie viele Leute sind es zusammen?','Alle Autos fahren wieder!'),
-  text:['An der Ampel wartet {}.',{'ein Auto':()=>ART.car(COL.rot),'ein Fahrrad':ART.bike,'ein Kind':ART.person},x=>sc([ART.light(),18,6,88],[x(),64,8,44])]},
- {right:'pol', ort:'stadt', call:'Ein Kind hat sich verlaufen!', need:'Wir müssen Mama und Papa finden.', ask:'Wer bringt das Kind nach Hause?', end:'Da sind Mama und Papa!', pic:()=>box('70%',ART.person('#ffd23f'))+box('45%',ART.sad()), goal:ART.home,
-  task:dragTask({h:32,art:()=>ART.person('#ffd23f'),from:[14,24],to:[62,26],bg:at(84,30,46,ART.home())+at(74,4,44,ART.person('#3a7bd5'))+at(88,4,42,ART.person('#ff6b81')),line:'Bring das Kind zu Mama und Papa!',end:'Da sind Mama und Papa!'}),
-  m2:digitTask('In welches Haus gehört das Kind?',()=>box('34cqh',ART.home()),'Da sind Mama und Papa!'), l2:[true,'Maus'], l3:['word','Mund'],
-  m3:sortTask('Jedes Haus hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',ART.home,'Da sind Mama und Papa!'),
-  text:['Neben dem Kind steht {}.',{'ein Hund':ART.hound,'ein Fahrrad':ART.bike,'ein Baum':ART.tree},x=>sc([ART.person(),24,6,70],[x(),68,6,52])]},
- {right:'pol', ort:'wald', call:'Die Affen sind aus dem Zoo weggelaufen!', need:'Wir müssen sie fangen.', ask:'Wer fängt die Affen ein?', end:'Alle Affen sind wieder im Zoo!', pic:()=>box('55%',ART.monkey())+box('55%',ART.cage())+box('35%',ART.monkey()), goal:ART.cage,
-  task:countTask({h:18,art:ART.monkey,bg:at(20,8,76,ART.tree())+at(78,6,64,ART.cage()),slots:[[10,58],[24,70],[34,48],[12,6],[36,4]],dest:i=>[64+(i%3)*14,10+Math.floor(i/3)*28],
-   thing:'Affen sind frei',tip:'Tipp auf jeden Affen!',hint:'Tipp auf einen Affen.',end:'Alle Affen sind wieder im Zoo!'}),
-  m2:moreTask('Wo sind mehr Affen?','Wo sind weniger Affen?',cluster(ART.monkey),'Alle Affen sind wieder im Zoo!'), l2:[true,'Hase'], l3:['letter','Affe'],
-  m3:mi(ART.monkey,'So viele Affen sind weggelaufen:','So viele haben wir gefangen:','Wie viele Affen sind noch frei?','Alle Affen sind wieder im Zoo!'),
-  text:['Im Zoo sitzen {} Affen.',{zwei:2,vier:4,sechs:6},n=>sc([ART.cage(),50,8,80],...herd(ART.monkey,n<5?26:21,n))]},
- {right:'pol', ort:'abend', call:'Die Musik ist viel zu laut! Das Baby kann nicht schlafen.', need:'Jemand muss für Ruhe sorgen.', ask:'Wer macht die Musik leiser?', end:'Pst! Jetzt ist es schön leise.', pic:()=>box('85%',ART.speaker())+box('45%',ART.note(),'align-self:flex-start')+box('45%',ART.baby()), goal:ART.speaker,
-  task:countTask({h:18,art:ART.note,swap:()=>'',bg:at(50,0,60,ART.speaker()),slots:[[14,20],[28,56],[50,72],[72,56],[86,20]],thing:'Töne sind zu laut',tip:'Tipp jeden Ton weg!',hint:'Tipp auf einen Ton.',end:'Pst! Jetzt ist es schön leise.'}),
-  m2:orderTask('Tipp vom kleinsten zum größten Lautsprecher!',(i,n)=>box(`min(${15+i*(27/(n-1))}cqh,${7+i*(9/(n-1))}cqw)`,ART.speaker()),'Pst! Jetzt ist es schön leise.'), l2:[true,'Ohr'], l3:['letter','Ohr'],
-  m3:rowTask(ART.note,'Pst! Jetzt ist es schön leise.','Bei einem Ton fehlt die Zahl. Welche gehört dahin?'), m4:clockTask('Pst! Jetzt ist es schön leise.'),
-  text:['Neben der Box tanzt {}.',{'ein Zwerg':ART.dwarf,'ein Hund':ART.hound,'ein Affe':ART.monkey},x=>sc([ART.speaker(),26,4,84],[x(),72,6,50])]},
- {right:'pol', ort:'regen', call:'Rums! Zwei Autos sind zusammengestoßen.', need:'Jemand muss die Straße absichern.', ask:'Wer sichert die Straße ab?', end:'Gut gemacht! Alle fahren vorsichtig vorbei.', pic:()=>box('38%',ART.car(COL.rot))+box('38%',ART.crash())+box('38%',ART.car(COL.blau)), goal:ART.crash,
-  task:stepsTask({btn:ART.cone,intro:'Stell die Kegel auf! Tipp auf den Kegel und zähl mit.',hint:'Tipp auf den Kegel.',scene:()=>`<div class="scene s-uf"><div class="band" style="bottom:4%;height:60%"></div>${at(26,34,28,ART.car(COL.rot))}${at(50,40,26,ART.crash())}${at(75,34,28,ART.car(COL.blau))}<div id="ke"></div></div>`,
-   step:k=>$('#ke').insertAdjacentHTML('beforeend',at(-4+k*18,6,18,ART.cone())),end:'Gut gemacht! Alle fahren vorsichtig vorbei.'}),
-  m2:fetchTask('Sperr die Straße! So viele Kegel brauchen wir:',ART.cone,'Gut gemacht! Alle fahren vorsichtig vorbei.'), l2:[true,'Panne'], l3:['build','Auto'],
-  m3:fe(ART.cone,'So viele Kegel brauchen wir:',C3.there,'Wie viele Kegel fehlen noch?','Gut gemacht! Alle fahren vorsichtig vorbei.'),
-  text:['Auf der Straße stehen {} Kegel.',{zwei:2,vier:4,sechs:6},n=>sc(['<div class="strt"></div>',50,2,96],...herd(ART.cone,n<5?30:24,n))]},
- /* Suchen: immer ein anderes Versteck */
- ...[['pol','Der kleine Hase ist verschwunden!','Wo ist der Hase? Schau in den Verstecken nach!',ART.rabbit,'Gefunden! Da ist der Hase.','So viele Hasen sind im Stall:','So viele hoppeln draußen:',[true,'Hase'],['read','Hase'],'Neben dem Hasen liegt {}.'],
-     ['fw','Miau! Irgendwo ruft eine Katze um Hilfe.','Wo steckt die Katze? Schau in den Verstecken nach!',ART.cat,'Gefunden! Da ist die Katze.','So viele Katzen liegen im Korb:','So viele klettern herum:',[true,'Tatze'],['letter','Katze'],'Neben der Katze liegt {}.']
- ].map(([right,call,q,art,end,a,b,l2,l3,t],i)=>({right,call,need:'Wir müssen suchen.',ask:'Wer hilft beim Suchen?',end,pic:()=>box('60%',art())+box('55%',ART.bush())+box('40%',ART.chest()),goal:ART.bush,
-   task:searchTask(q,art,end), m2:moreTask(...[['Wo sind mehr Hasen?','Wo sind weniger Hasen?'],['Wo sind mehr Katzen?','Wo sind weniger Katzen?']][i],cluster(art),end), l2, l3, m3:pl(art,a,b,end),
-   text:[t,i?{'ein Fisch':ART.fish,'ein Schuh':ART.shoe,'eine Maus':ART.mouse}:{'ein Apfel':ART.apple,'ein Ball':ART.ball,'ein Stein':ART.stone},x=>sc([art(),32,10,60],[x(),76,8,36])]}))
-];
-NEU.forEach((m,j)=>{
-  const i=TEXT.length, [t,w,pic]=m.text;
-  TEXT.push({ words:Object.keys(w), pic:k=>pic(w[k]), text:k=>t.replace('{}',k), holes:t.split('{}') }); TEXT[i].words.forEach(k=>R('end',TEXT[i].text(k)));
-  MISSIONS.push(Object.assign(m,{l2:wordTask(...m.l2,m.end),l3:readTask(...m.l3,m.end),l4:sentTask(i,m.end),m4:m.m4||m.m3}));
-});
-ENDE.forEach((e,i)=>MISSIONS[i].end=e);
-
-/* Welche Aufgabe kommt dran? Ab Stufe 2 in Sprache wechseln sich Mathe und Sprache ab. */
-let turn=0;
-function runTask(){
-  task1(); $('#app').classList.add('busy');
-}
-function task1(){
-  miss=0; area=null;
-  /* Zwischendurch ein Spiel ohne Rechnen und Lesen, passend zum Ende des Einsatzes */
-  if(M.end&&Math.random()<(set.ma>1||set.le>1?.18:.3)) return pick([pairs,shadow,odd])(M.end);
-  area=set.ma>1?'ma':null;
-  const math=set.ma>1?M['m'+set.ma]:M.task;
-  if(set.le>1 && turn++%2){ area='le'; return M['l'+set.le](); }
-  math();
-}
-MISSIONS.forEach(m=>{ if(m.call){ R('call',m.call); R('ask',m.ask); R('need',m.need); } });
-let M=null, bag=[], lastM=-1;
-
-/* Schritt 1: Es klingelt. Jeder Einsatz kommt einmal dran, bevor sich einer wiederholt. */
-function ring(){
-  sirenOff();
-  if(set.mins && Date.now()-startTs >= set.mins*60000) return sleep();
-  $('#app').classList.remove('night');
-  if(!bag.length){ bag=shuffle(MISSIONS.map((_,i)=>i)); if(bag[bag.length-1]===lastM) bag.reverse(); }
-  lastM=bag.pop(); M=MISSIONS[lastM]; kulisse(M.ort);
-  show(`<button class="phone" id="ph" aria-label="Telefon">${ART.phone()}</button>`);
-  if(ac) ringOn();
-  arm('#ph',T.ring);
-  $('#ph').onclick=()=>{ audio(); ringOff(); pling(); M.special?(set.ma>1||set.le>1?dial2():M.special()):choose(); };
-}
-
-/* Schritt 2 und 3: Bild zeigen, Fahrzeug wählen */
-function choose(){
-  const others=Object.keys(VEH).filter(k=>k!==M.right && !(M.right==='rtw'&&k==='heli') && !(M.right==='heli'&&k==='rtw'));
-  const order=shuffle([M.right,...shuffle(others).slice(0,2)]); let done=false;
-  show(`<div class="wahl"><div class="card">${M.pic()}</div>
-    <div class="row">${order.map(k=>`<button class="btn veh ${k}" data-k="${k}" aria-label="${VEH[k].n}">${ART[k]()}<i>${ART[VEH[k].s]()}</i></button>`).join('')}</div></div>`);
-  say([M.call,M.ask]);
-  arm(`.veh.${M.right}`, M.ask);
-  stage.querySelectorAll('.veh').forEach(b=>b.onclick=()=>{
-    if(done) return; const k=b.dataset.k, v=VEH[k];
-    if(k===M.right){ done=true; pling(2); then([v.n+'!',T.go],drive,200); }
-    else { nope(); say([v.n+'?',M.need,M.ask]); }
-  });
-}
-
-/* Schritt 4: Losfahren */
-function drive(){
-  const fly=M.right==='heli', sperre=Math.random()<.45?pick(fly?['cloud','kite','balloon']:['cone','duck','log','ball','snail','stone','hound']):'';
-  show(`<div id="goal">${M.goal()}</div><div id="road"><div id="car" class="${fly?'fly':''}">${ART[M.right]()}</div><div id="finger">${ART.arrow()}</div>
-    ${sperre?`<button class="block ${fly?'fly':''}" id="block" style="left:55%" aria-label="Hindernis">${ART[sperre]()}</button>`:''}</div>${[30,44,58].map(l=>`<div class="star0" style="left:${l}%">${ART.star()}</div>`).join('')}`);
-  say(fly?T.fly:T.drive);
-  const weiter=()=>arm('#car',T.driveHint); weiter();
-  const stars=[...stage.querySelectorAll('.star0')], block=$('#block');
-  if(block) block.onclick=e=>{ if(block.classList.contains('off')) return; block.classList.add('off'); pling(2); weiter(); };
-  const road=$('#road'), car=$('#car'); let x=0, done=false, down=false;
-  const max=()=>road.clientWidth-car.offsetWidth-$('#goal').offsetWidth*.6;
-  const frei=()=>block&&!block.classList.contains('off')?Math.min(max(),block.offsetLeft-block.offsetWidth/2-car.offsetWidth):1e9; let gesagt=false;
-  const move=e=>{
-    if(!down||done) return;
-    const nx=Math.min(max(), frei(), gp(e,road).x-car.offsetWidth/2);
-    if(nx>=frei()-2&&!gesagt){ gesagt=true; down=false; sirenOff(); car.classList.remove('on'); say(SP.block); arm('#block',SP.block); return; }
-    stars.forEach((t,i)=>{ if(!t.classList.contains('in')&&x+car.offsetWidth*.7>t.offsetLeft){ t.classList.add('in'); pling(i+1); } });
-    if(nx>x){ x=nx; car.style.left=x+'px'; }
-    if(x>=max()-2){ done=true; sirenOff(); car.classList.remove('on'); fanfare(); later(runTask,600); }
-  };
-  road.onpointerdown=e=>{ if(e.target.closest('#block')) return; down=true; ($('#finger')||car.cloneNode()).remove(); car.classList.add('on'); sirenOn(); try{road.setPointerCapture(e.pointerId)}catch(_){ } move(e); };
-  road.onpointermove=move;
-  road.onpointerup=road.onpointercancel=()=>{ down=false; sirenOff(); car.classList.remove('on'); };
-}
-
-/* Schritt 6: Freuen */
-function cheer(){
-  const s=STICKERS[state.stickers%STICKERS.length]; state.stickers++; save();
-  const f=shuffle(['#3a7bd5','#ff6b81','#4fae3c','#f58a1f','#9b6bd6','#e5352b','#2aa7a0']), mitte=Math.random()<.5?ART.person(f[1]):ART[pick(['hound','cat','monkey','rabbit','duck','teddy'])]();
-  show(`${Array.from({length:14},(_,i)=>`<i class="conf" style="left:${i*7+rnd(0,5)}%;background:${pick(f)};animation-delay:-${(Math.random()*3).toFixed(1)}s"></i>`).join('')}<div class="crowd"><div>${ART.person(f[0])}</div><div class="mi">${mitte}</div><div>${ART.person(f[2])}</div></div>
-    <div class="stick">${ART[s]()}</div><button class="btn go" id="go" aria-label="Weiter">${ART.arrow()}</button>`);
-  fanfare(); say(pick([...PRAISE,...FREU])); arm('#go',T.arrow);
-  $('#go').onclick=()=>wache(true);
-}
-
-/* Das Stickerheft */
-function wache(fresh){
-  ringOff(); sirenOff();
-  const got=Math.min(state.stickers,STICKERS.length);
-  show(`<div class="wall">${STICKERS.map((s,i)=>`<span class="${i<got?'':'e'}${fresh===true&&i===got-1&&state.stickers<=STICKERS.length?' new':''}">${ART[s]()}</span>`).join('')}</div>
-    <button class="btn go" id="go" aria-label="Weiter">${ART.arrow()}</button>`);
-  say(fresh===true?T.newSticker:state.stickers?T.book:[T.book,T.bookEmpty]);
-  arm('#go',T.arrow);
-  $('#go').onclick=ring;
-}
-$('#home').onclick=()=>{audio(); wache()};
-
-/* Die Spielzeit ist um: Die Sonne geht unter, die Fahrzeuge schlafen */
-function sleep(){
-  ringOff(); $('#app').classList.add('night');
-  show(`<div style="height:24cqh;align-self:flex-end;margin-bottom:10cqh">${ART.fw()}</div><div style="height:44cqh;align-self:flex-start">${ART.moon()}</div><div style="height:24cqh;align-self:flex-end;margin-bottom:10cqh">${ART.rtw()}</div>`);
-  say([T.sleep1,T.sleep2]);
-}
-
-/* ---------- Elternbereich: zwei Sekunden halten, dann eine Rechenaufgabe. Nur hier steht Text. ---------- */
-const ov=$('#ov'); let holdT=null;
-const par=$('#par'); par.innerHTML=ART.gear();
-par.onpointerdown=()=>{ par.classList.add('hold'); holdT=setTimeout(gate,2000); };
-par.onpointerup=par.onpointerleave=par.onpointercancel=()=>{ par.classList.remove('hold'); clearTimeout(holdT); };
-const closeOv=()=>{ ov.hidden=true; ov.innerHTML=''; };
-function gate(){
-  par.classList.remove('hold'); hush();
-  const a=rnd(6,9), b=rnd(6,9), opts=shuffle([a+b,a+b+rnd(1,3),a+b-rnd(1,3)]);
-  ov.hidden=false;
-  ov.innerHTML=`<h2>Elternbereich</h2><p>Wie viel ist ${a} + ${b}?</p><div class="orow">${opts.map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div><div class="orow"><button data-x>Zurück zum Spiel</button></div>`;
-  ov.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>+x.dataset.o===a+b?parents():closeOv());
-  ov.querySelector('[data-x]').onclick=closeOv;
-}
-const LEVELS=[[1,'★ 3 bis 4 Jahre'],[2,'★★ 5 bis 6 Jahre'],[3,'★★★ 1. Klasse'],[4,'★★★★ 2. Klasse']];
-/* ---------- Android-App: Die Hülle stellt KLApp bereit, im Browser fehlt es ---------- */
-const APP=window.KLApp||null;
-const appInfo=()=>{ try{ return JSON.parse(APP.info()); }catch(e){ return {}; } };
-function appRows(){
-  if(!APP) return ''; const i=appInfo(), d=String(i.inhalt||'').replace(/^(\d{4})(\d\d)(\d\d).*/,'$3.$2.$1');
-  return `<div class="oline"><b>Updates</b><div class="orow"><button data-a="wlan" class="${i.nurWlan?'sel':''}">nur im WLAN</button><button data-a="immer" class="${i.nurWlan?'':'sel'}">immer</button><button data-a="suche">Jetzt suchen</button><span id="appst">${i.status||''}</span></div></div>
-    <div class="oline"><b>Version</b><div class="orow"><span>App ${i.app}, Inhalt vom ${d}</span>${i.appNeu?'<button data-a="appneu" class="sel">App aktualisieren</button>':''}</div></div>`;
-}
-/* Die Hülle ruft das auf, wenn sich der Stand der Updates ändert */
-const punkt=()=>par.classList.toggle('neu',!!(APP&&appInfo().appNeu));
-window.KL_APP=()=>{ punkt(); const e=document.getElementById('appst'); if(!e||ov.hidden) return; if(appInfo().appNeu&&!ov.querySelector('[data-a="appneu"]')) parents(); else e.textContent=appInfo().status||''; };
-/* Im Hintergrund ist Ruhe */
-document.addEventListener('visibilitychange',()=>{ if(ac) try{ document.hidden?ac.suspend():ac.resume(); }catch(e){} });
-
-function parents(){
-  const mins=Math.floor((Date.now()-startTs)/60000);
-  const grp=(key,list)=>list.map(([v,l])=>`<button data-set="${key}" data-v="${v}" class="${set[key]===v?'sel':''}">${l}</button>`).join('');
-  ov.innerHTML=`<div class="ohead"><h2>Elternbereich</h2><button data-a="close" class="sel">Fertig</button></div>
-    <div class="oline"><b>Mathe</b><div class="orow">${grp('ma',LEVELS)}</div></div>
-    <div class="oline"><b>Sprache</b><div class="orow">${grp('le',LEVELS)}</div></div>
-    <div class="oline"><b>Spielzeit</b><div class="orow">${grp('mins',[[10,'10 Min.'],[15,'15 Min.'],[20,'20 Min.'],[30,'30 Min.'],[0,'ohne Grenze']])}</div></div>
-    <div class="oline"><b>Lautstärke</b><div class="orow">${grp('vol',[[.35,'leise'],[.7,'mittel'],[1,'laut']])}</div></div>
-    <div class="oline"><b>Untertitel</b><div class="orow">${grp('cc',[[false,'aus'],[true,'an']])}</div></div>
-    <div class="oline"><b>Heute</b><div class="orow"><span>${mins} Min. gespielt</span><button data-a="time">Zeit neu starten</button></div></div>
-    <div class="oline"><b>Sticker</b><div class="orow"><span>${state.stickers} gesammelt</span><button data-a="reset">Sticker löschen</button></div></div>
-    <div class="oline"><b>Stimme</b><div class="orow"><span>${VO?'Aufnahmen geladen':'Computerstimme des Geräts (keine Aufnahmen gefunden)'}</span></div></div>${appRows()}`;
-  if(APP){ const on=(k,f)=>{ const e=ov.querySelector(`[data-a="${k}"]`); if(e) e.onclick=f; };
-    on('wlan',()=>{ APP.setzeNurWlan(true); parents(); }); on('immer',()=>{ APP.setzeNurWlan(false); parents(); });
-    on('suche',()=>APP.suche()); on('appneu',()=>APP.installiere()); }
-  ov.querySelectorAll('[data-set]').forEach(x=>x.onclick=()=>{
-    const k=x.dataset.set, v=x.dataset.v;
-    if(k in skill&&set[k]!==+v){ skill[k]=0; streak[k]=0; try{localStorage.setItem('kl-koennen',JSON.stringify(skill))}catch(e){} }   /* neue Stufe beginnt leicht */
-    set[k]=k==='cc'?v==='true':+v; saveSet();
-    if(master) master.gain.value=set.vol; setCap(); parents();
-  });
-  ov.querySelector('[data-a="time"]').onclick=()=>{ startTs=Date.now(); const night=$('#app').classList.contains('night'); parents(); if(night){ closeOv(); ring(); } };
-  const rs=ov.querySelector('[data-a="reset"]');
-  rs.onclick=()=>{ if(rs.dataset.sure){ state.stickers=0; save(); parents(); } else { rs.dataset.sure=1; rs.textContent='Wirklich löschen?'; } };
-  ov.querySelector('[data-a="close"]').onclick=closeOv;
-}
-
-/* ---------- Start ---------- */
-function start(d){ if(d&&typeof d.stickers==='number'&&d.stickers>state.stickers) state.stickers=d.stickers; ring(); }
-const HOT=window.claude&&window.claude.hot;
-if(HOT&&HOT.snapshot) HOT.snapshot(()=>({stickers:state.stickers}));
-if(HOT&&HOT.ready) HOT.ready(start); else start(HOT&&HOT.data||{});
-if(APP) try{ APP.bereit(); }catch(e){}   /* bis hierher ohne Fehler: Die Hülle behält diesen Inhalt */
-</script>
+<script src="js/bilder.js"></script>
+<script src="js/bilder2.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/spiele.js"></script>
+<script src="js/einsaetze.js"></script>
+<script src="js/neu.js"></script>
+<script src="js/stadt.js"></script>
 </body>
 </html>

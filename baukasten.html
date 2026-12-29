@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleine Leitstelle – Level-Baukasten</title>
+<style>
+@font-face{font-family:Andika;font-weight:400;src:url(schrift/andika-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;src:url(schrift/andika-700.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Andika,system-ui,sans-serif;color:#22283a;background:#eef4f8}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#e5352b;color:#fff}
+header h1{font-size:21px;margin:0;margin-right:auto}
+button,select,input,textarea{font:inherit;color:inherit}
+button{padding:8px 14px;border:2px solid #22283a;border-radius:10px;background:#fff;color:#22283a;cursor:pointer}
+button.stark{background:#ffd23f;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
+main{display:grid;grid-template-columns:230px minmax(340px,1fr) minmax(340px,1fr);gap:18px;padding:18px 20px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+section{background:#fff;border-radius:14px;padding:16px}
+h2{font-size:17px;margin:0 0 10px}
+#liste button{display:block;width:100%;text-align:left;margin-bottom:8px;border-color:#c5cfda}
+#liste button.da{border-color:#22283a;background:#fff3c4}
+label{display:block;margin:0 0 12px}label>span{display:block;font-weight:700}
+label>small{display:block;color:#5b6675}
+input[type=text],input[type=date],select{width:100%;padding:8px 10px;border:2px solid #c5cfda;border-radius:9px;background:#fff}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.bw{display:inline-flex;width:62px;height:62px;padding:7px;margin:0 6px 6px 0;align-items:center;justify-content:center;border-color:#c5cfda;vertical-align:top}
+svg.a{display:block;max-width:100%;height:100%;width:auto;overflow:visible}
+svg.a *{stroke:#2a2a3a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}svg.a .ns{stroke:none}svg.a .arm{stroke:#f6c9a0;stroke-width:8}
+.sp{border:2px solid #c5cfda;border-radius:12px;padding:12px;margin-bottom:12px}
+.sp .kopf{display:flex;gap:8px;margin-bottom:10px}.sp .kopf select{font-weight:700}
+#probe{position:sticky;top:12px}
+#probe iframe{width:100%;aspect-ratio:16/9;border:2px solid #22283a;border-radius:10px;background:#9ad8f5}
+.reihe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#meld{padding:10px 12px;border-radius:9px;background:#e3f4df}#meld.f{background:#ffe1de}
+#stimmen{margin:6px 0 0;padding-left:20px;color:#5b6675}
+dialog{border:2px solid #22283a;border-radius:14px;width:min(860px,94vw);max-height:86vh;padding:16px}
+dialog .alle{display:flex;flex-wrap:wrap;margin-top:12px}
+dialog .bw{width:74px;height:74px}
+ol{padding-left:20px;margin:0}
+</style>
+</head>
+<body>
+<header><h1>Level-Baukasten</h1><button id="auf">Datei öffnen</button><button id="speich" class="stark">level.json speichern</button><input type="file" id="datei" accept=".json" hidden></header>
+<main>
+  <section><h2>Meine Einsätze</h2><div id="liste"></div><button id="neu" class="stark">Neuer Einsatz</button>
+    <h2 style="margin-top:22px">So kommt es ins Spiel</h2><ol><li>Einsatz bauen und rechts ausprobieren.</li><li>„level.json speichern“ drücken.</li><li>Auf GitHub im Ordner „level“ die alte Datei durch die neue ersetzen.</li><li>Fertig. Die Tablets holen sich den Einsatz von selbst.</li></ol></section>
+  <section id="form"></section>
+  <section id="probe"><h2>Ausprobieren</h2><iframe id="spiel" src="index.html?probe" title="Vorschau des Spiels"></iframe>
+    <div class="reihe"><select id="stufe" style="width:auto" aria-label="Stufe"><option value="1">★ 3 bis 4 Jahre</option><option value="2">★★ 5 bis 6 Jahre</option><option value="3">★★★ 1. Klasse</option><option value="4">★★★★ 2. Klasse</option></select><button id="spielen" class="stark">Ganzen Einsatz spielen</button></div>
+    <div id="meld">Das Spiel lädt …</div><ul id="stimmen"></ul></section>
+</main>
+<dialog id="wahl"><div class="reihe" style="margin-top:0"><b style="margin-right:auto">Bild aussuchen</b><button id="zu">Schließen</button></div><div class="alle"></div></dialog>
+<div id="stage" hidden></div>
+<script src="js/bilder.js"></script>
+<script src="js/bilder2.js"></script>
+<script>
+const el=id=>document.getElementById(id), esc=t=>String(t===undefined?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ORTN={krankenhaus:'Krankenhaus',haus:'Haus im Dorf',hof:'Bauernhof',hochhaus:'Hochhaus',wald:'Wald',strand:'Strand',schule:'Schule',bahnhof:'Bahnhof',zoo:'Zoo',burg:'Burg',baustelle:'Baustelle',berg:'Berg',hafen:'Hafen',bad:'Schwimmbad',jahrmarkt:'Jahrmarkt',schneeberg:'Schneeberg',leuchtturm:'Leuchtturm',flughafen:'Flughafen',insel:'Insel',dorf:'Winterdorf',eisbahn:'Eisbahn',rakete:'Raketenplatz'};
+const KULN={'':'passend zum Ort',wiese:'Wiese',stadt:'Stadt',wald:'Wald',berge:'Berge',hof:'Bauernhof',strand:'Strand',schnee:'Schnee',abend:'Abend',regen:'Regen',nacht:'Nacht',kirmes:'Jahrmarkt',zoo:'Zoo',hafen:'Hafen',burg:'Burg',bau:'Baustelle',gleis:'Bahnhof',flug:'Flughafen',schule:'Schule',weltall:'Raketenplatz'};
+/* Welche Felder braucht welches Spiel? b = Bild, s = Satz, d = Ding, w = freier Text */
+const FELD={ zaehlen:['Zählen: jedes Ding antippen',{line:'s',ding:'d',dann:'b?'}], schritte:['Mitzählen: eine Taste drücken',{line:'s',bild:'b',neben:'b?',knopf:'b?'}], ziehen:['Etwas ans Ziel ziehen',{line:'s',bild:'b'}], spritzen:['Wegspritzen',{line:'s',bild:'b?',dann:'b?'}],
+ suchen:['Verstecktes finden',{line:'s',bild:'b'}], spur:['Einen Weg nachfahren',{line:'s',bild:'b',ziel:'b'}], wege:['Den richtigen Weg finden',{bild:'b',ziel:'b'}], fangen:['Fangen: mal hier, mal da',{line:'s',bild:'b'}], fliegen:['Fliegende Dinge antippen',{line:'s',bild:'b'}],
+ farbe:['Die richtige Farbe finden',{line:'s',bild:'f'}], groesse:['Groß und klein',{bild:'b'}], ordnen:['Der Größe nach ordnen',{bild:'b'}], puzzle:['Das fehlende Stück',{bild:'b'}], lichter:['Lichter nachmachen',{}], hoeren:['Geräusche erkennen',{}],
+ quiz:['Frage mit Bildern',{line:'s',gut:'b',schlecht:'bb',ok:'o',no:'n'}], kisten:['In zwei Kisten sortieren',{line:'s',a:'k',b:'k'}] };
+const FT={line:'Was sagt die Stimme?',bild:'Bild',neben:'Bild daneben',knopf:'Bild auf der Taste',ziel:'Ziel',dann:'Wird danach zu',gut:'Richtige Antwort',schlecht:'Falsche Antworten',ok:'Satz bei richtiger Antwort',no:'Satz bei falscher Antwort',a:'Kiste 1',b:'Kiste 2',ding:'Was wird gezählt?'};
+const FARBIG=['car','balloon','suitcase','gift','egg','blanket','bird','lantern','planet','wagon','butterfly'];
+const BSP=()=>({id:'mein-'+Date.now().toString(36),platz:'haus',fahrzeug:'fw',ruf:'Der Teddy sitzt auf dem Baum!',brauchen:'Wir brauchen eine lange Leiter.',frage:'Wer hat eine lange Leiter?',ende:'Der Teddy ist wieder unten!',bild:[['tree',90],['teddy',50]],ziel:'tree',ding:'teddy',nicht:['kran'],spiele:[{art:'zaehlen',line:'Hol alle Teddys herunter! Tipp auf jeden.',ding:'teddy'}]});
+let L=[], n=-1, info=null;
+try{ L=JSON.parse(localStorage.getItem('kl-baukasten')||'[]'); if(!Array.isArray(L)) L=[]; }catch(e){}
+const sichern=()=>{ try{ localStorage.setItem('kl-baukasten',JSON.stringify(L)); }catch(e){} };
+const kopie=o=>JSON.parse(JSON.stringify(o));
+
+function liste(){ el('liste').innerHTML=L.map((d,i)=>`<button data-i="${i}" class="${i===n?'da':''}">${esc(d.ruf||'Ohne Namen')}</button>`).join('')||'<p>Noch keine. Drück auf „Neuer Einsatz“.</p>';
+  el('liste').querySelectorAll('button').forEach(b=>b.onclick=()=>{ n=+b.dataset.i; alles(); }); }
+const opt=(l,w)=>l.map(([k,t])=>`<option value="${esc(k)}" ${k===(w||'')?'selected':''}>${esc(t)}</option>`).join('');
+const bildKnopf=(pf,k,leer)=>`<button type="button" class="bw" data-b="${pf}" title="${esc(k||'Bild aussuchen')}" aria-label="Bild aussuchen">${k&&bildDa(k)?bild(k):leer||'+'}</button>`;
+const satz=(pf,t,v,h='')=>`<label><span>${t}</span><input type="text" data-t="${pf}" value="${esc(v)}">${h?`<small>${h}</small>`:''}</label>`;
+function form(){
+  const f=el('form'); if(n<0||!L[n]||!info){ f.innerHTML='<h2>Einsatz</h2><p>Links einen Einsatz aussuchen oder einen neuen anlegen.</p>'; return; }
+  const d=L[n];
+  f.innerHTML=`<h2>Der Notruf</h2><div class="zwei"><label><span>Ort in der Stadt</span><select data-t="platz">${opt(info.orte.map(k=>[k,ORTN[k]||k]),d.platz)}</select></label><label><span>Hintergrund</span><select data-t="kulisse">${opt([['',KULN['']],...info.kulissen.map(k=>[k,KULN[k]||k])],d.kulisse)}</select></label></div>
+   ${satz('ruf','Was ist passiert?',d.ruf)}<label><span>Bilder dazu</span><small>Ein bis drei Bilder, das erste ist das größte.</small></label><div>${[0,1,2].map(i=>bildKnopf('bild.'+i,(d.bild[i]||[])[0])).join('')}</div>
+   <h2 style="margin-top:14px">Das richtige Fahrzeug</h2><label><span>Wer hilft?</span><select data-t="fahrzeug">${opt(info.veh,d.fahrzeug)}</select></label>${satz('brauchen','Was wird gebraucht?',d.brauchen,'Hört das Kind, wenn es ein falsches Fahrzeug antippt.')}${satz('frage','Die Frage',d.frage)}
+   <label><span>Diese Fahrzeuge nicht anbieten</span><small>Alle ankreuzen, die auch helfen könnten.</small></label><div class="reihe" style="margin-top:-8px">${info.veh.filter(v=>v[0]!==d.fahrzeug).map(([k,t])=>`<span><input type="checkbox" id="x${k}" data-x="${k}" ${(d.nicht||[]).includes(k)?'checked':''}> <label for="x${k}" style="display:inline">${t}</label></span>`).join('')}</div>
+   <label><span>Ziel der Fahrt</span></label>${bildKnopf('ziel',d.ziel)}
+   <h2 style="margin-top:14px">Spiele für ★</h2>${d.spiele.map((s,i)=>spiel(s,i)).join('')}<button type="button" id="mehr">Noch ein Spiel</button>
+   <h2 style="margin-top:18px">Rechnen und Lesen ab ★★</h2><div class="zwei"><label><span>Womit wird gerechnet?</span><select data-t="ding">${opt(info.dinge.map(x=>[x[0],x[1]]),d.ding)}</select></label><label><span>Wort zum Lesen</span><select data-t="wort">${opt([['','egal'],...info.woerter.map(w=>[w,w])],d.wort)}</select></label></div><label><span>Wort zum Reimen</span><select data-t="reim">${opt([['','egal'],...info.reime.map(w=>[w,w])],d.reim)}</select></label>
+   <h2 style="margin-top:14px">Zum Schluss</h2>${satz('ende','Alles ist gut! Was sagt die Stimme?',d.ende)}<label><span>Erst ab diesem Tag zeigen</span><input type="date" data-t="ab" value="${esc(d.ab)}"><small>Leer lassen, wenn es sofort dabei sein soll.</small></label>
+   <div class="reihe"><button type="button" id="dopp">Kopieren</button><button type="button" id="weg">Einsatz löschen</button></div>`;
+  f.querySelectorAll('[data-t]').forEach(x=>x.onchange=x.oninput=()=>{ setze(d,x.dataset.t,x.value); sichern(); if(x.dataset.t==='ruf') liste(); if(x.dataset.t==='fahrzeug'){ d.nicht=(d.nicht||[]).filter(k=>k!==x.value); form(); } });
+  f.querySelectorAll('[data-x]').forEach(x=>x.onchange=()=>{ d.nicht=(d.nicht||[]).filter(k=>k!==x.dataset.x).concat(x.checked?x.dataset.x:[]); sichern(); });
+  f.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>waehle(d,x.dataset.b));
+  f.querySelectorAll('[data-art]').forEach(x=>x.onchange=()=>{ const i=+x.dataset.art, alt=d.spiele[i].line; d.spiele[i]=frisch(x.value,alt); sichern(); form(); });
+  f.querySelectorAll('[data-nur]').forEach(x=>x.onclick=()=>probe(+x.dataset.nur)); f.querySelectorAll('[data-spweg]').forEach(x=>x.onclick=()=>{ if(d.spiele.length>1){ d.spiele.splice(+x.dataset.spweg,1); sichern(); form(); } });
+  el('mehr').onclick=()=>{ d.spiele.push(frisch('fliegen','')); sichern(); form(); }; el('dopp').onclick=()=>{ const k=kopie(d); k.id='mein-'+Date.now().toString(36); L.splice(++n,0,k); alles(); };
+  el('weg').onclick=e=>{ if(!e.target.dataset.s){ e.target.dataset.s=1; e.target.textContent='Wirklich löschen?'; return; } L.splice(n,1); n=Math.min(n,L.length-1); alles(); };
+}
+function frisch(art,line){ const s={art}; for(const [k,t] of Object.entries(FELD[art][1])){ if(t==='s') s.line=line||'Tipp auf die Bilder!'; if(t==='b') s[k]='star'; if(t==='f') s[k]='balloon'; if(t==='d') s[k]=L[n].ding||'stern'; if(t==='bb') s[k]=['teddy','ball']; if(t==='o') s[k]='Genau, das ist richtig!'; if(t==='n') s[k]='Das passt nicht. Schau noch mal!'; if(t==='k') s[k]={bild:'chest',dinge:k==='a'?['apple','bread','cake']:['shoe','key','ball']}; } return s; }
+function spiel(s,i){ const p='spiele.'+i+'.', F=FELD[s.art]?FELD[s.art][1]:{}; return `<div class="sp"><div class="kopf"><select data-art="${i}" aria-label="Spiel">${opt(Object.keys(FELD).map(k=>[k,FELD[k][0]]),s.art)}</select><button type="button" data-nur="${i}">Testen</button><button type="button" data-spweg="${i}" aria-label="Spiel entfernen">✕</button></div>
+  ${Object.entries(F).map(([k,t])=>'son'.includes(t)&&t!=='bb'?satz(p+k,FT[k],s[k]):t==='d'?`<label><span>${FT[k]}</span><select data-t="${p+k}">${opt(info.dinge.map(x=>[x[0],x[1]]),s[k])}</select></label>`:t==='f'?`<label><span>${FT[k]}</span><select data-t="${p+k}">${opt(FARBIG.map(x=>[x,x]),s[k])}</select></label>`:`<label><span>${FT[k]}${t==='b?'?' (freiwillig)':''}</span></label><div>${t==='bb'?[0,1].map(j=>bildKnopf(p+k+'.'+j,s[k][j])).join(''):t==='k'?bildKnopf(p+k+'.bild',s[k].bild)+' <span style="display:inline-block;padding:18px 8px 0 0">gehört:</span>'+[0,1,2,3].map(j=>bildKnopf(p+k+'.dinge.'+j,s[k].dinge[j])).join(''):bildKnopf(p+k,s[k])}</div>`).join('')}</div>`; }
+function setze(o,pf,v){ const t=pf.split('.'); while(t.length>1) o=o[t.shift()]; if(v===''||v===undefined) delete o[t[0]]; else o[t[0]]=v; }
+function waehle(d,pf){ const w=el('wahl'), a=w.querySelector('.alle'), namen=Object.keys(ART).filter(k=>!['muster','clock','coin','zugoben','hook2','back','arrow','gear','check'].includes(k));
+  const alle=[]; namen.forEach(k=>{ let s=''; try{ s=ART[k](); }catch(e){ return; } if(!s||/undefined|NaN/.test(s)) return; alle.push(k); });
+  a.innerHTML='<button class="bw" data-k="">kein Bild</button>'+alle.map(k=>`<button class="bw" data-k="${k}" title="${k}" aria-label="${k}">${ART[k]()}</button>`).join('')+['#e5352b','#3a7bd5','#ffd23f','#4fae3c'].map(c=>FARBIG.map(k=>`<button class="bw" data-k="${k}:${c}" aria-label="${k}">${ART[k](c)}</button>`).join('')).join('');
+  a.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=b.dataset.k;
+    if(/^bild\./.test(pf)){ const i=+pf.split('.')[1]; if(k) d.bild[Math.min(i,d.bild.length)]=[k,[85,55,45][Math.min(i,d.bild.length)]]; else d.bild.splice(i,1); }
+    else if(/\.(dinge|schlecht)\.\d$/.test(pf)){ const t=pf.split('.'), i=+t.pop(); let o=d; t.forEach(x=>o=o[x]); if(k) o[Math.min(i,o.length)]=k; else o.splice(i,1); }
+    else setze(d,pf,k); w.close(); sichern(); form(); });
+  w.showModal(); }
+el('zu').onclick=()=>el('wahl').close();
+
+/* Vorschau: Das Spiel läuft im Rahmen und prüft den Einsatz dabei */
+const melde=(t,f)=>{ el('meld').textContent=t; el('meld').className=f?'f':''; };
+function saetze(d){ const l=[d.ruf,d.brauchen,d.frage,d.ende]; d.spiele.forEach(s=>['line','ok','no'].forEach(k=>s[k]&&l.push(s[k]))); return [...new Set(l.filter(Boolean))]; }
+function probe(nur){ if(n<0) return; const d=kopie(L[n]); el('spiel').contentWindow.postMessage({klProbe:d,ma:+el('stufe').value,le:+el('stufe').value,nur},'*');
+  const fehlt=info.aufnahmen?saetze(d).filter(t=>!info.aufnahmen.includes(t)):[]; el('stimmen').innerHTML=fehlt.length?`<li style="list-style:none;margin-left:-20px"><b>Noch ohne Aufnahme</b> (hier spricht die Stimme des Geräts):</li>`+fehlt.map(t=>`<li>${esc(t)}</li>`).join(''):''; }
+el('spielen').onclick=()=>probe();
+addEventListener('message',e=>{ if(e.source!==el('spiel').contentWindow||!e.data) return;
+  if(e.data.klBereit){ info=e.data; melde('Bereit. Drück auf „Ganzen Einsatz spielen“ oder bei einem Spiel auf „Testen“.'); if(n<0&&L.length) n=0; alles(); }
+  if(e.data.klOk) melde('Alles in Ordnung, der Einsatz läuft.'); if(e.data.klFehler) melde('Da stimmt etwas noch nicht: '+e.data.klFehler,true); });
+function alles(){ sichern(); liste(); form(); }
+el('neu').onclick=()=>{ L.push(BSP()); n=L.length-1; alles(); };
+el('auf').onclick=()=>el('datei').click();
+el('datei').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(t=>{ const l=JSON.parse(t); if(!Array.isArray(l)) throw 0; const da=new Set(l.map(d=>d.id)); L=l.concat(L.filter(d=>!da.has(d.id))); n=L.length?0:-1; alles(); melde('Datei geöffnet: '+l.length+' Einsätze.'); }).catch(()=>melde('Diese Datei ist keine level.json aus dem Baukasten.',true)); e.target.value=''; };
+el('speich').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,1)+'\n'],{type:'application/json'})); a.download='level.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); melde('Gespeichert. Jetzt auf GitHub in den Ordner „level“ hochladen.'); };
+/* Was schon im Spiel ist, dazuholen */
+fetch('level/level.json').then(r=>r.json()).then(l=>{ if(Array.isArray(l)){ const da=new Set(L.map(d=>d.id)); L=L.concat(l.filter(d=>!da.has(d.id))); if(info) alles(); else liste(); } }).catch(()=>{});
+liste(); form();
+</script>
+</body>
+</html>
