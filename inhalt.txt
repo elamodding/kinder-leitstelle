@@ -1,6 +1,6 @@
-MEUCIQD3BpDO+DZ3a/MM4pk22wwe67QeFkhgCP9zMyZFNIQs5QIgLWT29Hymat+tFQXPaCUiB9GmdhF02rhc5njOcDcfUZ4=
+MEUCIEr9FqZ43XIGguawVji6nukBl5Hv24p8xF0OZ7z7AApZAiEAh3H/Ts6Jz2flPTgfKhgol9kQPVuLevpfTBQf47IXsPk=
 {
-"version": 202612290237,
+"version": 202612291932,
 "minHuelle": 1,
 "dateien": {
 "index.html": {
@@ -7097,9 +7097,9 @@ MEUCIQD3BpDO+DZ3a/MM4pk22wwe67QeFkhgCP9zMyZFNIQs5QIgLWT29Hymat+tFQXPaCUiB9GmdhF0
 }
 },
 "huelle": {
-"version": 4,
-"url": "https://github.com/elamodding/kinder-leitstelle/releases/download/v1.3/Kleine-Leitstelle-1.3.apk",
-"sha256": "6f0659268925e211b645d3e2f1a456cb45b949a02b9e21f1c846eb4c95c3a360",
-"groesse": 22977569
+"version": 5,
+"url": "https://github.com/elamodding/kinder-leitstelle/releases/download/v2.0/Kleine-Leitstelle-2.0.apk",
+"sha256": "d40be82bbfa4fbdbbab9475d59f3fb21969977558230ce846b7e67574c7bd529",
+"groesse": 41598769
 }
 }
