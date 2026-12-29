@@ -625,6 +625,36 @@
 "k": "praise"
 },
 {
+"t": "Wau! Das war spitze.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Juhu, wir sind ein tolles Team!",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Hurra! Du bist ein echter Helfer.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Wahnsinn, wie schnell du warst!",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Wuff, wuff! Das hast du super gemacht.",
+"v": "hund",
+"k": "praise"
+},
+{
+"t": "Ich bin stolz auf dich!",
+"v": "hund",
+"k": "praise"
+},
+{
 "t": "Wir üben den Notruf.",
 "v": "erz",
 "k": "task"
@@ -703,6 +733,56 @@
 "t": "Tipp auf die Zwei.",
 "v": "hund",
 "k": "hint"
+},
+{
+"t": "Spritz mit dem Finger auf die Flammen.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Hier nicht. Such weiter!",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Tipp auf ein Versteck.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Finde immer zwei gleiche Bilder!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf eine Karte.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Die sind nicht gleich.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Welches Bild passt zum Schatten?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Eins ist anders. Findest du es?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist wie die anderen. Schau noch mal!",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Da ist etwas im Weg! Tipp drauf.",
+"v": "hund",
+"k": "task"
 },
 {
 "t": "Zwei Flammen!",
@@ -3000,6 +3080,1446 @@
 "k": "task"
 },
 {
+"t": "Spritz Wasser auf die Flammen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das Haus ist gelöscht!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wie viele Fenster brennen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Fenster brennen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon gelöscht:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Fenster brennen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Leute warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Leute warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Leute warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Leute warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Hol alle mit der Leiter runter!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf einen Menschen am Fenster.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle sind sicher unten!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Tipp vom kleinsten zum größten Haus!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Leute wohnen im Haus:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon unten:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Leute fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Stockwerke hat das Haus:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "In jedem wohnen so viele Leute:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Leute sind es zusammen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Kühe sind noch drin!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Kühe sind noch drin!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Kühe sind noch drin!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Kühe sind noch drin!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jede Kuh.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf eine Kuh.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Tiere sind gerettet!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wo sind mehr Kühe?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Kühe?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Kühe sind schon draußen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele stehen noch in der Scheune:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das Auto ist gelöscht!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Jedes Auto hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Der Wald ist gerettet!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wie viele Bäume stehen im Wald?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "An einem Baum fehlt die Zahl. Welche gehört dahin?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Fenster sind zu!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Fenster sind zu!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Fenster sind zu!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Fenster sind zu!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Mach jedes Fenster auf!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf ein Fenster.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Der Rauch ist weg!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wir backen neue Kuchen! So viele brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Kuchen wollen wir backen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Kuchen fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Euro kostet der neue Kuchen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zieh den Eimer zum Feuer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zisch! Das Feuer ist aus.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wo sind mehr Zelte?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Zelte?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Zelte stehen am See:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele stehen im Wald:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Zelte stehen da:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "In jedem schlafen so viele Kinder:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Kinder sind es zusammen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zieh das Pferd auf die Wiese!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das Pferd ist wieder frei!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "In welchen Stall gehört das Pferd?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Äpfel haben wir für das Pferd:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele hat es schon gefressen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Äpfel sind noch da?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welches Brett passt auf das Loch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das Dach ist wieder dicht!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "So viele Bretter brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Bretter fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Euro kostet das Holz:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Kratzer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Kratzer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Kratzer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Kratzer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Kleb auf jeden Kratzer ein Pflaster!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf einen Kratzer.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alles verbunden! Tut gar nicht mehr weh.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Hol die Pflaster! So viele brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bei einem Fahrrad fehlt die Zahl. Welche gehört dahin?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Euro kostet die neue Klingel:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Miss das Fieber! Tipp auf das Thermometer und zähl mit.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf das Thermometer.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Gemessen! Jetzt schnell ins Bett.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Tipp vom kältesten zum heißesten Thermometer!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Tassen Tee haben wir gekocht:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon leer:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Tassen sind noch voll?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Leg das Kühlkissen auf den Stich!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Der Stich ist gekühlt!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wie viele Bienen summen hier?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Bienen sitzen auf der Blume:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele fliegen herum:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Blumen blühen hier:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Auf jeder sitzen so viele Bienen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Bienen sind es zusammen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das Kind möchte einen roten Gips.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welcher Gips ist es?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist der rote Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen den roten Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das Kind möchte einen blauen Gips.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist der blaue Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen den blauen Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das Kind möchte einen gelben Gips.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist der gelbe Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen den gelben Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Das Kind möchte einen grünen Gips.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Das ist der grüne Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen den grünen Gips.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Gips sitzt! Bald ist alles gut.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Tipp die Zimmer im Krankenhaus der Reihe nach an, die kleinste Zahl zuerst!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bring dem Kind den warmen Tee!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Mmh, das tut gut!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Koch Tee für alle! So viele Tassen brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Tassen brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Tassen fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Leg das Baby ins Bettchen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Schlaf gut, kleines Baby!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wie viele Babys schlafen hier?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Babys schlafen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind wach:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Flieg auf den Berg zum gelben Kreis!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Gerettet! Jetzt gibt es warmen Tee.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf welcher Zahl soll der Hubschrauber landen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Leute warten auf der Insel!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Leute warten auf der Insel!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Leute warten auf der Insel!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Leute warten auf der Insel!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zieh alle hoch! Tipp auf jeden Menschen.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf einen Menschen auf der Insel.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle sind wieder an Land!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wo sind mehr Boote?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Boote?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Leute waren auf der Insel:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele sind schon gerettet:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So oft fliegt der Hubschrauber:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Jedes Mal nimmt er so viele Leute mit:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bring den Koffer zur Tür!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Danke! Die Medizin ist da.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Pack die Koffer ein! So viele brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Auf einem Koffer fehlt die Zahl. Welche gehört dahin?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Der Dieb hat eine rote Mütze.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Welcher Dieb ist es?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Mann hat eine rote Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die rote Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Dieb hat eine blaue Mütze.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Mann hat eine blaue Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die blaue Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Dieb hat eine gelbe Mütze.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Mann hat eine gelbe Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die gelbe Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Der Dieb hat eine grüne Mütze.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Dieser Mann hat eine grüne Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Wir suchen die grüne Mütze.",
+"v": "erz",
+"k": "wrong"
+},
+{
+"t": "Erwischt! Der Ring ist wieder da.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wie viele Ringe hat der Dieb geklaut?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Ringe hat der Dieb geklaut:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele haben wir gefunden:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Ringe fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Euro kostet der Ring:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Autos warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Autos warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Autos warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Autos warten!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wink jedes Auto weiter!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf ein Auto.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Autos fahren wieder!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "So viele Autos warten links:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele warten rechts:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Autos kommen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "In jedem sitzen so viele Leute:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bring das Kind zu Mama und Papa!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Da sind Mama und Papa!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "In welches Haus gehört das Kind?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Jedes Haus hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Affen sind frei!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Affen sind frei!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Affen sind frei!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Affen sind frei!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf jeden Affen!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf einen Affen.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Alle Affen sind wieder im Zoo!",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wo sind mehr Affen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Affen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Affen sind weggelaufen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele haben wir gefangen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Affen sind noch frei?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Zwei Töne sind zu laut!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Drei Töne sind zu laut!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Vier Töne sind zu laut!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Fünf Töne sind zu laut!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp jeden Ton weg!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf einen Ton.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Pst! Jetzt ist es schön leise.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Tipp vom kleinsten zum größten Lautsprecher!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Bei einem Ton fehlt die Zahl. Welche gehört dahin?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Stell die Kegel auf! Tipp auf den Kegel und zähl mit.",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Tipp auf den Kegel.",
+"v": "hund",
+"k": "hint"
+},
+{
+"t": "Gut gemacht! Alle fahren vorsichtig vorbei.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Sperr die Straße! So viele Kegel brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Kegel brauchen wir:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wie viele Kegel fehlen noch?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo ist der Hase? Schau in den Verstecken nach!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Gefunden! Da ist der Hase.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wo sind mehr Hasen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Hasen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Hasen sind im Stall:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele hoppeln draußen:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo steckt die Katze? Schau in den Verstecken nach!",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Gefunden! Da ist die Katze.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Wo sind mehr Katzen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Wo sind weniger Katzen?",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele Katzen liegen im Korb:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "So viele klettern herum:",
+"v": "erz",
+"k": "task"
+},
+{
+"t": "Aus dem Haus kommt Rauch.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Aus dem Topf kommt Rauch.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Aus dem Auto kommt Rauch.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Am Fenster sitzt eine Katze.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Am Fenster sitzt ein Hase.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Am Fenster sitzt ein Affe.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Vor der Scheune steht ein Pferd.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Vor der Scheune steht ein Schaf.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Vor der Scheune steht ein Hund.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Das grüne Auto qualmt.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Das blaue Auto qualmt.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Das gelbe Auto qualmt.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Im Wald sitzt ein Hase unter dem Baum.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Im Wald sitzt eine Maus unter dem Baum.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Im Wald sitzt ein Zwerg unter dem Baum.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Ofen steht ein Topf.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Ofen steht ein Kuchen.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Ofen steht eine Kanne.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Feuer liegt ein Stein.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Feuer liegt ein Ball.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Feuer liegt ein Schuh.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Pferd steht ein Eimer.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Pferd steht ein Kind.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Pferd steht ein Schaf.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Dach sitzt ein Küken.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Dach sitzt eine Katze.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Dach sitzt ein Affe.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Fahrrad liegt ein Helm.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Fahrrad liegt ein Apfel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Fahrrad liegt ein Teddy.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Tisch steht eine Tasse.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Tisch steht eine Kanne.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Tisch steht ein Topf.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Die Biene sitzt auf der Blume.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Die Biene sitzt auf dem Apfel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Die Biene sitzt auf dem Ball.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Gips ist rot.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Gips ist blau.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Gips ist grün.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Tasse liegt ein Apfel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Tasse liegt ein Brot.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Tasse liegt ein Schlüssel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Baby sitzt ein Teddy.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Baby sitzt ein Hase.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Baby sitzt eine Katze.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Berg steht ein Haus.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Berg steht ein Baum.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf dem Berg steht ein Kind.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf der Insel sitzt ein Affe.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf der Insel sitzt ein Hase.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf der Insel sitzt ein Zwerg.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Vor dem Krankenhaus steht ein Auto.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Vor dem Krankenhaus steht ein Fahrrad.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Vor dem Krankenhaus steht ein Pferd.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Dieb klaut einen Ring.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Dieb klaut einen Schuh.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Der Dieb klaut ein Brot.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "An der Ampel wartet ein Auto.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "An der Ampel wartet ein Fahrrad.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "An der Ampel wartet ein Kind.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Kind steht ein Hund.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Kind steht ein Fahrrad.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Kind steht ein Baum.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Im Zoo sitzen zwei Affen.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Im Zoo sitzen vier Affen.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Im Zoo sitzen sechs Affen.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Box tanzt ein Zwerg.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Box tanzt ein Hund.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Box tanzt ein Affe.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf der Straße stehen zwei Kegel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf der Straße stehen vier Kegel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Auf der Straße stehen sechs Kegel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Hasen liegt ein Apfel.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Hasen liegt ein Ball.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben dem Hasen liegt ein Stein.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Katze liegt ein Fisch.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Katze liegt ein Schuh.",
+"v": "erz",
+"k": "end"
+},
+{
+"t": "Neben der Katze liegt eine Maus.",
+"v": "erz",
+"k": "end"
+},
+{
 "t": "Oh je, die Mülltonne brennt!",
 "v": "erz",
 "k": "call"
@@ -3256,6 +4776,261 @@
 },
 {
 "t": "Mäh! Die Schafe laufen auf der Straße.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Oh nein, das Haus brennt!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Im Hochhaus ist Rauch! Die Leute stehen am Fenster.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Oh je, die Scheune brennt! Die Tiere müssen raus.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer rettet die Tiere?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Oh je, aus dem Auto kommen Flammen!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Im Wald brennt es!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Hust, hust! Der Kuchen im Ofen ist verbrannt.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hilft gegen den Rauch?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Der Rauch muss raus.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Das Lagerfeuer ist viel zu groß!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Das Pferd steckt im Graben fest!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer zieht das Pferd raus?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Der Sturm hat ein Loch ins Dach gemacht!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Aua! Ein Kind ist vom Fahrrad gefallen.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wir brauchen viele Pflaster.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Das Kind ist ganz heiß. Es hat Fieber.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer kann Fieber messen?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen ein Thermometer.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Aua! Eine Biene hat gestochen.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Aua! Das Bein ist gebrochen.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer bringt das Kind ins Krankenhaus?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen einen Gips.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Oh je, das Kind hat Bauchweh.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer hilft dem Kind?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir brauchen einen warmen Tee.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Das Baby kommt! Schnell ins Krankenhaus.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer fährt Mama ins Krankenhaus?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Es muss ganz schnell gehen.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Brrr! Jemand sitzt im Schnee auf dem Berg fest.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Hilfe! Leute sitzen auf der kleinen Insel fest.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Zur Insel fährt kein Auto.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Die Medizin muss schnell ins Krankenhaus!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Auf der Straße ist ein langer Stau.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Haltet den Dieb! Der goldene Ring ist weg.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer fängt den Dieb?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Jemand muss den Dieb fangen.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Die Ampel ist kaputt! Alle Autos warten.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer zeigt den Autos, wann sie fahren dürfen?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Jemand muss den Verkehr regeln.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Ein Kind hat sich verlaufen!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer bringt das Kind nach Hause?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir müssen Mama und Papa finden.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Die Affen sind aus dem Zoo weggelaufen!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer fängt die Affen ein?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Wir müssen sie fangen.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Die Musik ist viel zu laut! Das Baby kann nicht schlafen.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Wer macht die Musik leiser?",
+"v": "erz",
+"k": "ask"
+},
+{
+"t": "Jemand muss für Ruhe sorgen.",
+"v": "erz",
+"k": "need"
+},
+{
+"t": "Rums! Zwei Autos sind zusammengestoßen.",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Der kleine Hase ist verschwunden!",
+"v": "erz",
+"k": "call"
+},
+{
+"t": "Miau! Irgendwo ruft eine Katze um Hilfe.",
 "v": "erz",
 "k": "call"
 }

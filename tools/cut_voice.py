@@ -76,7 +76,7 @@ def main(audio, zeiten):
         r = HOP * 2
         y[:r] *= np.linspace(0, 1, r); y[-r:] *= np.linspace(1, 0, r)
         # Vorhandene Zeilen behalten ihre Datei, neue bekommen die nächste freie Nummer
-        datei = manifest.get(t) or f"{max([int(d[:3]) for d in manifest.values()], default=0) + 1:03d}.mp3"
+        datei = manifest.get(t) or f"{max([int(d.split('.')[0]) for d in manifest.values()], default=0) + 1:03d}.mp3"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                         "-b:a", "96k", str(VOICE / datei)], input=y.tobytes(), check=True)
         manifest[t] = datei

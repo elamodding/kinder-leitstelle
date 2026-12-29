@@ -40,6 +40,15 @@ Der Bau bricht ab, wenn `inhalt.txt` nicht zum Spiel passt.
 Im Elternbereich erscheint dann „App aktualisieren“. Ab Android 12 geht es auch still im Hintergrund, wenn der App das
 Installieren einmal erlaubt wurde. Eine Nachfrage von Android erscheint nur nach diesem Knopfdruck, nie mitten im Spiel.
 
+## Alte Geräte (Fire-Tablets)
+
+- Die App läuft ab Android 5.1 (Fire OS 5) mit einer WebView ab Version 59. Ist die WebView älter, zeigt sie einen Hinweis.
+- Die Anpassung an alte Browser steckt im Skript „Alte Tablets“ in `index.html`. Zum Ansehen im neuen Browser: `?alt` an
+  die Adresse hängen.
+- Geprüft ist das nur mit alten Chrome-Versionen (59, 62, 74, 86), nicht mit einem Fire-Tablet.
+- Offen: Sehr alte Geräte kennen vielleicht das Zertifikat von GitHub nicht. Dann kommen keine neuen Inhalte an, das
+  eingebaute Spiel läuft trotzdem.
+
 ## Nie ändern
 
 - `applicationId` und die Adresse `appassets.androidplatform.net` in `Hauptseite.java`: Daran hängt der Spielstand.

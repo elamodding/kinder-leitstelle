@@ -13,7 +13,6 @@ import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.PublicKey;
 import java.security.Signature;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -192,7 +191,7 @@ final class Inhalt {
             if (nl >= roh.length) throw new IOException("Liste unvollständig");
             Signature s = Signature.getInstance("SHA256withECDSA");
             s.initVerify(schluessel); s.update(roh, nl + 1, roh.length - nl - 1);
-            if (!s.verify(Base64.getDecoder().decode(new String(roh, 0, nl, StandardCharsets.US_ASCII).trim()))) throw new IOException("Unterschrift falsch");
+            if (!s.verify(base64(new String(roh, 0, nl, StandardCharsets.US_ASCII).trim()))) throw new IOException("Unterschrift falsch");
             JSONObject j = new JSONObject(new String(roh, nl + 1, roh.length - nl - 1, StandardCharsets.UTF_8)), dj = j.getJSONObject("dateien");
             Map<String, Datei> dateien = new TreeMap<>();
             for (Iterator<String> it = dj.keys(); it.hasNext(); ) {
@@ -250,4 +249,18 @@ final class Inhalt {
     }
     private static MessageDigest sha256() { try { return MessageDigest.getInstance("SHA-256"); } catch (GeneralSecurityException e) { throw new IllegalStateException(e); } }
     private static String hex(byte[] b) { StringBuilder s = new StringBuilder(); for (byte x : b) s.append(String.format("%02x", x)); return s.toString(); }
+
+    /** java.util.Base64 gibt es erst ab Android 8. */
+    static byte[] base64(String t) throws IOException {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        int puffer = 0, bits = 0;
+        for (char c : t.toCharArray()) {
+            if (c == '=') break;
+            int w = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".indexOf(c);
+            if (w < 0) throw new IOException("Unterschrift unlesbar");
+            puffer = (puffer << 6 | w) & 0xffffff; bits += 6;
+            if (bits >= 8) { bits -= 8; out.write(puffer >> bits); }
+        }
+        return out.toByteArray();
+    }
 }

@@ -23,6 +23,19 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
   background:linear-gradient(#9ad8f5 0 58%,#7ccf5a 58% 100%)}
 @media (orientation:portrait){#app{width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
 #app::before{content:"";position:absolute;right:6cqw;top:6cqh;width:16cqh;height:16cqh;border-radius:50%;background:#ffd84a;border:3px solid #2a2a3a}
+/* Kulisse: wechselt mit jedem Einsatz, tritt bei Aufgaben zurück */
+#bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .5s}
+#app.busy #bg{opacity:.22}
+#bg .strip{position:absolute;left:0;right:0}
+#bg .cl0{position:absolute;animation:drift 60s linear infinite alternate}
+@keyframes drift{to{transform:translateX(14cqw)}}
+#bg .fall{position:absolute;top:-8cqh;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-4cqw,120cqh)}}
+#app.o-abend{background:linear-gradient(#ffb48a 0,#ffe0a3 58%,#8fbf58 58% 100%)}
+#app.o-schnee{background:linear-gradient(#bfe0f2 0 58%,#f4faff 58% 100%)}
+#app.o-regen{background:linear-gradient(#a9bccb 0 58%,#74b85a 58% 100%)}
+#app.o-strand{background:linear-gradient(#9ad8f5 0 58%,#f6e2a6 58% 100%)}
+#app.o-regen::before,#app.o-schnee::before{opacity:0}
 /* Spielfeld höchstens 16:9 hoch, sonst passt auf 4:3-Tablets nicht alles nebeneinander */
 #app{align-items:center}
 #play{flex:1;min-width:0;height:min(100cqh,56.25cqw);container-type:size;display:flex;position:relative}
@@ -31,10 +44,12 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 #bar .sp{flex:1}
 #bar #par{width:12cqh;height:12cqh;padding:1.6cqh;opacity:.55;transition:opacity .2s,transform 2s linear}
 #bar #par.hold{opacity:1;transform:rotate(180deg)}
+#app.night #bg{opacity:0}
 #app.night{background:linear-gradient(#1f2a55 0 58%,#2f6b3a 58% 100%)}
 #app.night::before{display:none}
 #ov{position:absolute;inset:0;z-index:20;background:#fffdf5;padding:4cqh 6cqh;overflow:auto;touch-action:pan-y;font-size:4.6cqh;color:#2a2a3a;display:flex;flex-direction:column;gap:2.4cqh}
 #ov[hidden]{display:none}
+#ov>*{flex:none}
 #ov h2{margin:0;font-size:6.5cqh}
 #ov .ohead{display:flex;justify-content:space-between;align-items:center}
 #ov p{margin:0;font-size:6cqh}
@@ -68,9 +83,36 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .veh.fw{background:#ffb3ad}.veh.rtw,.veh.heli{background:#ffd3a3}.veh.pol{background:#b5e6c3}
 .go{width:min(30cqh,13cqw);height:26cqh;padding:4cqh;background:#ffd23f;animation:pop .4s}
 .wahl{display:flex;align-items:center;gap:4cqh}
+.wahl .card{max-width:46cqw}.wahl .card>*{min-width:0;flex-shrink:1}.wahl .card svg.a{max-width:100%;min-width:0}
 /* Tablets und kurze Handys: Bild oben, Fahrzeuge darunter, sonst passt es nicht nebeneinander */
 @container (max-aspect-ratio:11/5){.wahl{flex-direction:column}.wahl .card{height:50cqh}.wahl .row{gap:3cqh}.wahl .veh{width:38cqh}}
 /* Fahrt */
+.star0{position:absolute;bottom:52cqh;height:11cqh;translate:-50% 0;transition:all .4s;pointer-events:none}
+.star0.in{transform:translateY(-22cqh) scale(1.5);opacity:0}
+.block{position:absolute;bottom:3cqh;height:26cqh;width:26cqh;translate:-50% 0;z-index:3;padding:1cqh;animation:flick .9s ease-in-out infinite}
+.block.fly{bottom:18cqh}
+.block svg.a{max-width:100%}
+.block.off{animation:none;transition:all .6s;transform:translateY(40cqh) scale(.4);opacity:0;pointer-events:none}
+/* Spritzen, Suchen, Paare */
+.s-w.spray{touch-action:none}
+.fl{position:absolute;translate:-50% 0;transform-origin:50% 100%;transition:transform .1s}
+.fl>div{height:100%;animation:flick .8s ease-in-out infinite}
+.fl.out{opacity:.95}
+.jet{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.jet path{fill:none;stroke:#4db8ff;stroke-linecap:round;stroke-dasharray:14 8;animation:jet .25s linear infinite}
+@keyframes jet{to{stroke-dashoffset:-22}}
+.hs{width:min(38cqh,18cqw);height:44cqh;padding:3cqh 2cqh;align-items:flex-end}
+.mc svg.a{width:100%;height:20cqh}.mem.gross .mc svg.a{height:17cqh}
+.hs svg.a,.odd .pk svg.a,.shad svg.a{max-width:100%}
+.hs.no{opacity:.35}.hs.yes{background:#ffd23f;align-items:center}
+.mem{display:grid;gap:2.5cqh;justify-content:center}
+.mc{width:min(27cqh,16cqw);height:27cqh;padding:3cqh;background:#3a7bd5}
+.mem.gross .mc{width:min(24cqh,14cqw);height:24cqh}
+.mc>div{height:100%;width:100%;display:none;justify-content:center}.mc.on{background:#fff}.mc.on>div{display:flex}.mc.ok{background:#b5e6c3}
+.shad{height:36cqh;display:flex;justify-content:center;filter:brightness(0) opacity(.75)}
+.odd{display:grid;grid-template-columns:repeat(3,auto);gap:3cqh}
+.odd .pk{height:34cqh;width:min(34cqh,20cqw)}
+.conf{position:absolute;top:-6cqh;width:2.6cqh;height:2.6cqh;border-radius:.6cqh;animation:fall 3s linear infinite;pointer-events:none}
 #road{position:absolute;left:0;right:0;bottom:9cqh;height:34cqh;background:#6b7280;border-top:3px solid #2a2a3a;border-bottom:3px solid #2a2a3a;touch-action:none}
 #road::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.6cqh dashed #fff}
 #car{position:absolute;left:0;bottom:6cqh;height:30cqh}
@@ -94,14 +136,19 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .s-ld{width:96cqh}
 .tree{position:absolute;right:0;bottom:0;height:88cqh}
 .top{position:absolute;right:22cqh;height:17cqh;transition:all 1s ease-in-out}
+.top.ab{bottom:1cqh!important;right:80cqh}
 .lad{position:absolute;right:66cqh;bottom:1cqh;width:14cqh;display:flex;flex-direction:column-reverse}
 .lad div{height:11cqh;border-left:1.8cqh solid #9b5a1a;border-right:1.8cqh solid #9b5a1a;border-top:1.8cqh solid #c98432;animation:pop .3s}
 .s-ke{width:70cqh}
+.s-uf{width:100cqh}
+.graben{position:absolute;left:0;width:42%;bottom:0;height:46%;background:#7a5230;border:3px solid #2a2a3a;border-radius:0 8cqh 0 0}
+.pad.gr{background:#a5e07f}
+.dachl{height:42cqh;position:relative}.dachl>div{position:absolute;left:50%;top:14%;height:46%;translate:-50% 0}
 .cellar{position:absolute;left:50%;translate:-50% 0;bottom:0;width:62cqh;height:36cqh;background:#d7dbe0;border:3px solid #2a2a3a;overflow:hidden}
 .water{position:absolute;left:0;right:0;bottom:0;height:100%;background:#4db8ff;border-top:3px solid #2a2a3a;transition:height .5s}
 .armw{position:relative;height:40cqh}
 .wrap{position:absolute;top:20%;width:10%;height:60%;background:#fff;border:3px solid #2a2a3a;border-radius:2cqh;animation:pop .3s}
-.whl{position:relative;height:70cqh;aspect-ratio:1}
+.whl{position:relative;height:70cqh;width:70cqh}
 .scr{position:absolute;width:11%;height:11%;translate:-50% -50%;border-radius:50%;border:3px solid #2a2a3a;background:#3b3b4a}
 .scr.in{background:#ffd23f;animation:pop .3s}
 .s-kn{width:50cqh}
@@ -132,7 +179,7 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .grp .cl{width:100%;flex-wrap:wrap;justify-content:center;align-content:center}
 .grp .cl>div{width:33%;height:13.5cqh;padding:.7cqh;display:flex;justify-content:center}
 .pat{display:flex;gap:min(2cqh,1cqw);align-items:center}
-.pat>div{width:min(17cqh,calc(70cqw/var(--n)));height:22cqh;display:flex;align-items:center;justify-content:center}
+.pat>div{width:calc(70cqw/var(--n));max-width:17cqh;height:22cqh;display:flex;align-items:center;justify-content:center}
 .pat svg.a{height:auto;width:100%;max-height:100%}
 .pat .gap{border:3px dashed #2a2a3a;border-radius:3cqh;background:#ffffffa0}
 .pat .gap.in{border-style:solid;background:#ffd23f;animation:pop .4s}
@@ -193,9 +240,9 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .rods u{width:2.6cqh;height:2.6cqh;border-radius:50%;border:2px solid #2a2a3a;background:var(--f)}
 .v3:has(.tens2),.v3:has(.arr){gap:4cqh}.v3:has(.tens2) .eq{font-size:15cqh;gap:1.2cqh}
 .v3:has(.arr) .help,.v3:has(.tens2) .help{height:auto}
-.arr{--s:min(3.7cqh,calc(30cqh/var(--k) - .8cqh));display:grid;gap:.8cqh}
+.arr{--s:calc(30cqh/var(--k) - .8cqh);display:grid;gap:.8cqh}
 .arr div{display:flex;gap:.8cqh}.arr div:nth-child(even) i{background:#7fb8f5}
-.arr i{width:var(--s);height:var(--s);border-radius:50%;border:2px solid #2a2a3a;background:#ffd23f}
+.arr i{width:var(--s);height:var(--s);max-width:3.7cqh;max-height:3.7cqh;border-radius:50%;border:2px solid #2a2a3a;background:#ffd23f}
 .clocks .pk{width:min(46cqh,25cqw);height:52cqh;padding:3cqh}
 .bigclock{height:46cqh;position:relative}.bigclock .day{position:absolute;left:112%;top:0;height:16cqh}
 .pk.dig{width:auto;min-width:min(38cqh,19cqw);height:24cqh;padding:0 2cqh}.pk.dig b{font-size:min(13cqh,5.6cqw);color:#2a2a3a;font-variant-numeric:tabular-nums}
@@ -223,16 +270,18 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
 .crowd{display:flex;gap:2cqh;height:46cqh;align-items:flex-end}
 .crowd div{height:100%;animation:wave .7s ease-in-out infinite}
 .crowd div:nth-child(2){animation-delay:.15s;height:80%}.crowd div:nth-child(3){animation-delay:.3s}
-.stick{height:44cqh;flex:none;padding:6cqh;background:#fff;border:3px dashed #2a2a3a;border-radius:50%;aspect-ratio:1;display:flex;justify-content:center;animation:pop .6s}
+.stick{height:44cqh;width:44cqh;flex:none;padding:6cqh;background:#fff;border:3px dashed #2a2a3a;border-radius:50%;display:flex;justify-content:center;animation:pop .6s}
 .stick svg.a{max-width:100%}
+.crowd .mi{width:26cqh;display:flex;align-items:flex-end;justify-content:center}.crowd .mi svg.a{max-width:100%;max-height:100%}
 @container (max-aspect-ratio:11/5){.crowd{height:40cqh}}
-.wall{--t:min(18cqh,7.6cqw);display:grid;grid-template-columns:repeat(8,var(--t));gap:calc(var(--t)/7)}
+.wall{--t:min(14.4cqh,6.1cqw);display:grid;grid-template-columns:repeat(10,var(--t));gap:calc(var(--t)/7)}
 .wall span{height:var(--t);padding:calc(var(--t)/7);background:#fff;border:3px solid #2a2a3a;border-radius:calc(var(--t)/4);display:flex;justify-content:center}
 .wall span.e{background:#ffffff80;border-style:dashed}
 .wall span.e svg{opacity:0}
 .wall span.new{animation:pop .6s}
 </style>
 <div id="app">
+  <div id="bg"></div>
   <div id="play">
   <div id="bar">
     <button id="home" aria-label="Stickerheft"></button>
@@ -244,6 +293,79 @@ svg.a .arm{stroke:#f6c9a0;stroke-width:8}
   </div>
   <div id="ov" hidden></div>
 </div>
+<script>
+/* Alte Tablets (Browser vor Chrome 105, zum Beispiel ältere Fire-Tablets): übersetzt neue CSS-Regeln in alte. Neue Geräte
+   überspringen das ganz. ?alt in der Adresse erzwingt es zum Testen. */
+(function(){
+  if(!Object.fromEntries) Object.fromEntries=function(l){ var o={}; Array.from(l).forEach(function(e){ o[e[0]]=e[1]; }); return o; };
+  if(!Array.prototype.flatMap) Object.defineProperty(Array.prototype,'flatMap',{value:function(f){ return Array.prototype.concat.apply([],this.map(f)); }});
+  var kann=function(a,b){ try{ return b?CSS.supports(a,b):CSS.supports(a); }catch(e){ return false; } };
+  if(kann('width','1cqh')&&kann('translate','1px')&&kann('selector(:has(a))')&&!/[?&]alt\b/.test(location.search)) return;
+  var styles=[].slice.call(document.querySelectorAll('style')), roh=styles.map(function(s){ return s.textContent; }), app, play, W=0, H=0, has=[], mitte=[], gap=true, seiten=kann('aspect-ratio','1');
+  var num=function(s){ return parseFloat(s); };
+  /* min(12cqh,5cqw): das Kleinere steht fest, sobald die Größe des Spielfelds bekannt ist */
+  var px=function(a){ return num(a)*(/cqh\s*$/.test(a)?H:W); };
+  function um(t){
+    if(!/cq[hw]|translate:|inset:|gradient|gap:|#[0-9a-f]{8}\b/i.test(t)) return t;
+    return t.replace(/min\(\s*(-?[\d.e-]+cq[hw])\s*,\s*(-?[\d.e-]+cq[hw])\s*\)/g,function(_,a,b){ return px(a)<=px(b)?a:b; })
+      .replace(/(-?[\d.]+(?:e-?\d+)?)cq([hw])/g,'calc(var(--q$2)*$1)')
+      .replace(/#([0-9a-f]{6})([0-9a-f]{2})\b/gi,function(_,c,a){ var n=parseInt(c,16); return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+(parseInt(a,16)/255).toFixed(2)+')'; })
+      .replace(/#0000\b/g,'rgba(0,0,0,0)')
+      .replace(/(^|[;{"\s])inset:0/g,'$1left:0;right:0;top:0;bottom:0')
+      .replace(/(^|[;{"\s])gap:([^;}"]+)/g,'$1grid-gap:$2')
+      .replace(/(^|[;{"\s])translate:[^;}"]+;?/g,'$1')
+      .replace(/((?:rgba\([^)]*\)|#[0-9a-f]{3,6}|var\(--f\)))\s+(\d+(?:\.\d+)?%?|calc\((?:[^()]|\([^()]*\))*\))\s+(\d+(?:\.\d+)?%|calc\((?:[^()]|\([^()]*\))*\))/gi,'$1 $2,$1 $3');
+  }
+  function blatt(t){
+    /* welche Elemente mit translate sitzen, merken wir uns und schieben sie später */
+    t.replace(/([^{}]+)\{[^{}]*?[;{\s]?translate:\s*(-?\d+)%\s+(-?\d+)%?/g,function(_,s,x,y){ mitte.push([s.replace(/\/\*[^]*?\*\//g,'').trim(),+x,+y]); });
+    t=t.replace(/@container \(max-aspect-ratio:(\d+)\/(\d+)\)\{((?:[^{}]*\{[^{}]*\})*)\}/g,function(_,a,b,i){ return W/H<=a/b?i:''; });
+    t=t.replace(/((?:[.#][\w-]+)+):has\(((?:[^()]|\([^()]*\))*)\)/g,function(_,s,x){
+      var k=-1; has.forEach(function(h,i){ if(h[0]===s&&h[1]===x) k=i; }); if(k<0) k=has.push([s,x])-1; return s+'.has'+k; });
+    return um(t);
+  }
+  function neu(){
+    app=document.getElementById('app'); play=document.getElementById('play');
+    W=app.clientWidth/100; H=app.clientHeight/100; if(!W||!H) return;
+    app.style.setProperty('--qw',W+'px'); app.style.setProperty('--qh',H+'px');
+    var h=Math.min(H*100,W*56.25); play.style.height=h+'px';
+    /* Leiste links: 17 + 3 Teile hoch, der Rest gehört dem Spielfeld. Das Maß ist wie bei Containern das ganze Feld */
+    H=h/100; W=play.clientWidth/100;
+    play.style.setProperty('--qw',W+'px'); play.style.setProperty('--qh',H+'px');
+    has=[]; mitte=[]; roh.forEach(function(t,i){ styles[i].textContent=blatt(t); });
+    var p=document.createElement('div'); p.style.cssText='position:absolute;display:flex;visibility:hidden;gap:9px'; p.innerHTML='<i style="width:1px"></i><i style="width:1px"></i>'; document.body.appendChild(p); gap=p.offsetWidth>9; p.remove();
+    if(fertig) richte();
+  }
+  /* Nach jeder Änderung: Abstände, Mitte und Seitenverhältnis nachtragen */
+  var fertig=false, wartet=0;
+  function richte(){
+    has.forEach(function(h,k){ [].forEach.call(document.querySelectorAll(h[0]),function(e){ var an=!!e.querySelector(h[1]); if(an!==e.classList.contains('has'+k)) e.classList.toggle('has'+k,an); }); });
+    if(!gap) [].forEach.call(app.querySelectorAll('div,button,span'),function(e){
+      if(!e.children.length||e.closest('svg')) return;
+      var c=getComputedStyle(e); if(c.display.indexOf('flex')<0) return;
+      var g=num(c.gridColumnGap||c.columnGap)||0; if(!g&&!e._g) return; e._g=1;
+      var col=c.flexDirection.indexOf('column')===0, wrap=c.flexWrap==='wrap', n=0;
+      [].forEach.call(e.children,function(k){
+        var s=getComputedStyle(k); if(s.position==='absolute'||s.display==='none'||k.tagName==='STYLE') return;
+        if(wrap){ k.style.marginRight=g+'px'; k.style.marginBottom=g+'px'; }
+        else k.style[col?'marginTop':'marginLeft']=n?g+'px':'';
+        n++; });
+    });
+    if(!seiten) [].forEach.call(app.querySelectorAll('.scn'),function(e){ var h=e.offsetHeight+'px'; if(e.style.width!==h) e.style.width=h; });
+    mitte.forEach(function(m){ [].forEach.call(document.querySelectorAll(m[0]),function(e){
+      if(m[1]) e.style.marginLeft=e.offsetWidth*m[1]/100+'px';
+      if(m[2]) e.style.marginBottom=-e.offsetHeight*m[2]/100+'px';
+    }); });
+  }
+  ['innerHTML','outerHTML'].forEach(function(n){ var d=Object.getOwnPropertyDescriptor(Element.prototype,n);
+    Object.defineProperty(Element.prototype,n,{configurable:true,get:d.get,set:function(v){ d.set.call(this,um(String(v))); }}); });
+  var ein=Element.prototype.insertAdjacentHTML; Element.prototype.insertAdjacentHTML=function(w,h){ ein.call(this,w,um(h)); };
+  neu(); fertig=true;
+  new MutationObserver(richte).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',neu); addEventListener('load',neu);
+  window.KL_ALT=true;
+})();
+</script>
 <script>
 const $=s=>document.querySelector(s), stage=$('#stage');
 const NUM=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn','zwanzig'];
@@ -349,13 +471,47 @@ const ART={
  apple:()=>S('64 70',`<path d="M32 20Q14 8 6 28q-4 24 16 38 10 2 10-1 0 3 10 1 20-14 16-38-8-20-26-8z" fill="#e5352b"/><path d="M32 20q0-10 4-16" fill="none"/><path d="M36 12q6-10 18-8-4 12-18 8z" fill="#4fae3c"/>`),
  monkey:()=>S('84 70',`<circle cx="12" cy="34" r="10" fill="#d9a066"/><circle cx="72" cy="34" r="10" fill="#d9a066"/><circle cx="42" cy="36" r="29" fill="#8a5a2b"/><path d="M42 24q-20-14-20 8 0 8 4 10-4 18 16 18t16-18q4-2 4-10 0-22-20-8z" fill="#f3d3a4"/>${eyes(33,51,32,3)}<path d="M32 48q10 8 20 0" fill="none"/>`),
  ball:()=>S('60 60',`<circle cx="30" cy="30" r="25" fill="#fff"/><path d="M30 5q-22 25 0 50 22-25 0-50z" fill="#e5352b"/><path d="M5 30h50" fill="none"/>`),
+ /* Bilder für die Einsätze ab Nummer 22 */
+ villa:()=>S('140 110',`<rect x="14" y="40" width="112" height="68" fill="#ffe9b8"/><path d="M4 42L70 6l66 36z" fill="#c4261d"/>${[[24,48],[59,48],[94,48],[24,80],[94,80]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="20" fill="#bfe6ff"/>`).join('')}<rect x="59" y="78" width="22" height="30" fill="#9b5a1a"/>`),
+ tower:()=>S('100 120',`<rect x="10" y="6" width="80" height="112" fill="#c9b8e8"/>${[14,48,82].map(y=>[18,41,64].map(x=>`<rect x="${x}" y="${y}" width="18" height="24" fill="#bfe6ff"/>`).join('')).join('')}`),
+ barn:()=>S('130 110',`<path d="M10 108V48L34 18h62l24 30v60z" fill="#b5452f"/><path d="M4 50L32 12h66l28 38" fill="none" style="stroke:#5f6b78;stroke-width:8"/><rect x="42" y="60" width="46" height="48" fill="#7a2f20"/><path d="M42 60l46 48M88 60l-46 48" fill="none" style="stroke:#fff"/><rect x="54" y="28" width="22" height="18" fill="#ffd23f"/>`),
+ smoke:()=>S('70 70',`<path d="M18 62c-14-2-14-20-2-22-6-14 10-22 18-14 4-14 26-12 24 4 12 2 12 18 0 20 2 12-14 16-20 8-4 8-16 10-20 4z" fill="#9aa3b0"/>`),
+ bush:()=>S('100 70',`<path d="M12 66C-4 56 4 36 18 38 14 18 38 10 48 22 58 6 84 14 80 34c18-2 22 24 8 32z" fill="#4fae3c"/><path d="M30 46q6-6 12 0M58 40q6-6 12 0" fill="none"/>`),
+ tent:()=>S('110 80',`<path d="M55 6L104 76H6z" fill="#f58a1f"/><path d="M55 26L76 76H34z" fill="#7a3f0c"/>`),
+ chest:()=>S('90 70',`<rect x="6" y="28" width="78" height="38" rx="4" fill="#c98432"/><path d="M6 30Q6 6 26 6h38q20 0 20 24z" fill="#9b5a1a"/><rect x="38" y="24" width="14" height="16" rx="2" fill="#ffd23f"/>`),
+ fire:()=>S('90 90',`<path d="M12 74l66 12M78 74L12 86" fill="none" style="stroke-width:13"/><path class="ns" d="M12 74l66 12M78 74L12 86" fill="none" style="stroke:#9b5a1a;stroke-width:7"/><path d="M45 6c6 18 30 26 28 46-2 14-13 22-28 22S19 66 17 52c-1-14 10-18 13-30 5 7 10 7 10 0 0-8 2-10 5-16z" fill="#ff7a1a"/><path class="ns" d="M45 38c5 9 14 12 12 21-1 7-6 11-12 11s-11-4-12-11c-1-9 7-12 12-21z" fill="#ffd23f"/>`),
+ oven:()=>S('90 90',`<rect x="6" y="6" width="78" height="80" rx="6" fill="#eef1f4"/>${[18,36,54,72].map(x=>`<circle cx="${x}" cy="17" r="4" fill="#e5352b"/>`).join('')}<rect x="16" y="32" width="58" height="42" rx="4" fill="#3b3b4a"/>`),
+ cake:()=>S('90 66',`<path d="M10 34h70v24q0 5-5 5H15q-5 0-5-5z" fill="#b9783f"/><path d="M8 34q0-12 12-12h50q12 0 12 12-6 12-12 0-6 12-12 0-6 12-13 0-6 12-12 0-6 12-13 0-6 12-12 0z" fill="#ff9fb5"/><circle cx="45" cy="14" r="8" fill="#e5352b"/>`),
+ window:()=>S('70 80',`<rect x="5" y="5" width="60" height="70" fill="#6b7280"/><path d="M35 5v70M5 40h60" fill="none" style="stroke:#fff;stroke-width:6"/><rect x="5" y="5" width="60" height="70" fill="none"/>`),
+ windowopen:()=>S('70 80',`<rect x="5" y="5" width="60" height="70" fill="#bfe6ff"/><circle class="ns" cx="46" cy="24" r="9" fill="#ffd84a"/><path d="M5 5L18 14v58L5 75zM65 5L52 14v58l13 3z" fill="#fff"/>`),
+ horse:()=>S('110 100',`<path d="M12 46q-12 10-6 30" fill="none" style="stroke:#5a3512;stroke-width:8"/><path d="M24 64v32M36 66v30M64 66v30M76 62v34" fill="none" style="stroke-width:10"/><path class="ns" d="M24 64v30M36 66v28M64 66v28M76 62v32" fill="none" style="stroke:#c98432;stroke-width:5"/><ellipse cx="48" cy="54" rx="36" ry="17" fill="#c98432"/><path d="M66 52L74 20q4-10 14-8l16 16q2 10-8 10l-8-2-2 22z" fill="#c98432"/><path d="M64 48L72 18q2-8 8-10" fill="none" style="stroke:#5a3512;stroke-width:8"/><circle class="ns" cx="88" cy="23" r="2.6" fill="#2a2a3a"/>`),
+ roof:()=>S('140 90',`<rect x="20" y="58" width="100" height="30" fill="#ffe9b8"/><path d="M4 62L34 8h72l30 54z" fill="#c4261d"/><path d="M26 24h88M16 42h108" fill="none" style="stroke-width:1.5"/>`),
+ bike:()=>S('120 80',`<circle cx="28" cy="54" r="21" fill="none" style="stroke-width:5"/><circle cx="92" cy="54" r="21" fill="none" style="stroke-width:5"/><path d="M28 54l18-30h34L62 54zM46 24l16 30M92 54L78 14h12M40 18h14" fill="none" style="stroke:#e5352b;stroke-width:6"/>`),
+ thermo:(v=0)=>S('40 110',`<rect x="12" y="4" width="16" height="78" rx="8" fill="#fff"/><circle cx="20" cy="90" r="15" fill="#e5352b"/><rect class="ns" x="16" y="${76-v*66}" width="8" height="${10+v*66}" fill="#e5352b"/><path d="M28 24h6M28 38h6M28 52h6M28 66h6" fill="none" style="stroke-width:2"/>`),
+ bee:()=>S('80 64',`<ellipse cx="34" cy="18" rx="12" ry="15" fill="#dff3ff" transform="rotate(-20 34 18)"/><ellipse cx="50" cy="18" rx="12" ry="15" fill="#dff3ff" transform="rotate(20 50 18)"/><path d="M12 40L2 42l10 5z" fill="#2a2a3a"/><ellipse cx="42" cy="42" rx="30" ry="17" fill="#ffd23f"/><path d="M28 27v30M42 25v34" fill="none" style="stroke-width:8"/><circle class="ns" cx="61" cy="38" r="3" fill="#2a2a3a"/><path d="M58 46q4 4 8 0" fill="none" style="stroke-width:2"/>`),
+ cast:(c='#fff')=>S('120 110',`<path d="M8 8h40v50h40q22 0 22 22v14q0 8-8 8H18q-10 0-10-10z" fill="${c}"/><path d="M8 26h40M16 58l26-10M22 82l26-14M58 100V60M84 100V60" fill="none" style="stroke-width:1.5"/><path d="M96 66q16-2 18 14l-4 14" fill="#f6c9a0"/>`),
+ cup:()=>S('80 80',`<path d="M56 36q20-2 18 14T54 64" fill="none" style="stroke-width:6"/><path d="M10 30h48v30q0 16-24 16T10 60z" fill="#4fae3c"/><path d="M24 20q-6-6 0-14M40 20q-6-6 0-14" fill="none" style="stroke:#9aa3b0"/>`),
+ baby:()=>S('90 60',`<ellipse cx="54" cy="36" rx="33" ry="20" fill="#9fdcff"/><path d="M40 20l28 34M56 17l22 28" fill="none" style="stroke:#fff"/><circle cx="22" cy="32" r="18" fill="#f6c9a0"/><path d="M14 30q3 3 6 0M24 30q3 3 6 0M18 40q4 3 8 0" fill="none" style="stroke-width:2"/><path d="M20 14q6-8 8 1" fill="none"/>`),
+ crib:()=>S('110 70',`<path d="M8 8v58M102 8v58" fill="none" style="stroke:#9b5a1a;stroke-width:8"/><rect x="8" y="42" width="94" height="14" fill="#fff"/><path d="M22 26v30M38 26v30M54 26v30M70 26v30M86 26v30M8 26h94M8 57h94" fill="none" style="stroke:#c98432;stroke-width:4"/>`),
+ snowmount:()=>S('200 100',`<path d="M0 100L60 20l40 50 40-60 60 90z" fill="#eef6ff"/><path d="M60 20l-14 44M140 10l16 50M100 70l-10 22" fill="none" style="stroke:#b8c8dc"/>`),
+ island:()=>S('140 100',`<path d="M4 96Q20 60 70 60t66 36z" fill="#f3d98a"/><path d="M96 66Q108 40 98 18" fill="none" style="stroke:#9b5a1a;stroke-width:8"/><path d="M98 18Q74 4 62 24q20-8 36-6Q112-2 134 16q-20-4-36 2 18 4 20 22Q108 24 98 18 82 24 80 42 80 24 98 18z" fill="#4fae3c"/>`),
+ hospital:()=>S('130 110',`<rect x="8" y="24" width="114" height="84" fill="#fff"/><rect x="44" y="4" width="42" height="34" rx="4" fill="#fff"/><path class="ns" d="M61 9h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#e5352b"/>${[[18,46],[92,46],[18,76],[92,76]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="18" fill="#bfe6ff"/>`).join('')}<rect x="50" y="62" width="30" height="46" fill="#9fdcff"/><path d="M65 62v46" fill="none"/>`),
+ medkit:()=>S('80 66',`<path d="M28 16V6h24v10" fill="none" style="stroke-width:6"/><rect x="5" y="16" width="70" height="46" rx="7" fill="#e5352b"/><path class="ns" d="M35 23h10v11h11v10H45v11H35V44H24V34h11z" fill="#fff"/>`),
+ thief:(c='#3b3b4a')=>S('64 100',`<path d="M16 96V62q0-14 14-14t14 14v34z" fill="#fff"/><path d="M16 66h28M16 76h28M16 86h28" fill="none" style="stroke-width:5"/><circle cx="30" cy="30" r="16" fill="#f6c9a0"/><path d="M14 24h32v11q-8 4-16 0-8 4-16 0z" fill="#2a2a3a"/><circle class="ns" cx="23" cy="29" r="3.4" fill="#fff"/><circle class="ns" cx="37" cy="29" r="3.4" fill="#fff"/><path d="M12 20Q14 2 30 2t18 18z" fill="${c}"/>`),
+ ring:()=>S('60 70',`<circle cx="30" cy="46" r="18" fill="none" style="stroke-width:11"/><circle class="ns" cx="30" cy="46" r="18" fill="none" style="stroke:#ffd23f;stroke-width:6"/><path d="M18 14l6-9h12l6 9-12 14z" fill="#7fd6ff"/>`),
+ cage:()=>S('140 110',`<rect x="6" y="14" width="128" height="92" rx="6" fill="#ffffff90"/><path d="M26 14v92M48 14v92M70 14v92M92 14v92M114 14v92" fill="none" style="stroke:#8a96a3;stroke-width:4"/><rect x="2" y="6" width="136" height="12" rx="4" fill="#4fae3c"/>`),
+ speaker:()=>S('70 100',`<rect x="6" y="4" width="58" height="92" rx="7" fill="#3b3b4a"/><circle cx="35" cy="27" r="12" fill="#8a96a3"/><circle cx="35" cy="66" r="21" fill="#8a96a3"/><circle cx="35" cy="66" r="8" fill="#2a2a3a"/>`),
+ note:()=>S('50 60',`<path d="M20 46V10l22-5v34" fill="none" style="stroke-width:5"/><ellipse cx="13" cy="47" rx="9" ry="7" fill="#e5352b"/><ellipse cx="35" cy="41" rx="9" ry="7" fill="#e5352b"/>`),
+ crash:()=>S('60 60',`<path d="M30 2l7 15 16-7-6 16 11 8-13 5 4 16-14-8-9 11-4-15-17 1 10-13L4 18l17-1z" fill="#ffd23f"/>`),
+ cloud:()=>S('110 60',`<path d="M22 54C2 54 2 30 20 30 20 10 46 6 54 20 66 8 88 16 86 32c20 0 18 22 2 22z" fill="#fff"/>`),
  light:()=>S('44 92',`<path d="M22 72v18" fill="none" style="stroke-width:7"/><rect x="6" y="4" width="32" height="70" rx="8" fill="#3b3b4a"/><circle cx="22" cy="17" r="8" fill="#e5352b"/><circle cx="22" cy="39" r="8" fill="#ffd23f"/><circle cx="22" cy="61" r="8" fill="#4fae3c"/>`)
 };
 $('#home').innerHTML=ART.book(); $('#ear').innerHTML=ART.ear();
 
 /* ---------- Spielstand und Einstellungen (nur auf diesem Gerät) ---------- */
 const STICKERS=['fw','star','rtw','dog','pol','heart','heli','cat','tree','drop','duck','boat','teddy','sheep','kite','house',
-  'plaster','ladder','flame','balloon','sun','flower','hound','cone','helmet','medal','rainbow','key','phone','car','coolpack','bin'];
+  'plaster','ladder','flame','balloon','sun','flower','hound','cone','helmet','medal','rainbow','key','phone','car','coolpack','bin',
+  'villa','horse','bee','baby','barn','cake','tent','bike','island','medkit','ring','monkey','cow','hospital','rabbit','fish','snail','chest'];
 let state={stickers:0};
 try{const s=JSON.parse(localStorage.getItem('kl-probe')||'null'); if(s&&typeof s.stickers==='number') state.stickers=s.stickers;}catch(e){}
 const save=()=>{try{localStorage.setItem('kl-probe',JSON.stringify({stickers:state.stickers}))}catch(e){}};
@@ -452,7 +608,7 @@ addEventListener('pointerdown',()=>{audio(); rearm()},true);
 
 /* Jeder Bildschirmwechsel bekommt eine Nummer; verspätete Schritte eines alten Bildschirms verfallen */
 let runId=0;
-function show(html){ runId++; lastLine=''; lastParts=[]; hintSel=null; stage.innerHTML='<div id="cap"></div>'+html+'<div id="dog">'+ART.dog()+'</div>'; }
+function show(html){ runId++; $('#app').classList.remove('busy'); lastLine=''; lastParts=[]; hintSel=null; stage.innerHTML='<div id="cap"></div>'+html+'<div id="dog">'+ART.dog()+'</div>'; }
 function later(fn,ms){ const id=runId; setTimeout(()=>{ if(id===runId) fn() },ms); }
 /* Erst zu Ende sprechen, dann weiter */
 function then(parts,fn,ms=500){ const id=runId; say(parts).then(()=>{ if(id===runId) later(fn,ms) }); }
@@ -472,6 +628,7 @@ const T={
   sleep1:R('sleep','Die Sonne geht unter. Die Fahrzeuge schlafen jetzt.'), sleep2:R('sleep','Bis morgen!')
 };
 const PRAISE=['Super gemacht! Alle sagen danke.','Toll! Du hast geholfen.','Prima! Einsatz geschafft.','Klasse! Hier ist dein Sticker.','Bravo! Das war stark.','Juhu! Alle freuen sich.'].map(t=>R('praise',t,'hund'));
+const FREU=['Wau! Das war spitze.','Juhu, wir sind ein tolles Team!','Hurra! Du bist ein echter Helfer.','Wahnsinn, wie schnell du warst!','Wuff, wuff! Das hast du super gemacht.','Ich bin stolz auf dich!'].map(t=>R('praise',t,'hund'));
 const box=(h,svg,st='')=>`<div style="height:${h};${st}">${svg}</div>`;
 const at=(l,b,h,svg,st='')=>`<div class="abs" style="left:${l}%;bottom:${b}%;height:${h}cqh;${st}">${svg}</div>`;
 
@@ -550,7 +707,7 @@ const ladderTask=(topArt,intro,end)=>stepsTask({
   btn:ART.ladder, intro, hint:'Tipp auf die Leiter.', end,
   scene:n=>`<div class="scene s-ld"><div class="tree">${ART.tree()}</div><div class="lad" id="lad"></div><div class="top" id="top" style="bottom:${n*11+4}cqh">${topArt()}</div></div>`,
   step:()=>$('#lad').insertAdjacentHTML('beforeend','<div></div>'),
-  done:()=>{ const t=$('#top'); t.style.bottom='1cqh'; t.style.right='80cqh'; }
+  done:()=>{ $('#top').classList.add('ab'); }
 });
 /* Formen zuordnen */
 function shapeTask(left,tile,cls,q,right,onRight){
@@ -593,6 +750,97 @@ function dial(intro=[D112.a,D112.b],next2){
       if(i<seq.length){ say(NUMS[d]); next(); } else if(next2){ hintSel=null; rearm(); then([NUMS[d],D112.end],next2); } else finish(D112.end); }
     else { nope(); say([`Das ist die ${DIG[d]}.`,`Wir suchen die ${DIG[seq[i]]}.`]); }
   });
+}
+
+/* ---------- Orte und Wetter: reine Kulisse ---------- */
+const ORTE={
+  wiese:()=>[[ART.tree,6,30],[ART.tree,94,24],[ART.bush,70,9]],
+  stadt:()=>[[ART.tower,8,34],[ART.home,24,20],[ART.tower,40,26],[ART.home,62,18],[ART.tower,82,36],[ART.home,97,20]],
+  wald:()=>[4,15,27,40,54,67,80,93].map((x,i)=>[ART.tree,x,[34,26,38,28,36,27,35,30][i]]),
+  berge:()=>[[ART.mount,20,30],[ART.mount,66,38],[ART.tree,94,18]],
+  hof:()=>[[ART.barn,18,30],[ART.tree,42,24],[ART.sheep,62,8],[ART.cow,76,9],[ART.tree,94,28]],
+  strand:()=>[[ART.boat,24,16],[ART.boat,70,11],[ART.island,92,20]],
+  schnee:()=>[[ART.snowmount,24,32],[ART.snowmount,72,38],[ART.home,48,14]],
+  abend:()=>[[ART.home,10,22],[ART.tree,30,30],[ART.home,68,20],[ART.tree,90,32]],
+  regen:()=>[[ART.home,14,22],[ART.tree,36,30],[ART.home,74,24],[ART.bush,92,10]]
+};
+let ort='';
+function kulisse(o){
+  ort=o||pick(Object.keys(ORTE).filter(x=>x!==ort)); const app=$('#app');
+  Object.keys(ORTE).forEach(x=>app.classList.toggle('o-'+x,x===ort));
+  const wolken=ort==='schnee'?0:ort==='regen'?4:rnd(1,3), fall=ort==='regen'?14:ort==='schnee'?18:0;
+  $('#bg').innerHTML=Array.from({length:wolken},(_,i)=>`<div class="cl0" style="left:${10+i*24+rnd(-5,5)}%;top:${rnd(3,14)}%;height:${rnd(9,15)}cqh;opacity:.85">${ART.cloud()}</div>`).join('')
+    +(ort==='strand'?'<div class="strip" style="top:52%;height:9%;background:#4db8ff"></div>':'')
+    +ORTE[ort]().map(([a,x,h])=>`<div class="abs" style="left:${x}%;bottom:41%;height:${h}cqh">${a()}</div>`).join('')
+    +Array.from({length:fall},(_,i)=>`<div class="fall" style="left:${i*(104/fall)+rnd(0,4)}%;animation-duration:${ort==='regen'?1.2+Math.random():6+Math.random()*5}s;animation-delay:-${Math.random()*9}s;${ort==='regen'?'width:.7cqh;height:5cqh;background:#5f9fd0;border-radius:1cqh':'width:2cqh;height:2cqh;background:#fff;border-radius:50%'}"></div>`).join('');
+}
+
+/* ---------- Weitere Spielarten ---------- */
+const SP={ spray:Hn('Spritz mit dem Finger auf die Flammen.'), no:R('wrong','Hier nicht. Such weiter!'), hs:Hn('Tipp auf ein Versteck.'),
+  pair:R('task','Finde immer zwei gleiche Bilder!'), pairH:Hn('Tipp auf eine Karte.'), pairNo:R('wrong','Die sind nicht gleich.'),
+  shad:R('task','Welches Bild passt zum Schatten?'), odd:R('task','Eins ist anders. Findest du es?'), oddNo:R('wrong','Das ist wie die anderen. Schau noch mal!'),
+  block:R('task','Da ist etwas im Weg! Tipp drauf.','hund') };
+/* Löschen: mit dem Finger Wasser auf die Flammen spritzen */
+function sprayTask(c){
+  R('task',c.line); R('end',c.end);
+  return ()=>{
+    const all=shuffle(c.slots).slice(0,rnd(3,c.slots.length)), n=all.length; let k=0, down=false, at0=null; const id=0;
+    show(`<div class="scene s-w spray" id="sz">${c.bg}${all.map(([x,y,h])=>`<div class="fl" style="left:${x}%;bottom:${y}%;height:${h||20}cqh"><div>${ART.flame()}</div></div>`).join('')}
+      <div class="abs" style="left:19%;bottom:0;height:22cqh;z-index:2">${ART.fw()}</div><svg class="jet"><path/></svg></div>`);
+    const sz=$('#sz'), jet=sz.querySelector('.jet path'), fl=[...sz.querySelectorAll('.fl')], run=runId; fl.forEach(f=>f.hp=1);
+    say(c.line); arm('.fl:not(.out)',SP.spray);
+    const hit=(f,d)=>{ if(f.hp<=0) return; f.hp-=d;
+      if(f.hp>0) return void(f.style.transform=`scale(${.35+f.hp*.65})`);
+      f.classList.add('out'); f.style.transform=''; f.innerHTML=ART.drop(); k++; pling(k); if(k<n) say(NUMS[k]); else { stop(); finish([NUMS[k],c.end]); } };
+    const splash=d=>{ if(!at0) return; const W=sz.clientWidth, H=sz.clientHeight;
+      fl.forEach(f=>{ const fx=parseFloat(f.style.left)/100*W, fy=H-parseFloat(f.style.bottom)/100*H-f.offsetHeight/2; if(Math.hypot(fx-at0.x,fy-at0.y)<H*.15) hit(f,d); }); };
+    const draw=()=>{ if(!at0) return jet.removeAttribute('d'); const W=sz.clientWidth, H=sz.clientHeight, x0=W*.27, y0=H*.8;
+      jet.setAttribute('d',`M${x0} ${y0}Q${(x0+at0.x)/2} ${Math.min(y0,at0.y)-H*.12} ${at0.x} ${at0.y}`); jet.style.strokeWidth=H*.035; };
+    let tick=null; const stop=()=>{ down=false; at0=null; clearInterval(tick); tick=null; draw(); };
+    sz.onpointerdown=e=>{ if(k>=n) return; down=true; try{sz.setPointerCapture(e.pointerId)}catch(_){ } at0=gp(e,sz); draw(); splash(.35);
+      clearInterval(tick); tick=setInterval(()=>{ if(run!==runId) return clearInterval(tick); splash(.09); },60); };
+    sz.onpointermove=e=>{ if(down){ at0=gp(e,sz); draw(); } };
+    sz.onpointerup=sz.onpointercancel=stop;
+    fl.forEach(f=>f.onclick=()=>hit(f,1));
+  };
+}
+/* Suchen: Hinter einem der Verstecke steckt etwas */
+const HIDE=[ART.bush,ART.bin,ART.tent,ART.chest,ART.home,ART.tree,ART.barn];
+function searchTask(q,art,end){
+  R('task',q); R('end',end);
+  return ()=>{ const w=rnd(0,3); let done=false;
+    show(`<div class="row">${shuffle(HIDE).slice(0,4).map((h,i)=>`<button class="btn hs" data-k="${i}">${h()}</button>`).join('')}</div>`);
+    say(q); arm(`.hs[data-k="${w}"]`,SP.hs);
+    stage.querySelectorAll('.hs').forEach(b=>b.onclick=()=>{ if(done||b.classList.contains('no')) return;
+      if(+b.dataset.k===w){ done=true; b.classList.add('yes'); b.innerHTML=art(); fanfare(); finish(end); }
+      else { b.classList.add('no'); tone(300,0,.2,'sine',.1); say(SP.no); rearm(); } });
+  };
+}
+/* Bilder, die sich gut unterscheiden lassen, auch als Schatten */
+const VAR=['fw','heli','tree','cat','hound','duck','sheep','teddy','kite','boat','bin','flower','star','heart','key','cone','horse','bee','cake','tent','bike','ladder','phone','rabbit','fish','snail','shoe','jug','monkey','barn','ring','cup'];
+/* Paare finden */
+function pairs(end){
+  const lv=Math.max(set.ma,set.le), n=lv>1?skill.ma>1?6:4:3, big=n>3, cards=shuffle(shuffle(VAR).slice(0,n).flatMap(a=>[a,a])); let first=null, lock=false, k=0;
+  show(`<div class="mem ${big?'gross':''}" style="grid-template-columns:repeat(${n===3?3:4},auto)">${cards.map((a,i)=>`<button class="btn mc" data-i="${i}" data-a="${a}" aria-label="Karte"><div>${ART[a]()}</div></button>`).join('')}</div>`);
+  const hint=()=>first?arm(`.mc[data-a="${first.dataset.a}"]:not(.on)`,SP.pair,SLOW1*2):arm('.mc:not(.on)',SP.pairH,SLOW1); say(SP.pair); hint();
+  stage.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+    if(lock||b.classList.contains('on')) return; b.classList.add('on');
+    if(!first){ first=b; tone(600,0,.12,'triangle',.15); return hint(); }
+    const a=first; first=null;
+    if(a.dataset.a===b.dataset.a){ a.classList.add('ok'); b.classList.add('ok'); k++; pling(k); if(k<n){ say(NUMS[k]); hint(); } else finish([NUMS[k],end]); }
+    else { lock=true; say(SP.pairNo); later(()=>{ a.classList.remove('on'); b.classList.remove('on'); lock=false; hint(); },1300); }
+  });
+}
+const SLOW1=8000;
+function shadow(end){
+  const o=shuffle(VAR).slice(0,3), w=o[0];
+  tPick({v:true, left:`<div class="shad">${ART[w]()}</div>`, want:w, ms:SLOW1, line:SP.shad, wrong:()=>[C2.look,SP.shad], right:end, opts:shuffle(o).map(k=>({k,html:ART[k]()})), onRight:()=>$('.shad').style.filter='none'});
+}
+/* Eins ist anders: andere Farbe oder anderes Ding */
+const TINT=['car','balloon','bin','hound','person','blanket','thief','foot'];
+function odd(end){
+  const col=Math.random()<.5, a=col?pick(TINT):'', c=shuffle(Object.values(COL)), v=shuffle(VAR), w=rnd(0,5), x=()=>col?ART[a](c[0]):ART[v[0]](), y=()=>col?ART[a](c[1]):ART[v[1]]();
+  tPick({box:'odd', want:String(w), ms:SLOW1, line:SP.odd, wrong:()=>SP.oddNo, right:end, opts:Array.from({length:6},(_,i)=>({k:String(i),html:i===w?y():x()}))});
 }
 
 /* ---------- Die Einsätze, Stufe 1 ---------- */
@@ -1191,10 +1439,169 @@ const ENDE=['Alle Flammen sind aus!','Zisch! Die Tonne ist gelöscht.','Die Katz
  'Gelandet! Der Wanderer fliegt mit nach Hause.','Da ist der Teddy ja!','Wuff! Der Hund ist wieder da.','Alle Enten sind drüben!','Klick! Das Schloss ist offen.','Das Rad ist fest!','Alle Schafe sind zurück auf der Wiese!'];
 STUFE4.forEach((m4,i)=>Object.assign(MISSIONS[i],{m4:m4||MISSIONS[i].m3,l4:sentTask(i,ENDE[i])}));
 
+/* ---------- Noch mehr Einsätze: jeder bringt seine Aufgaben für alle vier Stufen gleich mit ---------- */
+const WASSER=W+'Wasser.', LOESCH='Wer kann löschen?', FLIEG='Wer kann fliegen?', LEIT=W+'eine Leiter.', LEITQ='Wer hat eine Leiter?', HELF=W+'starke Helfer.';
+const per=()=>ART.person(pick(Object.values(COL)));
+const NEU=[
+ /* Feuerwehr */
+ {right:'fw', call:'Oh nein, das Haus brennt!', need:WASSER, ask:LOESCH, end:'Das Haus ist gelöscht!', pic:()=>box('90%',ART.villa())+box('55%',ART.flame()), goal:ART.villa,
+  task:sprayTask({line:'Spritz Wasser auf die Flammen!',end:'Das Haus ist gelöscht!',bg:at(62,0,74,ART.villa()),slots:[[44,33],[62,33],[80,33],[44,8],[80,8],[62,68]]}),
+  m2:howMany('Wie viele Fenster brennen?',ART.flame,'Das Haus ist gelöscht!'), l2:[true,'Haus'], l3:['read','Haus'],
+  m3:mi(ART.flame,'So viele Fenster brennen:','So viele sind schon gelöscht:','Wie viele Fenster brennen noch?','Das Haus ist gelöscht!'),
+  text:['Aus dem {} kommt Rauch.',{Haus:ART.home,Topf:ART.pot,Auto:()=>ART.car(COL.rot)},x=>sc([ART.smoke(),50,52,46],[x(),50,2,54])]},
+ {right:'fw', ort:'stadt', call:'Im Hochhaus ist Rauch! Die Leute stehen am Fenster.', need:LEIT, ask:LEITQ, end:'Alle sind sicher unten!', pic:()=>box('100%',ART.tower())+box('40%',ART.smoke(),'align-self:flex-start'), goal:ART.tower,
+  task:countTask({h:19,art:per,bg:at(50,0,86,ART.tower()),slots:[[37.5,70],[50,42],[62.5,70],[37.5,14],[62.5,42]],dest:i=>[i%2?92-(i>2?12:0):6+i*6,0],
+   thing:'Leute warten',tip:'Hol alle mit der Leiter runter!',hint:'Tipp auf einen Menschen am Fenster.',end:'Alle sind sicher unten!'}),
+  m2:orderTask('Tipp vom kleinsten zum größten Haus!',(i,n)=>box(`min(${15+i*(27/(n-1))}cqh,${7+i*(9/(n-1))}cqw)`,ART.tower()),'Alle sind sicher unten!'), l2:[false,'Feuerwehr'], l3:['build','Leiter'],
+  m3:fe(per,'So viele Leute wohnen im Haus:','So viele sind schon unten:','Wie viele Leute fehlen noch?','Alle sind sicher unten!'),
+  m4:mulTask(ART.tower,'So viele Stockwerke hat das Haus:','In jedem wohnen so viele Leute:','Wie viele Leute sind es zusammen?','Alle sind sicher unten!'),
+  text:['Am Fenster sitzt {}.',{'eine Katze':ART.cat,'ein Hase':ART.rabbit,'ein Affe':ART.monkey},x=>sc([ART.window(),50,2,96],[x(),50,8,46])]},
+ {right:'fw', ort:'hof', call:'Oh je, die Scheune brennt! Die Tiere müssen raus.', need:HELF, ask:'Wer rettet die Tiere?', end:'Alle Tiere sind gerettet!', pic:()=>box('90%',ART.barn())+box('45%',ART.cow()), goal:ART.barn,
+  task:countTask({h:22,art:ART.cow,bg:at(24,14,72,ART.barn())+'<div class="meadow"></div>',slots:[[12,2],[27,24],[40,2],[14,46],[36,48]],dest:i=>[73+(i%2)*16,8+i*14],
+   thing:'Kühe sind noch drin',tip:'Tipp auf jede Kuh.',hint:'Tipp auf eine Kuh.',end:'Alle Tiere sind gerettet!'}),
+  m2:moreTask('Wo sind mehr Kühe?','Wo sind weniger Kühe?',cluster(ART.cow),'Alle Tiere sind gerettet!'), l2:[true,'Kuh'], l3:['word','Kuh'],
+  m3:pl(ART.cow,'So viele Kühe sind schon draußen:','So viele stehen noch in der Scheune:','Alle Tiere sind gerettet!'),
+  text:['Vor der Scheune steht {}.',{'ein Pferd':ART.horse,'ein Schaf':ART.sheep,'ein Hund':ART.hound},x=>sc([ART.barn(),50,26,72],[x(),50,2,40])]},
+ {right:'fw', ort:'stadt', call:'Oh je, aus dem Auto kommen Flammen!', need:WASSER, ask:LOESCH, end:'Das Auto ist gelöscht!', pic:()=>box('55%',ART.car(COL.blau))+box('50%',ART.flame()), goal:()=>ART.car(COL.blau),
+  task:sprayTask({line:'Spritz Wasser auf die Flammen!',end:'Das Auto ist gelöscht!',bg:at(62,4,56,ART.car(COL.blau)),slots:[[42,28],[55,46],[70,46],[82,28],[62,10]]}),
+  m2:patternTask(cols(ART.car),'Das Auto ist gelöscht!'), l2:[true,'Tonne'], l3:['count','Auto'],
+  m3:sortTask('Jedes Auto hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',()=>ART.car(COL.blau),'Das Auto ist gelöscht!'),
+  text:['Das {} Auto qualmt.',{grüne:COL.grün,blaue:COL.blau,gelbe:COL.gelb},x=>sc([ART.smoke(),50,50,46],[ART.car(x),50,4,54])]},
+ {right:'fw', ort:'wald', call:'Im Wald brennt es!', need:WASSER, ask:LOESCH, end:'Der Wald ist gerettet!', pic:()=>box('90%',ART.tree())+box('45%',ART.flame())+box('70%',ART.tree()), goal:ART.tree,
+  task:sprayTask({line:'Spritz Wasser auf die Flammen!',end:'Der Wald ist gerettet!',bg:at(44,0,62,ART.tree())+at(68,6,76,ART.tree())+at(89,0,60,ART.tree()),slots:[[40,26],[52,4],[62,40],[74,56],[78,6],[91,30]]}),
+  m2:howMany('Wie viele Bäume stehen im Wald?',ART.tree,'Der Wald ist gerettet!'), l2:[false,'Baum'], l3:['letter','Regenbogen'],
+  m3:rowTask(ART.tree,'Der Wald ist gerettet!','An einem Baum fehlt die Zahl. Welche gehört dahin?'), m4:clockTask('Der Wald ist gerettet!'),
+  text:['Im Wald sitzt {} unter dem Baum.',{'ein Hase':ART.rabbit,'eine Maus':ART.mouse,'ein Zwerg':ART.dwarf},x=>sc([ART.tree(),42,4,92],[x(),74,4,34])]},
+ {right:'fw', call:'Hust, hust! Der Kuchen im Ofen ist verbrannt.', need:'Der Rauch muss raus.', ask:'Wer hilft gegen den Rauch?', end:'Der Rauch ist weg!', pic:()=>box('75%',ART.oven())+box('50%',ART.smoke(),'align-self:flex-start'), goal:ART.home,
+  task:countTask({h:30,art:ART.window,swap:ART.windowopen,bg:at(50,4,34,ART.oven()),slots:[[14,56],[38,56],[62,56],[86,56],[14,10]],n:[2,5],
+   thing:'Fenster sind zu',tip:'Mach jedes Fenster auf!',hint:'Tipp auf ein Fenster.',end:'Der Rauch ist weg!'}),
+  m2:fetchTask('Wir backen neue Kuchen! So viele brauchen wir:',ART.cake,'Der Rauch ist weg!'), l2:[true,'Brot'], l3:['read','Brot'],
+  m3:fe(ART.cake,'So viele Kuchen wollen wir backen:',C3.there,'Wie viele Kuchen fehlen noch?','Der Rauch ist weg!'), m4:payTask('So viele Euro kostet der neue Kuchen:',ART.cake,'Der Rauch ist weg!'),
+  text:['Auf dem Ofen steht {}.',{'ein Topf':ART.pot,'ein Kuchen':ART.cake,'eine Kanne':ART.jug},x=>sc([ART.oven(),50,2,58],[x(),50,59,36])]},
+ {right:'fw', ort:'abend', call:'Das Lagerfeuer ist viel zu groß!', need:WASSER, ask:LOESCH, end:'Zisch! Das Feuer ist aus.', pic:()=>box('70%',ART.fire())+box('60%',ART.tent()), goal:ART.tent,
+  task:dragTask({h:30,art:ART.bucket,from:[16,40],to:[62,28],bg:at(86,34,34,ART.tent())+at(62,12,36,ART.fire()),line:'Zieh den Eimer zum Feuer!',end:'Zisch! Das Feuer ist aus.'}),
+  m2:moreTask('Wo sind mehr Zelte?','Wo sind weniger Zelte?',cluster(ART.tent),'Zisch! Das Feuer ist aus.'), l2:[true,'Stein'], l3:['letter','Mond'],
+  m3:pl(ART.tent,'So viele Zelte stehen am See:','So viele stehen im Wald:','Zisch! Das Feuer ist aus.'), m4:mulTask(ART.tent,'So viele Zelte stehen da:','In jedem schlafen so viele Kinder:','Wie viele Kinder sind es zusammen?','Zisch! Das Feuer ist aus.'),
+  text:['Neben dem Feuer liegt {}.',{'ein Stein':ART.stone,'ein Ball':ART.ball,'ein Schuh':ART.shoe},x=>sc([ART.fire(),34,6,64],[x(),78,6,32])]},
+ {right:'fw', ort:'hof', call:'Das Pferd steckt im Graben fest!', need:HELF, ask:'Wer zieht das Pferd raus?', end:'Das Pferd ist wieder frei!', pic:()=>box('85%',ART.horse())+box('30%',ART.drop()), goal:ART.horse,
+  task:dragTask({h:36,art:ART.horse,from:[20,18],to:[78,56],bg:'<div class="graben"></div>',tgt:'<div class="pad gr"></div>',line:'Zieh das Pferd auf die Wiese!',end:'Das Pferd ist wieder frei!'}),
+  m2:digitTask('In welchen Stall gehört das Pferd?',()=>box('34cqh',ART.horse()),'Das Pferd ist wieder frei!'), l2:[false,'Helm'], l3:['build','Hase'],
+  m3:mi(ART.apple,'So viele Äpfel haben wir für das Pferd:','So viele hat es schon gefressen:','Wie viele Äpfel sind noch da?','Das Pferd ist wieder frei!'),
+  text:['Neben dem Pferd steht {}.',{'ein Eimer':ART.bucket,'ein Kind':ART.person,'ein Schaf':ART.sheep},x=>sc([ART.horse(),36,12,62],[x(),80,8,42])]},
+ {right:'fw', ort:'regen', call:'Der Sturm hat ein Loch ins Dach gemacht!', need:LEIT, ask:LEITQ, end:'Das Dach ist wieder dicht!', pic:()=>box('70%',ART.roof())+box('40%',ART.drop()), goal:ART.home,
+  task:shapeTask(w=>`<div class="dachl">${ART.roof()}<div id="w">${shape(w,'#3b3b4a')}</div></div>`,k=>shape(k,'#c98432'),'','Welches Brett passt auf das Loch?','Das Dach ist wieder dicht!',()=>{$('#w').style.filter='invert(.45) sepia(1) saturate(3)'}),
+  m2:patternTask(Object.keys(SHAPES).map((k,i)=>()=>shape(k,Object.values(COL)[i])),'Das Dach ist wieder dicht!'), l2:[true,'Topf'], l3:['word','Haus'],
+  m3:fe(()=>ART.log(60),'So viele Bretter brauchen wir:',C3.there,'Wie viele Bretter fehlen noch?','Das Dach ist wieder dicht!'), m4:payTask('So viele Euro kostet das Holz:',()=>ART.log(60),'Das Dach ist wieder dicht!'),
+  text:['Auf dem Dach sitzt {}.',{'ein Küken':ART.duck,'eine Katze':ART.cat,'ein Affe':ART.monkey},x=>sc([ART.home(),50,2,62],[x(),50,56,38])]},
+ /* Rettung */
+ {right:'rtw', ort:'stadt', call:'Aua! Ein Kind ist vom Fahrrad gefallen.', need:W+'viele Pflaster.', ask:'Wer hat ein Pflaster?', end:'Alles verbunden! Tut gar nicht mehr weh.', pic:()=>box('60%',ART.bike())+box('50%',ART.sad()), goal:ART.bike,
+  task:countTask({h:15,art:()=>S('60 40','<path d="M8 12l30-4M12 22l36-6M16 32l28-4" fill="none" style="stroke:#e5352b;stroke-width:5"/>'),swap:ART.plaster,bg:at(50,20,50,ART.armpic()),slots:[[44,48],[58,36],[69,52],[78,34],[88,48]],
+   thing:'Kratzer',tip:'Kleb auf jeden Kratzer ein Pflaster!',hint:'Tipp auf einen Kratzer.',end:'Alles verbunden! Tut gar nicht mehr weh.'}),
+  m2:fetchTask('Hol die Pflaster! So viele brauchen wir:',ART.plaster,'Alles verbunden! Tut gar nicht mehr weh.'), l2:[false,'Helm'], l3:['read','Schuh'],
+  m3:rowTask(ART.bike,'Alles verbunden! Tut gar nicht mehr weh.','Bei einem Fahrrad fehlt die Zahl. Welche gehört dahin?'), m4:payTask('So viele Euro kostet die neue Klingel:',ART.bike,'Alles verbunden! Tut gar nicht mehr weh.'),
+  text:['Neben dem Fahrrad liegt {}.',{'ein Helm':ART.helmet,'ein Apfel':ART.apple,'ein Teddy':ART.teddy},x=>sc([ART.bike(),40,32,50],[x(),76,4,36])]},
+ {right:'rtw', ort:'abend', call:'Das Kind ist ganz heiß. Es hat Fieber.', need:W+'ein Thermometer.', ask:'Wer kann Fieber messen?', end:'Gemessen! Jetzt schnell ins Bett.', pic:()=>box('80%',ART.sad())+box('75%',ART.thermo(.7)), goal:ART.home,
+  task:stepsTask({btn:()=>ART.thermo(.4),intro:'Miss das Fieber! Tipp auf das Thermometer und zähl mit.',hint:'Tipp auf das Thermometer.',scene:()=>`<div style="height:44cqh">${ART.sad()}</div><div id="th" style="height:78cqh">${ART.thermo(0)}</div>`,
+   step:(k,n)=>$('#th').innerHTML=ART.thermo(k/n),end:'Gemessen! Jetzt schnell ins Bett.'}),
+  m2:orderTask('Tipp vom kältesten zum heißesten Thermometer!',(i,n)=>box('40cqh',ART.thermo(.05+i*(.95/(n-1)))),'Gemessen! Jetzt schnell ins Bett.'), l2:[true,'Nase'], l3:['letter','Nase'],
+  m3:mi(ART.cup,'So viele Tassen Tee haben wir gekocht:','So viele sind schon leer:','Wie viele Tassen sind noch voll?','Gemessen! Jetzt schnell ins Bett.'), m4:clockTask('Gemessen! Jetzt schnell ins Bett.'),
+  text:['Auf dem Tisch steht {}.',{'eine Tasse':ART.cup,'eine Kanne':ART.jug,'ein Topf':ART.pot},x=>sc([ART.table(),50,2,52],[x(),50,45,42])]},
+ {right:'rtw', ort:'wiese', call:'Aua! Eine Biene hat gestochen.', need:W+'etwas Kaltes.', ask:'Wer kann kühlen?', end:'Der Stich ist gekühlt!', pic:()=>box('55%',ART.bee())+box('50%',ART.sad()), goal:ART.flower,
+  task:dragTask({h:20,art:ART.coolpack,from:[16,76],to:[62,30],bg:at(50,14,36,ART.armpic())+at(80,64,18,ART.bee()),tgt:`<div style="height:9cqh">${S('40 40','<circle cx="20" cy="20" r="15" fill="#ff6b5e"/>')}</div>`,line:'Leg das Kühlkissen auf den Stich!',end:'Der Stich ist gekühlt!'}),
+  m2:howMany('Wie viele Bienen summen hier?',ART.bee,'Der Stich ist gekühlt!'), l2:[false,'Arm'], l3:['build','Blume'],
+  m3:pl(ART.bee,'So viele Bienen sitzen auf der Blume:','So viele fliegen herum:','Der Stich ist gekühlt!'), m4:mulTask(ART.flower,'So viele Blumen blühen hier:','Auf jeder sitzen so viele Bienen:','Wie viele Bienen sind es zusammen?','Der Stich ist gekühlt!'),
+  text:['Die Biene sitzt auf {}.',{'der Blume':ART.flower,'dem Apfel':ART.apple,'dem Ball':ART.ball},x=>sc([x(),50,2,58],[ART.bee(),50,58,34])]},
+ {right:'rtw', call:'Aua! Das Bein ist gebrochen.', need:W+'einen Gips.', ask:'Wer bringt das Kind ins Krankenhaus?', end:'Der Gips sitzt! Bald ist alles gut.', pic:()=>box('70%',ART.cast())+box('50%',ART.sad()), goal:ART.hospital,
+  task:colorTask(c=>ART.cast(c),{l1:c=>`Das Kind möchte einen ${c}en Gips.`,l2:()=>'Welcher Gips ist es?',w1:c=>`Das ist der ${c}e Gips.`,w2:c=>`Wir suchen den ${c}en Gips.`,right:'Der Gips sitzt! Bald ist alles gut.'}),
+  m2:patternTask(cols(ART.cast),'Der Gips sitzt! Bald ist alles gut.'), l2:[true,'Bein'], l3:['read','Bein'],
+  m3:sortTask('Tipp die Zimmer im Krankenhaus der Reihe nach an, die kleinste Zahl zuerst!',ART.hospital,'Der Gips sitzt! Bald ist alles gut.'),
+  text:['Der Gips ist {}.',{rot:COL.rot,blau:COL.blau,grün:COL.grün},x=>sc([ART.cast(x),50,8,84])]},
+ {right:'rtw', call:'Oh je, das Kind hat Bauchweh.', need:W+'einen warmen Tee.', ask:'Wer hilft dem Kind?', end:'Mmh, das tut gut!', pic:()=>box('80%',ART.sad())+box('55%',ART.cup()), goal:ART.home,
+  task:dragTask({h:24,art:ART.cup,from:[80,28],to:[42,40],bg:at(30,20,58,ART.sad()),line:'Bring dem Kind den warmen Tee!',end:'Mmh, das tut gut!'}),
+  m2:fetchTask('Koch Tee für alle! So viele Tassen brauchen wir:',ART.cup,'Mmh, das tut gut!'), l2:[true,'Mund'], l3:['build','Kanne'],
+  m3:fe(ART.cup,'So viele Tassen brauchen wir:',C3.there,'Wie viele Tassen fehlen noch?','Mmh, das tut gut!'),
+  text:['Neben der Tasse liegt {}.',{'ein Apfel':ART.apple,'ein Brot':ART.bread,'ein Schlüssel':()=>ART.key()},x=>sc([ART.cup(),32,14,58],[x(),76,14,40])]},
+ {right:'rtw', call:'Das Baby kommt! Schnell ins Krankenhaus.', need:'Es muss ganz schnell gehen.', ask:'Wer fährt Mama ins Krankenhaus?', end:'Schlaf gut, kleines Baby!', pic:()=>box('60%',ART.baby())+box('70%',ART.hospital()), goal:ART.hospital,
+  task:dragTask({h:24,art:ART.baby,from:[18,70],to:[68,30],bg:at(68,8,44,ART.crib()),line:'Leg das Baby ins Bettchen!',end:'Schlaf gut, kleines Baby!'}),
+  m2:howMany('Wie viele Babys schlafen hier?',ART.baby,'Schlaf gut, kleines Baby!'), l2:[true,'Decke'], l3:['build','Decke'],
+  m3:pl(ART.baby,'So viele Babys schlafen:','So viele sind wach:','Schlaf gut, kleines Baby!'), m4:clockTask('Schlaf gut, kleines Baby!'),
+  text:['Neben dem Baby sitzt {}.',{'ein Teddy':ART.teddy,'ein Hase':ART.rabbit,'eine Katze':ART.cat},x=>sc([ART.baby(),36,8,48],[x(),80,10,50])]},
+ /* Hubschrauber */
+ {right:'heli', ort:'schnee', call:'Brrr! Jemand sitzt im Schnee auf dem Berg fest.', need:'Auf den Berg fährt kein Auto.', ask:FLIEG, end:'Gerettet! Jetzt gibt es warmen Tee.', pic:()=>box('55%',ART.snowmount())+box('50%',ART.person('#3a7bd5')), goal:ART.snowmount,
+  task:dragTask({h:28,art:ART.heli,from:[14,20],to:[47,50],bg:at(62,0,56,ART.snowmount())+at(77,46,26,ART.person('#3a7bd5')),tgt:'<div class="pad"></div>',line:'Flieg auf den Berg zum gelben Kreis!',end:'Gerettet! Jetzt gibt es warmen Tee.'}),
+  m2:digitTask('Auf welcher Zahl soll der Hubschrauber landen?',()=>`<div style="height:34cqh">${ART.heli()}</div>`,'Gerettet! Jetzt gibt es warmen Tee.'), l2:[true,'Berg'], l3:['word','Berg'],
+  m3:mi(ART.cup,'So viele Tassen Tee haben wir gekocht:','So viele sind schon leer:','Wie viele Tassen sind noch voll?','Gerettet! Jetzt gibt es warmen Tee.'),
+  text:['Auf dem Berg steht {}.',{'ein Haus':ART.home,'ein Baum':ART.tree,'ein Kind':ART.person},x=>sc([ART.snowmount(),50,0,46],[x(),50,34,44])]},
+ {right:'heli', ort:'strand', call:'Hilfe! Leute sitzen auf der kleinen Insel fest.', need:'Zur Insel fährt kein Auto.', ask:FLIEG, end:'Alle sind wieder an Land!', pic:()=>box('80%',ART.island())+box('45%',ART.person('#e5352b')), goal:ART.island,
+  task:countTask({h:22,art:per,bg:at(34,0,50,ART.island())+at(86,62,30,ART.heli()),slots:[[14,20],[26,24],[38,24],[50,20],[60,6]],dest:i=>[72+(i%3)*12,4+Math.floor(i/3)*28],
+   thing:'Leute warten auf der Insel',tip:'Zieh alle hoch! Tipp auf jeden Menschen.',hint:'Tipp auf einen Menschen auf der Insel.',end:'Alle sind wieder an Land!'}),
+  m2:moreTask('Wo sind mehr Boote?','Wo sind weniger Boote?',cluster(ART.boat),'Alle sind wieder an Land!'), l2:[true,'Fisch'], l3:['count','Hubschrauber'],
+  m3:fe(per,'So viele Leute waren auf der Insel:','So viele sind schon gerettet:','Wie viele Leute fehlen noch?','Alle sind wieder an Land!'),
+  m4:mulTask(ART.heli,'So oft fliegt der Hubschrauber:','Jedes Mal nimmt er so viele Leute mit:','Wie viele Leute sind es zusammen?','Alle sind wieder an Land!'),
+  text:['Auf der Insel sitzt {}.',{'ein Affe':ART.monkey,'ein Hase':ART.rabbit,'ein Zwerg':ART.dwarf},x=>sc(['<div class="wet"></div>',50,2,28],[ART.island(),50,12,62],[x(),36,32,38])]},
+ {right:'heli', ort:'berge', call:'Die Medizin muss schnell ins Krankenhaus!', need:'Auf der Straße ist ein langer Stau.', ask:FLIEG, end:'Danke! Die Medizin ist da.', pic:()=>box('55%',ART.medkit())+box('80%',ART.hospital()), goal:ART.hospital,
+  task:dragTask({h:22,art:ART.medkit,from:[16,64],to:[72,22],bg:at(18,72,24,ART.heli())+at(72,16,70,ART.hospital()),line:'Bring den Koffer zur Tür!',end:'Danke! Die Medizin ist da.'}),
+  m2:fetchTask('Pack die Koffer ein! So viele brauchen wir:',ART.medkit,'Danke! Die Medizin ist da.'), l2:[true,'Kopf'], l3:['count','Rettungswagen'],
+  m3:rowTask(ART.medkit,'Danke! Die Medizin ist da.','Auf einem Koffer fehlt die Zahl. Welche gehört dahin?'), m4:clockTask('Danke! Die Medizin ist da.'),
+  text:['Vor dem Krankenhaus steht {}.',{'ein Auto':()=>ART.car(COL.rot),'ein Fahrrad':ART.bike,'ein Pferd':ART.horse},x=>sc([ART.hospital(),50,28,70],[x(),50,2,38])]},
+ /* Polizei */
+ {right:'pol', ort:'stadt', call:'Haltet den Dieb! Der goldene Ring ist weg.', need:'Jemand muss den Dieb fangen.', ask:'Wer fängt den Dieb?', end:'Erwischt! Der Ring ist wieder da.', pic:()=>box('90%',ART.thief())+box('45%',ART.ring()), goal:()=>ART.thief(),
+  task:colorTask(c=>ART.thief(c),{l1:c=>`Der Dieb hat eine ${c}e Mütze.`,l2:()=>'Welcher Dieb ist es?',w1:c=>`Dieser Mann hat eine ${c}e Mütze.`,w2:c=>`Wir suchen die ${c}e Mütze.`,right:'Erwischt! Der Ring ist wieder da.'}),
+  m2:howMany('Wie viele Ringe hat der Dieb geklaut?',ART.ring,'Erwischt! Der Ring ist wieder da.'), l2:[true,'Hose'], l3:['build','Hose'],
+  m3:mi(ART.ring,'So viele Ringe hat der Dieb geklaut:','So viele haben wir gefunden:','Wie viele Ringe fehlen noch?','Erwischt! Der Ring ist wieder da.'), m4:payTask('So viele Euro kostet der Ring:',ART.ring,'Erwischt! Der Ring ist wieder da.'),
+  text:['Der Dieb klaut {}.',{'einen Ring':ART.ring,'einen Schuh':ART.shoe,'ein Brot':ART.bread},x=>sc([ART.thief(),34,4,88],[x(),76,24,36])]},
+ {right:'pol', ort:'stadt', call:'Die Ampel ist kaputt! Alle Autos warten.', need:'Jemand muss den Verkehr regeln.', ask:'Wer zeigt den Autos, wann sie fahren dürfen?', end:'Alle Autos fahren wieder!', pic:()=>box('90%',ART.light())+box('40%',ART.car(COL.rot)), goal:ART.light,
+  task:countTask({h:19,art:()=>ART.car(pick(Object.values(COL))),bg:'<div class="band" style="bottom:0;height:78%"></div>'+at(50,70,30,ART.light()),slots:[[12,2],[12,28],[12,54],[34,14],[34,42]],dest:i=>[70+(i%2)*19,4+i*14],
+   thing:'Autos warten',tip:'Wink jedes Auto weiter!',hint:'Tipp auf ein Auto.',end:'Alle Autos fahren wieder!'}),
+  m2:patternTask(cols(ART.car),'Alle Autos fahren wieder!'), l2:[false,'Ampel'], l3:['build','Ampel'],
+  m3:pl(()=>ART.car(COL.gelb),'So viele Autos warten links:','So viele warten rechts:','Alle Autos fahren wieder!'), m4:mulTask(()=>ART.car(COL.rot),'So viele Autos kommen:','In jedem sitzen so viele Leute:','Wie viele Leute sind es zusammen?','Alle Autos fahren wieder!'),
+  text:['An der Ampel wartet {}.',{'ein Auto':()=>ART.car(COL.rot),'ein Fahrrad':ART.bike,'ein Kind':ART.person},x=>sc([ART.light(),18,6,88],[x(),64,8,44])]},
+ {right:'pol', ort:'stadt', call:'Ein Kind hat sich verlaufen!', need:'Wir müssen Mama und Papa finden.', ask:'Wer bringt das Kind nach Hause?', end:'Da sind Mama und Papa!', pic:()=>box('70%',ART.person('#ffd23f'))+box('45%',ART.sad()), goal:ART.home,
+  task:dragTask({h:32,art:()=>ART.person('#ffd23f'),from:[14,24],to:[62,26],bg:at(84,30,46,ART.home())+at(74,4,44,ART.person('#3a7bd5'))+at(88,4,42,ART.person('#ff6b81')),line:'Bring das Kind zu Mama und Papa!',end:'Da sind Mama und Papa!'}),
+  m2:digitTask('In welches Haus gehört das Kind?',()=>box('34cqh',ART.home()),'Da sind Mama und Papa!'), l2:[true,'Maus'], l3:['word','Mund'],
+  m3:sortTask('Jedes Haus hat eine Zahl. Tipp sie der Reihe nach an, die kleinste zuerst!',ART.home,'Da sind Mama und Papa!'),
+  text:['Neben dem Kind steht {}.',{'ein Hund':ART.hound,'ein Fahrrad':ART.bike,'ein Baum':ART.tree},x=>sc([ART.person(),24,6,70],[x(),68,6,52])]},
+ {right:'pol', ort:'wald', call:'Die Affen sind aus dem Zoo weggelaufen!', need:'Wir müssen sie fangen.', ask:'Wer fängt die Affen ein?', end:'Alle Affen sind wieder im Zoo!', pic:()=>box('55%',ART.monkey())+box('55%',ART.cage())+box('35%',ART.monkey()), goal:ART.cage,
+  task:countTask({h:18,art:ART.monkey,bg:at(20,8,76,ART.tree())+at(78,6,64,ART.cage()),slots:[[10,58],[24,70],[34,48],[12,6],[36,4]],dest:i=>[64+(i%3)*14,10+Math.floor(i/3)*28],
+   thing:'Affen sind frei',tip:'Tipp auf jeden Affen!',hint:'Tipp auf einen Affen.',end:'Alle Affen sind wieder im Zoo!'}),
+  m2:moreTask('Wo sind mehr Affen?','Wo sind weniger Affen?',cluster(ART.monkey),'Alle Affen sind wieder im Zoo!'), l2:[true,'Hase'], l3:['letter','Affe'],
+  m3:mi(ART.monkey,'So viele Affen sind weggelaufen:','So viele haben wir gefangen:','Wie viele Affen sind noch frei?','Alle Affen sind wieder im Zoo!'),
+  text:['Im Zoo sitzen {} Affen.',{zwei:2,vier:4,sechs:6},n=>sc([ART.cage(),50,8,80],...herd(ART.monkey,n<5?26:21,n))]},
+ {right:'pol', ort:'abend', call:'Die Musik ist viel zu laut! Das Baby kann nicht schlafen.', need:'Jemand muss für Ruhe sorgen.', ask:'Wer macht die Musik leiser?', end:'Pst! Jetzt ist es schön leise.', pic:()=>box('85%',ART.speaker())+box('45%',ART.note(),'align-self:flex-start')+box('45%',ART.baby()), goal:ART.speaker,
+  task:countTask({h:18,art:ART.note,swap:()=>'',bg:at(50,0,60,ART.speaker()),slots:[[14,20],[28,56],[50,72],[72,56],[86,20]],thing:'Töne sind zu laut',tip:'Tipp jeden Ton weg!',hint:'Tipp auf einen Ton.',end:'Pst! Jetzt ist es schön leise.'}),
+  m2:orderTask('Tipp vom kleinsten zum größten Lautsprecher!',(i,n)=>box(`min(${15+i*(27/(n-1))}cqh,${7+i*(9/(n-1))}cqw)`,ART.speaker()),'Pst! Jetzt ist es schön leise.'), l2:[true,'Ohr'], l3:['letter','Ohr'],
+  m3:rowTask(ART.note,'Pst! Jetzt ist es schön leise.','Bei einem Ton fehlt die Zahl. Welche gehört dahin?'), m4:clockTask('Pst! Jetzt ist es schön leise.'),
+  text:['Neben der Box tanzt {}.',{'ein Zwerg':ART.dwarf,'ein Hund':ART.hound,'ein Affe':ART.monkey},x=>sc([ART.speaker(),26,4,84],[x(),72,6,50])]},
+ {right:'pol', ort:'regen', call:'Rums! Zwei Autos sind zusammengestoßen.', need:'Jemand muss die Straße absichern.', ask:'Wer sichert die Straße ab?', end:'Gut gemacht! Alle fahren vorsichtig vorbei.', pic:()=>box('38%',ART.car(COL.rot))+box('38%',ART.crash())+box('38%',ART.car(COL.blau)), goal:ART.crash,
+  task:stepsTask({btn:ART.cone,intro:'Stell die Kegel auf! Tipp auf den Kegel und zähl mit.',hint:'Tipp auf den Kegel.',scene:()=>`<div class="scene s-uf"><div class="band" style="bottom:4%;height:60%"></div>${at(26,34,28,ART.car(COL.rot))}${at(50,40,26,ART.crash())}${at(75,34,28,ART.car(COL.blau))}<div id="ke"></div></div>`,
+   step:k=>$('#ke').insertAdjacentHTML('beforeend',at(-4+k*18,6,18,ART.cone())),end:'Gut gemacht! Alle fahren vorsichtig vorbei.'}),
+  m2:fetchTask('Sperr die Straße! So viele Kegel brauchen wir:',ART.cone,'Gut gemacht! Alle fahren vorsichtig vorbei.'), l2:[true,'Panne'], l3:['build','Auto'],
+  m3:fe(ART.cone,'So viele Kegel brauchen wir:',C3.there,'Wie viele Kegel fehlen noch?','Gut gemacht! Alle fahren vorsichtig vorbei.'),
+  text:['Auf der Straße stehen {} Kegel.',{zwei:2,vier:4,sechs:6},n=>sc(['<div class="strt"></div>',50,2,96],...herd(ART.cone,n<5?30:24,n))]},
+ /* Suchen: immer ein anderes Versteck */
+ ...[['pol','Der kleine Hase ist verschwunden!','Wo ist der Hase? Schau in den Verstecken nach!',ART.rabbit,'Gefunden! Da ist der Hase.','So viele Hasen sind im Stall:','So viele hoppeln draußen:',[true,'Hase'],['read','Hase'],'Neben dem Hasen liegt {}.'],
+     ['fw','Miau! Irgendwo ruft eine Katze um Hilfe.','Wo steckt die Katze? Schau in den Verstecken nach!',ART.cat,'Gefunden! Da ist die Katze.','So viele Katzen liegen im Korb:','So viele klettern herum:',[true,'Tatze'],['letter','Katze'],'Neben der Katze liegt {}.']
+ ].map(([right,call,q,art,end,a,b,l2,l3,t],i)=>({right,call,need:'Wir müssen suchen.',ask:'Wer hilft beim Suchen?',end,pic:()=>box('60%',art())+box('55%',ART.bush())+box('40%',ART.chest()),goal:ART.bush,
+   task:searchTask(q,art,end), m2:moreTask(...[['Wo sind mehr Hasen?','Wo sind weniger Hasen?'],['Wo sind mehr Katzen?','Wo sind weniger Katzen?']][i],cluster(art),end), l2, l3, m3:pl(art,a,b,end),
+   text:[t,i?{'ein Fisch':ART.fish,'ein Schuh':ART.shoe,'eine Maus':ART.mouse}:{'ein Apfel':ART.apple,'ein Ball':ART.ball,'ein Stein':ART.stone},x=>sc([art(),32,10,60],[x(),76,8,36])]}))
+];
+NEU.forEach((m,j)=>{
+  const i=TEXT.length, [t,w,pic]=m.text;
+  TEXT.push({ words:Object.keys(w), pic:k=>pic(w[k]), text:k=>t.replace('{}',k), holes:t.split('{}') }); TEXT[i].words.forEach(k=>R('end',TEXT[i].text(k)));
+  MISSIONS.push(Object.assign(m,{l2:wordTask(...m.l2,m.end),l3:readTask(...m.l3,m.end),l4:sentTask(i,m.end),m4:m.m4||m.m3}));
+});
+ENDE.forEach((e,i)=>MISSIONS[i].end=e);
+
 /* Welche Aufgabe kommt dran? Ab Stufe 2 in Sprache wechseln sich Mathe und Sprache ab. */
 let turn=0;
 function runTask(){
-  miss=0; area=set.ma>1?'ma':null;
+  task1(); $('#app').classList.add('busy');
+}
+function task1(){
+  miss=0; area=null;
+  /* Zwischendurch ein Spiel ohne Rechnen und Lesen, passend zum Ende des Einsatzes */
+  if(M.end&&Math.random()<(set.ma>1||set.le>1?.18:.3)) return pick([pairs,shadow,odd])(M.end);
+  area=set.ma>1?'ma':null;
   const math=set.ma>1?M['m'+set.ma]:M.task;
   if(set.le>1 && turn++%2){ area='le'; return M['l'+set.le](); }
   math();
@@ -1208,7 +1615,7 @@ function ring(){
   if(set.mins && Date.now()-startTs >= set.mins*60000) return sleep();
   $('#app').classList.remove('night');
   if(!bag.length){ bag=shuffle(MISSIONS.map((_,i)=>i)); if(bag[bag.length-1]===lastM) bag.reverse(); }
-  lastM=bag.pop(); M=MISSIONS[lastM];
+  lastM=bag.pop(); M=MISSIONS[lastM]; kulisse(M.ort);
   show(`<button class="phone" id="ph" aria-label="Telefon">${ART.phone()}</button>`);
   if(ac) ringOn();
   arm('#ph',T.ring);
@@ -1232,19 +1639,25 @@ function choose(){
 
 /* Schritt 4: Losfahren */
 function drive(){
-  const fly=M.right==='heli';
-  show(`<div id="goal">${M.goal()}</div><div id="road"><div id="car" class="${fly?'fly':''}">${ART[M.right]()}</div><div id="finger">${ART.arrow()}</div></div>`);
+  const fly=M.right==='heli', sperre=Math.random()<.45?pick(fly?['cloud','kite','balloon']:['cone','duck','log','ball','snail','stone','hound']):'';
+  show(`<div id="goal">${M.goal()}</div><div id="road"><div id="car" class="${fly?'fly':''}">${ART[M.right]()}</div><div id="finger">${ART.arrow()}</div>
+    ${sperre?`<button class="block ${fly?'fly':''}" id="block" style="left:55%" aria-label="Hindernis">${ART[sperre]()}</button>`:''}</div>${[30,44,58].map(l=>`<div class="star0" style="left:${l}%">${ART.star()}</div>`).join('')}`);
   say(fly?T.fly:T.drive);
-  arm('#car',T.driveHint);
+  const weiter=()=>arm('#car',T.driveHint); weiter();
+  const stars=[...stage.querySelectorAll('.star0')], block=$('#block');
+  if(block) block.onclick=e=>{ if(block.classList.contains('off')) return; block.classList.add('off'); pling(2); weiter(); };
   const road=$('#road'), car=$('#car'); let x=0, done=false, down=false;
   const max=()=>road.clientWidth-car.offsetWidth-$('#goal').offsetWidth*.6;
+  const frei=()=>block&&!block.classList.contains('off')?Math.min(max(),block.offsetLeft-block.offsetWidth/2-car.offsetWidth):1e9; let gesagt=false;
   const move=e=>{
     if(!down||done) return;
-    const nx=Math.min(max(), gp(e,road).x-car.offsetWidth/2);
+    const nx=Math.min(max(), frei(), gp(e,road).x-car.offsetWidth/2);
+    if(nx>=frei()-2&&!gesagt){ gesagt=true; down=false; sirenOff(); car.classList.remove('on'); say(SP.block); arm('#block',SP.block); return; }
+    stars.forEach((t,i)=>{ if(!t.classList.contains('in')&&x+car.offsetWidth*.7>t.offsetLeft){ t.classList.add('in'); pling(i+1); } });
     if(nx>x){ x=nx; car.style.left=x+'px'; }
     if(x>=max()-2){ done=true; sirenOff(); car.classList.remove('on'); fanfare(); later(runTask,600); }
   };
-  road.onpointerdown=e=>{ down=true; $('#finger')?.remove(); car.classList.add('on'); sirenOn(); try{road.setPointerCapture(e.pointerId)}catch(_){ } move(e); };
+  road.onpointerdown=e=>{ if(e.target.closest('#block')) return; down=true; ($('#finger')||car.cloneNode()).remove(); car.classList.add('on'); sirenOn(); try{road.setPointerCapture(e.pointerId)}catch(_){ } move(e); };
   road.onpointermove=move;
   road.onpointerup=road.onpointercancel=()=>{ down=false; sirenOff(); car.classList.remove('on'); };
 }
@@ -1252,9 +1665,10 @@ function drive(){
 /* Schritt 6: Freuen */
 function cheer(){
   const s=STICKERS[state.stickers%STICKERS.length]; state.stickers++; save();
-  show(`<div class="crowd"><div>${ART.person('#3a7bd5')}</div><div>${ART.person('#ff6b81')}</div><div>${ART.person('#4fae3c')}</div></div>
+  const f=shuffle(['#3a7bd5','#ff6b81','#4fae3c','#f58a1f','#9b6bd6','#e5352b','#2aa7a0']), mitte=Math.random()<.5?ART.person(f[1]):ART[pick(['hound','cat','monkey','rabbit','duck','teddy'])]();
+  show(`${Array.from({length:14},(_,i)=>`<i class="conf" style="left:${i*7+rnd(0,5)}%;background:${pick(f)};animation-delay:-${(Math.random()*3).toFixed(1)}s"></i>`).join('')}<div class="crowd"><div>${ART.person(f[0])}</div><div class="mi">${mitte}</div><div>${ART.person(f[2])}</div></div>
     <div class="stick">${ART[s]()}</div><button class="btn go" id="go" aria-label="Weiter">${ART.arrow()}</button>`);
-  fanfare(); say(pick(PRAISE)); arm('#go',T.arrow);
+  fanfare(); say(pick([...PRAISE,...FREU])); arm('#go',T.arrow);
   $('#go').onclick=()=>wache(true);
 }
 
@@ -1334,8 +1748,9 @@ function parents(){
 
 /* ---------- Start ---------- */
 function start(d){ if(d&&typeof d.stickers==='number'&&d.stickers>state.stickers) state.stickers=d.stickers; ring(); }
-window.claude?.hot?.snapshot?.(()=>({stickers:state.stickers}));
-if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data??{});
+const HOT=window.claude&&window.claude.hot;
+if(HOT&&HOT.snapshot) HOT.snapshot(()=>({stickers:state.stickers}));
+if(HOT&&HOT.ready) HOT.ready(start); else start(HOT&&HOT.data||{});
 if(APP) try{ APP.bereit(); }catch(e){}   /* bis hierher ohne Fehler: Die Hülle behält diesen Inhalt */
 </script>
 </body>

@@ -1,6 +1,6 @@
 # Übergabe: Kleine Leitstelle (Kinderspiel)
 
-Stand: 28.12.2026
+Stand: 29.12.2026
 
 ## Ziel
 
@@ -12,7 +12,7 @@ Alles ohne Lesen, im Querformat, flacher 2D-Zeichenstil (kein 3D, keine Emojis).
 
 - `index.html`: das ganze Spiel in einer Datei (HTML, CSS, JS, alle Grafiken als Inline-SVG, kein Build)
 - `docs/KONZEPT.txt`: das vollständige Konzept (18 Kapitel)
-- `voice/lines.json`: alle 652 Sprechzeilen (15.394 Zeichen) mit Stimme (`erz`/`hund`) und Art
+- `voice/lines.json`: alle 1007 Sprechzeilen (25.984 Zeichen) mit Stimme (`erz`/`hund`) und Art
 - `voice/README.md`: Format der `manifest.json` (`{ "Text": "001.mp3" }`)
 - `tools/cut_voice.py`: zerschneidet Sammelaufnahmen in einzelne Zeilen und pflegt das Manifest
 - `tools/export_lines.py`: erzeugt die Zeilenliste neu (Playwright, ruft `KL_LINES()` auf)
@@ -30,6 +30,16 @@ Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
   Lautstärke, Untertitel, Sticker löschen
 - Spielzeit-Grenze mit Nacht-Bildschirm
 - Hochformat wird automatisch ins Querformat gedreht
+
+## Fertig (viel Abwechslung, 29.12.2026)
+
+- 26 neue Einsätze in `NEU` (zusammen 47), jeder mit eigenen Aufgaben für alle vier Stufen. Neue Bilder in `ART`.
+- Neue Bausteine: `sprayTask` (mit dem Finger löschen), `searchTask` (Verstecke). Die Minispiele `pairs`, `shadow` und
+  `odd` mischt `runTask()` zufällig ein.
+- `kulisse(ort)` zeichnet den Ort (`ORTE`), die Fahrt hat Hindernisse zum Wegtippen (`sperre`), der Hund lobt wechselnd
+  (`FREU`), es gibt 50 Sticker.
+- Alte Browser (vor Chrome 105, zum Beispiel Fire-Tablets): Das Skript „Alte Tablets“ vor dem Hauptskript schreibt CSS um
+  und rüstet Fehlendes nach. Neue Aufgaben deshalb ohne `?.` und `??` schreiben und mit `?alt` ansehen.
 
 ## Fertig (Stufe 2, etwa 5 bis 6 Jahre)
 
@@ -110,9 +120,10 @@ echtem Gerät.
   Die Stimme Kunibert wurde abgelehnt (lispelt).
 - Klang der Stufen 1 bis 3 ist nach Hörproben abgenommen. Die 219 Zeilen der Stufe 4 (gleiche Stimmen) sind noch nicht
   abgehört.
-- Alle 652 Zeilen liegen in `voice/` (15 MB, gut 18 Minuten), `voice/manifest.json` ist vollständig.
+- Alle 1007 Zeilen liegen in `voice/`, `voice/manifest.json` ist vollständig.
   Geprüft: alle Dateien lassen sich im Browser laden, der Mülltonnen-Einsatz
   läuft ganz mit Aufnahmen. Aussprache und Klang hat noch niemand komplett abgehört.
+  Die 355 Zeilen vom 29.12. hat eine lokale Spracherkennung (Whisper) mit dem Text verglichen.
 - Der Download geht: `elevenlabsusercontent.com` ist in der Umgebung freigegeben.
 - Neue oder geänderte Zeilen: `tools/export_lines.py`, dann mehrere Zeilen einer Stimme in eine Generierung
   (`generations_count` 1), getrennt mit `[long pause]`, Regie-Tag vor jedem Wechsel des Tonfalls. Texte als
@@ -121,16 +132,20 @@ echtem Gerät.
 - Eine Zeile neu aufnehmen geht genauso: Sie behält ihre Datei und wird überschrieben.
 - Vorsicht: Die Stimme sagt manchmal ein Wort doppelt, dann verrutschen die Schnitte. Auffällig lange oder kurze
   Dauern in der Ausgabe prüfen und die Zeiten notfalls von Hand angeben.
-- Kosten insgesamt: rund 12.600 Credits.
+- Kosten insgesamt: rund 20.800 Credits.
 - Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt.
+
+- Achtung bei der Kontrolle: Gibt man ElevenLabs eine eigene Aufnahme zum Abschreiben, kommt nur der eingegebene Text
+  zurück. Das prüft die Schnitte, nicht die Aussprache. Eine echte Abschrift geht zum Beispiel mit Whisper.
 
 ## Android-App
 
-- Quelltext in `android/`, Anleitung in `android/README.md`. Java ohne fremde Bibliotheken, ab Android 8.
+- Quelltext in `android/`, Anleitung in `android/README.md`. Java ohne fremde Bibliotheken, ab Android 5.1.
 - `Inhalt.java`: Laden, Prüfen und Zurückfallen (14 Tests, alle bestanden). `Hauptseite.java`: Anzeige und Brücke `KLApp`.
   `AppUpdate.java`: erneuert die App selbst.
 - Nach jeder Änderung am Spiel `tools/inhalt.py` ausführen, sonst passt `inhalt.txt` nicht mehr.
-- Version 1.1 ist gebaut und unterschrieben. 1.0 lief im Emulator (Pixel Tablet): Spiel, Ton und Bedienung gehen.
+- Version 1.2 (ab Android 5.1, für alte Fire-Tablets) ist gebaut und unterschrieben, läuft aber noch auf keinem Gerät.
+  1.0 lief im Emulator (Pixel Tablet): Spiel, Ton und Bedienung gehen.
   Fahrzeug-Auswahl und Jubel waren auf Tablets angeschnitten und sind behoben. Nachgemessen im Browser: alle Bildschirme
   in sieben Größen von 4:3 bis 2,4:1, dazu 1.707 Durchläufe auf Tablet-Größe. Nur der Berg im Hintergrund ragt absichtlich hinaus.
 - Noch nicht geprüft: ein echtes Gerät und ob ein Update in der App ankommt. In der Cloud-Umgebung geht das nicht:

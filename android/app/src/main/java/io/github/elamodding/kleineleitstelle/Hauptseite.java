@@ -48,7 +48,7 @@ public final class Hauptseite extends Activity {
     /** Von Google für App-Inhalte reservierte Adresse. Sie darf sich nie ändern: Daran hängt der Spielstand. */
     private static final String HOST = "appassets.androidplatform.net", SEITE = "https://" + HOST + "/index.html";
     private static final long SUCHPAUSE = 6 * 3600_000L, STARTZEIT = 15_000L;
-    private static final int MIN_WEBVIEW = 105;
+    private static final int MIN_WEBVIEW = 59;   /* ältere kennen die nötigen CSS-Regeln nicht, getestet ab Chrome 59 */
 
     /** Ein Arbeiter für alle Fenster, damit nie zwei Updates gleichzeitig laufen. */
     private static final ExecutorService arbeiter = Executors.newSingleThreadExecutor();
@@ -101,10 +101,10 @@ public final class Hauptseite extends Activity {
         uhr.removeCallbacks(startWaechter);
         schliesseSeite();
         try { web = new WebView(this); }
-        catch (RuntimeException e) { Log.e(TAG, "Kein WebView", e); web = null; hinweis("Auf diesem Gerät fehlt „Android System WebView“. Bitte installiere es im Play Store."); return; }
+        catch (RuntimeException e) { Log.e(TAG, "Kein WebView", e); web = null; hinweis("Auf diesem Gerät fehlt „Android System WebView“. Bitte mach ein System-Update oder installiere es im App-Store."); return; }
         WebSettings s = web.getSettings();
         Matcher m = Pattern.compile("Chrome/(\\d+)").matcher(s.getUserAgentString());
-        if (m.find() && Integer.parseInt(m.group(1)) < MIN_WEBVIEW) { schliesseSeite(); hinweis("Bitte aktualisiere „Android System WebView“ im Play Store. Danach läuft das Spiel."); return; }
+        if (m.find() && Integer.parseInt(m.group(1)) < MIN_WEBVIEW) { schliesseSeite(); hinweis("Das System dieses Geräts ist noch zu alt für das Spiel (WebView " + m.group(1) + ", nötig ist " + MIN_WEBVIEW + ").\nBitte mach ein System-Update in den Einstellungen und versuche es noch einmal."); return; }
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
@@ -146,8 +146,8 @@ public final class Hauptseite extends Activity {
     /** Sucht nach Neuem, von selbst höchstens alle sechs Stunden. */
     private void suche(boolean vonHand) {
         if (inhalt == null || !vonHand && SystemClock.elapsedRealtime() - letzteSuche < SUCHPAUSE) return;
-        ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        if (cm.getActiveNetwork() == null) { melde("Kein Internet"); return; }
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        if (!online(cm)) { melde("Kein Internet"); return; }
         if (nurWlan() && cm.isActiveNetworkMetered()) { melde("Wartet auf WLAN"); return; }
         letzteSuche = SystemClock.elapsedRealtime();
         melde("Sucht …");
@@ -163,6 +163,12 @@ public final class Hauptseite extends Activity {
                 melde("Hat nicht geklappt, die App versucht es später wieder");
             }
         });
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean online(ConnectivityManager cm) {
+        if (Build.VERSION.SDK_INT >= 23) return cm.getActiveNetwork() != null;
+        android.net.NetworkInfo n = cm.getActiveNetworkInfo(); return n != null && n.isConnected();
     }
 
     private boolean nurWlan() { return merker.getBoolean("nurWlan", true); }
