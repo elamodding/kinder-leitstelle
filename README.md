@@ -7,27 +7,33 @@ Eigenes Spiel, unabhängig von Leitstelle-Live. Das Konzept steht in `docs/KONZE
 
 ## Stand
 
-Spielbar sind Stufe 1 (etwa 3 bis 4 Jahre), Stufe 2 (etwa 5 bis 6 Jahre), Stufe 3 (1. Klasse) und Stufe 4 (2. Klasse):
+158 Einsätze in einer gemalten Stadt mit 22 Orten, für vier Stufen von etwa 3 Jahren bis zur 2. Klasse:
 
-- 47 Einsätze für Feuerwehr, Rettung (auch mit Hubschrauber) und Polizei: Hausbrand, Scheune, Waldbrand, Dieb, entlaufene Affen und mehr, dazu die Notruf-Übung 112
-- Minispiele, die zufällig dazukommen: mit dem Finger löschen, suchen, Paare, Schatten, „Eins ist anders“
-- Wechselnde Orte (Stadt, Wald, Berge, Strand, Schnee, Abend, Regen) und Hindernisse auf der Fahrt
-- Aufgabenarten: zählen, mitzählen, Formen, Farben, groß und klein, ziehen
-- Stufe 2: zählen bis 10, mehr und weniger, Muster, ordnen, Ziffern, Reime, Anlaute
-- Stufe 3: Plus und Minus bis 20, Zahlen ordnen, Buchstaben, Silben, kurze Wörter lesen
-- Stufe 4: rechnen bis 100, Einmaleins, Uhr, Geld, kurze Sätze lesen
-- Stickerheft mit 50 Stickern
-- Elternbereich (Zahnrad zwei Sekunden halten, dann Rechenaufgabe): Stufe für Mathe und Sprache, Spielzeit, Lautstärke, Untertitel
-- Spielzeit-Grenze: danach geht die Sonne unter und die Fahrzeuge schlafen
-- Stimme: Aufnahmen aus `voice/`, sonst die Computerstimme des Geräts
+- **Stadt:** fünf Gegenden zum Blättern. Nach jedem zweiten Einsatz geht ein neuer Ort auf, er steht als Geschenk da.
+- **Fahrzeuge:** Feuerwehr, Rettungswagen, Polizei, Hubschrauber, Rettungsboot, Kranwagen, Schneepflug
+- **Unterwegs:** Hindernisse, Bahnübergang und Ampel
+- **Stufe 1:** zählen bis 5, Formen, Farben, groß und klein, löschen, suchen, Wege nachfahren, Geräusche erraten, Puzzle, sortieren, fangen
+- **Stufe 2:** zählen bis 10, mehr und weniger, Muster, ordnen, Ziffern, Reime, Anlaute
+- **Stufe 3:** Plus und Minus bis 20, Zahlen ordnen, Buchstaben, Silben, kurze Wörter lesen
+- **Stufe 4:** rechnen bis 100, Einmaleins, Uhr, Geld, kurze Sätze lesen
+- **Notruf 112** üben und zwölf Fragen zu „Richtig handeln“
+- **Eigene Wache:** Fahrzeuge schmücken, Tierfreund aussuchen, 100 Sticker
+- **Spielplatz:** zwölf Spiele ohne Einsatz, auch malen und Musik machen
+- **Jahreszeiten:** eigene Einsätze zu Weihnachten, Ostern, Laternenumzug und Sommer
+- **Elternbereich** (Zahnrad zwei Sekunden halten, dann Rechenaufgabe): Stufen für Mathe und Sprache, Spielzeit, Lautstärke, Untertitel, mehrere Kinder, Übersicht „Das kann das Kind schon“
+- **Stimme:** Aufnahmen aus `voice/`, sonst die Computerstimme des Geräts
 
-Noch nicht gebaut: Level-Baukasten, gemalte Stadt als Übersicht. Die Android-App liegt in `android/`, läuft ab Android 5.1 (auch auf älteren Fire-Tablets
-mit Fire OS 5) und ist noch nicht auf einem echten Gerät getestet.
+Die Android-App liegt in `android/` und läuft ab Android 5.1 (auch auf älteren Fire-Tablets mit Fire OS 5).
+Auf einem echten Gerät ist sie noch nicht getestet.
+
+## Eigene Einsätze ohne Programmieren
+
+`baukasten.html` im Browser öffnen, Einsatz bauen, ausprobieren und `level.json` speichern. Die Datei auf GitHub in den
+Ordner `level/` hochladen, und die Tablets holen sich den Einsatz von selbst. Mehr dazu in `level/README.md`.
 
 ## Starten
 
-Das Spiel ist eine einzige Datei, `index.html`, ohne Build-Schritt. Für die Aufnahmen
-in `voice/` muss sie über einen Webserver laufen:
+Ein Build-Schritt ist nicht nötig. Für die Aufnahmen muss das Spiel über einen Webserver laufen:
 
 ```
 python3 -m http.server 8080
@@ -37,10 +43,13 @@ Dann `http://localhost:8080` öffnen. Hochkant gehaltene Geräte drehen das Spie
 
 ## Aufbau
 
-- `index.html` Spiel: Bilder (SVG), Einsätze, Aufgaben-Bausteine, Ton
-- `voice/` Sprechzeilen und Aufnahmen, siehe `voice/README.md`
+- `index.html` Seite, Aussehen und Anpassung an alte Browser
+- `js/bilder.js`, `js/bilder2.js` alle Zeichnungen (SVG)
+- `js/kern.js` Ton, Stimme, Spielstand, Orte und die Aufgaben-Bausteine
+- `js/spiele.js` weitere Spiele und `baue()`, das aus einfachen Angaben einen Einsatz macht
+- `js/einsaetze.js` die ersten 47 Einsätze, `js/neu.js` die 110 neuen
+- `js/stadt.js` Stadt, Fahrt, Belohnungen, Spielplatz, Elternbereich
+- `level/level.json` eigene Einsätze aus dem Baukasten
+- `voice/` Sprechzeilen und Aufnahmen, `klang/` Geräusche, `schrift/` Schulschrift Andika (freie Lizenz, siehe `schrift/LIZENZ.txt`)
 - `tools/export_lines.py` schreibt alle Sprechzeilen nach `voice/lines.json`
 - `docs/KONZEPT.txt` Konzept vom 28.12.2026
-
-Ein neuer Einsatz ist ein Eintrag in `MISSIONS` in `index.html` und nutzt einen der
-Bausteine `countTask`, `stepsTask`, `shapeTask`, `colorTask`, `sizeTask`, `dragTask`, `sprayTask` oder `searchTask`.

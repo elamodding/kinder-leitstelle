@@ -5,7 +5,7 @@ Das ganze Spiel ist schon eingebaut und läuft ohne Internet.
 
 ## Neue Inhalte veröffentlichen
 
-1. Spiel ändern (`index.html`, `voice/`).
+1. Spiel ändern (`index.html`, `js/`, `level/`, `klang/`, `schrift/`, `voice/`).
 2. `python3 tools/inhalt.py --schluessel ORDNER` schreibt und unterschreibt `inhalt.txt`.
 3. Alles zusammen auf den Zweig `main` bringen.
 

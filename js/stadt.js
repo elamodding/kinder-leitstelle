@@ -127,7 +127,8 @@ function drive(probe){
   requestAnimationFrame(bild1);
   const an=e=>{ ziel=gp(e,fang).x; };
   fang.onpointerdown=e=>{ if(done) return;
-    if(block&&!block.classList.contains('off')){ const p=gp(e,fang), k=parseFloat(welt.dataset.k||0), bx=block.offsetLeft+k-block.offsetWidth/2, by=block.offsetTop; if(p.x>bx&&p.x<bx+block.offsetWidth&&p.y>by&&p.y<by+block.offsetHeight) return block.onclick(); }
+    if(block&&!block.classList.contains('off')){ const p=gp(e,fang), k=parseFloat(welt.dataset.k||0), rand=parseFloat(getComputedStyle(block).marginLeft), bx=block.offsetLeft+k-(rand<0?0:block.offsetWidth/2)   /* alte Browser verschieben mit margin statt translate */, by=block.offsetTop, m=block.offsetWidth*.12;
+      if(p.x>bx-m&&p.x<bx+block.offsetWidth+m&&p.y>by-m&&p.y<by+block.offsetHeight+m) return block.onclick(); }
     down=true; const f=$('#finger'); if(f) f.remove(); car.classList.add('on'); if(!gesagt||stopp>1e8) sirenOn(); try{fang.setPointerCapture(e.pointerId)}catch(_){ } an(e); };
   fang.onpointermove=e=>{ if(down) an(e); };
   fang.onpointerup=fang.onpointercancel=()=>{ down=false; sirenOff(); car.classList.remove('on'); };

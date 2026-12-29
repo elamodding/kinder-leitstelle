@@ -10,7 +10,7 @@ eine Audiodatei in diesem Ordner zu:
 Der Schlüssel ist der Text der Zeile, genau wie in `lines.json`. Fehlt das Manifest
 oder eine Zeile darin, spricht die Computerstimme des Geräts.
 
-`lines.json` listet alle Zeilen (zurzeit 1007, rund 26.000 Zeichen):
+`lines.json` listet alle Zeilen (zurzeit 1742):
 
 - `t` Text
 - `v` Stimme: `erz` (Erzählerin) oder `hund` (Feuerwehrhund: Tipps, Lob, Stickerheft)
@@ -20,4 +20,4 @@ Neu erzeugen nach Textänderungen: `python3 tools/export_lines.py`
 
 Aufnahmen schneiden und eintragen: `python3 tools/cut_voice.py aufnahme.mp3 texte.json`
 
-Stand: alle 1007 Zeilen sind aufgenommen.
+Stand: alle 1742 Zeilen sind aufgenommen.

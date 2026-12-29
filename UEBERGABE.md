@@ -10,14 +10,36 @@ Alles ohne Lesen, im Querformat, flacher 2D-Zeichenstil (kein 3D, keine Emojis).
 
 ## Dateien
 
-- `index.html`: das ganze Spiel in einer Datei (HTML, CSS, JS, alle Grafiken als Inline-SVG, kein Build)
+- `index.html`: Seite, CSS und das Skript „Alte Tablets“. Kein Build.
+- `js/`: das Spiel, Reihenfolge wie in `index.html`: `bilder`, `bilder2`, `kern`, `spiele`, `einsaetze`, `neu`, `stadt`.
+  Klassische Skripte mit gemeinsamen Namen, also keinen Namen doppelt vergeben.
+- `baukasten.html` und `level/level.json`: eigene Einsätze ohne Programmieren, siehe `level/README.md`
+- `klang/`: 18 Geräusche, `schrift/`: Schulschrift Andika
 - `docs/KONZEPT.txt`: das vollständige Konzept (18 Kapitel)
-- `voice/lines.json`: alle 1007 Sprechzeilen (25.984 Zeichen) mit Stimme (`erz`/`hund`) und Art
+- `voice/lines.json`: alle 1742 Sprechzeilen mit Stimme (`erz`/`hund`) und Art
 - `voice/README.md`: Format der `manifest.json` (`{ "Text": "001.mp3" }`)
 - `tools/cut_voice.py`: zerschneidet Sammelaufnahmen in einzelne Zeilen und pflegt das Manifest
 - `tools/export_lines.py`: erzeugt die Zeilenliste neu (Playwright, ruft `KL_LINES()` auf)
+- `tools/inhalt.py`: unterschreibt die Dateiliste für die App. Neue Ordner dort und in `android/app/build.gradle` eintragen.
 
 Start: `python3 -m http.server 8080`, dann `http://localhost:8080` öffnen.
+
+## Fertig (großer Ausbau, Version 2.0)
+
+- **110 neue Einsätze** in `js/neu.js` (zusammen 158). Jeder ist nur eine Liste von Angaben, `baue()` in `js/spiele.js` macht
+  daraus die Aufgaben für alle vier Stufen und meldet Fehler auf Deutsch.
+- **Stadt** (`SEITEN`, `REIHE_ORTE` in `js/stadt.js`): fünf Gegenden, 22 Orte, sieben sind am Anfang offen, danach mit jedem
+  zweiten Einsatz einer mehr. Tippt das Kind einen Ort an, kommt ein Einsatz von dort. Jeder kommt einmal dran, bevor sich
+  einer wiederholt.
+- **Fahrzeuge** `boot`, `kran`, `plow` in `VEH`. Mit `nicht` schließt ein Einsatz Fahrzeuge aus, die auch passen würden.
+- **Neue Bausteine:** `spurTask`, `zeichenTask`, `wegeTask`, `hoerTask`, `kistenTask`, `simonTask`, `puzzleTask`, `fangTask`,
+  `fliegTask`, `quizTask`, `malen`, `musik`; Zuordnung in `SPIEL`
+- **Fahrt:** die Strecke läuft mit, unterwegs Hindernis, Bahnübergang oder Ampel
+- **Belohnungen** (`GABEN`): Bilder für die Fahrzeuge und Tierfreunde, 100 Sticker
+- **Spielplatz** (`FREI`), „Richtig handeln“ (`WISSEN`), Einsätze nach Monat (`monate`)
+- **Mehrere Kinder** (`kl-kinder`): Das erste Kind behält die alten Speicherplätze, der Spielstand aus 1.x bleibt also erhalten.
+- **Eltern:** `koennen()` zeigt je Übung die letzten zwölf Versuche in Worten, ohne Noten.
+- **Baukasten:** Vorschau über `index.html?probe` und `postMessage` (`klProbe`, zurück `klOk` oder `klFehler`)
 
 ## Fertig (Stufe 1)
 
@@ -120,7 +142,7 @@ echtem Gerät.
   Die Stimme Kunibert wurde abgelehnt (lispelt).
 - Klang der Stufen 1 bis 3 ist nach Hörproben abgenommen. Die 219 Zeilen der Stufe 4 (gleiche Stimmen) sind noch nicht
   abgehört.
-- Alle 1007 Zeilen liegen in `voice/`, `voice/manifest.json` ist vollständig.
+- Alle 1742 Zeilen liegen in `voice/`, `voice/manifest.json` ist vollständig.
   Geprüft: alle Dateien lassen sich im Browser laden, der Mülltonnen-Einsatz
   läuft ganz mit Aufnahmen. Aussprache und Klang hat noch niemand komplett abgehört.
   Die 355 Zeilen vom 29.12. hat eine lokale Spracherkennung (Whisper) mit dem Text verglichen.
@@ -145,7 +167,7 @@ echtem Gerät.
   `AppUpdate.java`: erneuert die App selbst.
 - Releases, Tags und Updates macht GitHub Actions, siehe „Automatisch veröffentlichen“ in `android/README.md`.
 - Nach jeder Änderung am Spiel `tools/inhalt.py` ausführen, sonst passt `inhalt.txt` nicht mehr.
-- Version 1.3 (ab Android 5.1, für alte Fire-Tablets) ist gebaut und unterschrieben, läuft aber noch auf keinem Gerät.
+- Version 2.0 (ab Android 5.1, für alte Fire-Tablets) ist gebaut und unterschrieben, läuft aber noch auf keinem Gerät.
   1.0 lief im Emulator (Pixel Tablet): Spiel, Ton und Bedienung gehen.
   Fahrzeug-Auswahl und Jubel waren auf Tablets angeschnitten und sind behoben. Nachgemessen im Browser: alle Bildschirme
   in sieben Größen von 4:3 bis 2,4:1, dazu 1.707 Durchläufe auf Tablet-Größe. Nur der Berg im Hintergrund ragt absichtlich hinaus.
@@ -153,10 +175,11 @@ echtem Gerät.
   Ohne Hardware-Beschleunigung stürzt dort Googles WebView ab, auch bei einer fast leeren Seite.
 - Updates kommen erst an, wenn Spiel und `inhalt.txt` auf `main` liegen.
 
-## Noch nicht gebaut
+## Offen
 
-- Level-Baukasten
-- Gemalte Stadtübersicht
+- Test auf einem echten Tablet
+- Aufgaben und Schwierigkeit hat noch keine Fachkraft geprüft (Kita, Lehrkraft)
+- Die Aufnahmen und Geräusche vom Ausbau hat noch niemand abgehört
 
 ## Hinweise
 

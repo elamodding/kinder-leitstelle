@@ -194,7 +194,7 @@ const WISSEN=[
  {line:'Was ist heiß? Da passen wir gut auf!',gut:'oven',schlecht:['snowman','fish'],ok:'Genau! Den Herd fassen wir nicht an.',no:'Das ist nicht heiß. Schau noch mal!'},
  {line:'Du hast dich verlaufen. Wer hilft dir?',gut:'pol',schlecht:['bin','snail'],ok:'Genau! Die Polizei hilft dir gern.',no:'Das hilft dir nicht. Schau noch mal!'},
  {line:'Wo darfst du mit dem Ball spielen?',gut:'rutsche',schlecht:['light','bahnhof'],ok:'Genau! Auf dem Spielplatz ist genug Platz.',no:'Da fahren Autos und Züge. Schau noch mal!'},
- {line:'Jemand ist schwer verletzt. Was holst du?',gut:'phone',schlecht:['ball','cake'],ok:'Genau! Ruf eins, eins, zwei an.',no:'Das hilft jetzt nicht. Schau noch mal!'}
+ {line:'Jemand braucht Hilfe. Was holst du?',gut:'phone',schlecht:['ball','cake'],ok:'Genau! Ruf eins, eins, zwei an.',no:'Das hilft jetzt nicht. Schau noch mal!'}
 ];
 WISSEN.forEach(w=>{ R('task',w.line); R('end',w.ok); R('wrong',w.no); });
 const WEND=R('end','Super! Du weißt genau, was zu tun ist.');
